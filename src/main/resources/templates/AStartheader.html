@@ -434,7 +434,16 @@
 
 				var checkAcctExpiry = /*[[${checkAcctExpiry}]]*/null;
 
-				$("#" + menu).css("background-color", "#315a7b");
+				if (menu) {
+					var el = document.getElementById(menu);
+					if (el) {
+						$(el).css("background-color", "#315a7b");
+					} else if (menu === "Operations Parameter" || menu === "MonitoringParameter") {
+						$("#MonitoringParameter").css("background-color", "#315a7b");
+					} else if (menu === "Batch Job Schedule" || menu === "BatchJobSchedular") {
+						$("#BatchJobSchedular").css("background-color", "#315a7b");
+					}
+				}
 
 				$("#adminflag").show("submenu");
 				$("#userprofileflag").show("submenu");
@@ -3013,7 +3022,16 @@
 
 			var checkAcctExpiry = /*[[${checkAcctExpiry}]]*/null;
 
-			$("#" + menu).css("background-color", "#315a7b");
+			if (menu) {
+				var el = document.getElementById(menu);
+				if (el) {
+					$(el).css("background-color", "#315a7b");
+				} else if (menu === "Operations Parameter" || menu === "MonitoringParameter") {
+					$("#MonitoringParameter").css("background-color", "#315a7b");
+				} else if (menu === "Batch Job Schedule" || menu === "BatchJobSchedular") {
+					$("#BatchJobSchedular").css("background-color", "#315a7b");
+				}
+			}
 
 			$("#adminflag").show("submenu");
 			$("#userprofileflag").show("submenu");

@@ -24,7 +24,7 @@
 		<defaultValueExpression><![CDATA["31-DEC-2019"]]></defaultValueExpression>
 	</parameter>
 	<queryString language="SQL">
-		<![CDATA[SELECT * FROM T11_CDD_TRAN_TERM_TABLE where REPORT_DATE=$P{REPORT_DATE}]]>
+		<![CDATA[SELECT * FROM "AML"."T11_CDD_TRAN_TERM_TABLE" where "REPORT_DATE" = TO_TIMESTAMP($P{REPORT_DATE}, 'DD-Mon-YYYY')]]>
 	</queryString>
 	<field name="D4A_CUR_CDD_TRAN_TERM" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.label" value="D4A_CUR_CDD_TRAN_TERM"/>

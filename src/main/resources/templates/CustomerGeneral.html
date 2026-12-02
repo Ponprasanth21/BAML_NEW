@@ -101,6 +101,196 @@ nav>div a.nav-item.nav-link:hover, nav>div a.nav-item.nav-link:focus {
 	background-color: #ffffff;
 	opacity: 1;
 }
+
+
+
+
+
+
+/* Customer General Details - Fixed Page Size */
+.content-page {
+    height: calc(100vh - 100px);
+    margin-top: 5px !important;
+    overflow: hidden;
+}
+
+.content-page > .content {
+    height: 100%;
+    padding-bottom: 0 !important;
+}
+
+.content-page .container-fluid {
+    height: 100%;
+    padding-bottom: 0 !important;
+}
+
+/* Main Customer Card - User Profile Standard Form Layout */
+.customer-page-card,
+.content-page .container-fluid > .card {
+    width: 100%;
+    height: 100%;
+    max-height: calc(100vh - 95px);
+    margin: 0 !important;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0 !important;
+    border: 1px solid #386276;
+    overflow: hidden;
+}
+
+/* Keep Card Header Fixed */
+.customer-page-card > .card-header,
+.content-page .container-fluid > .card > .card-header {
+    flex: 0 0 auto;
+    background-color: #386276;
+    min-height: 40px;
+    padding: 8px 15px;
+    color: white;
+    font-size: 14px;
+    font-weight: 200;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    flex-shrink: 0;
+}
+
+.customer-page-card > .card-header h4,
+.content-page .container-fluid > .card > .card-header h4 {
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0 !important;
+    line-height: 20px !important;
+    color: white;
+}
+
+/* Scroll Only the Form Content */
+.customer-page-card > .card-body,
+.content-page .container-fluid > .card > .card-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 8px 15px !important;
+    margin-bottom: 0 !important;
+    position: relative;
+    z-index: 1;
+}
+
+/* User Profile compact form spacing */
+.customer-page-card .form-group,
+.content-page .container-fluid > .card .form-group {
+    margin-bottom: 0 !important;
+    line-height: normal !important;
+}
+
+.customer-page-card .formline,
+.content-page .container-fluid > .card .formline {
+    margin-bottom: 3px !important;
+    margin-top: 0 !important;
+    min-height: 0 !important;
+    align-items: center;
+}
+
+.customer-page-card label:empty,
+.customer-page-card .formline > label[style*="height: 2px"],
+.content-page .container-fluid > .card .formline > label[style*="height: 2px"],
+.content-page .container-fluid > .card label:empty {
+    display: none !important;
+}
+
+.customer-page-card .form-control,
+.content-page .container-fluid > .card .form-control {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+/* Card Header Action Buttons */
+.customer-page-card > .card-header .btn,
+.content-page .container-fluid > .card > .card-header .btn {
+    height: 29px !important;
+    min-height: 29px !important;
+    line-height: 17px !important;
+    padding: 4px 12px !important;
+    margin: 0 3px !important;
+    font-size: 13px !important;
+    font-weight: 500;
+    border-radius: 3px;
+    background-color: #1b6491;
+    border: 1px solid #14496b;
+    color: white;
+}
+
+.customer-page-card > .card-header .btn:hover,
+.content-page .container-fluid > .card > .card-header .btn:hover {
+    background-color: #002942;
+}
+
+.customer-page-card > .card-header .btn:disabled,
+.content-page .container-fluid > .card > .card-header .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Keep Footer Fixed */
+.customer-page-card > .card-footer,
+.content-page .container-fluid > .card > .card-footer {
+    flex: 0 0 auto;
+    margin-top: 0 !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    background-color: #386276 !important;
+    padding: 5px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-top: 1px solid #386276;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.customer-page-card > .card-footer .btn,
+.content-page .container-fluid > .card > .card-footer .btn {
+    height: 30px !important;
+    min-height: 30px !important;
+    line-height: 18px !important;
+    padding: 4px 12px !important;
+    margin: 0 4px !important;
+    font-size: 13px !important;
+    font-weight: 500;
+    border-radius: 3px;
+    background-color: #1b6491;
+    border: 1px solid #14496b;
+    color: white;
+}
+
+.customer-page-card > .card-footer .btn:hover,
+.content-page .container-fluid > .card > .card-footer .btn:hover {
+    background-color: #002942;
+}
+
+/* Scrollbar Styling */
+.customer-page-card > .card-body::-webkit-scrollbar,
+.content-page .container-fluid > .card > .card-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.customer-page-card > .card-body::-webkit-scrollbar-thumb,
+.content-page .container-fluid > .card > .card-body::-webkit-scrollbar-thumb {
+    background-color: #a4b7c1;
+    border-radius: 3px;
+}
+
+.customer-page-card > .card-body::-webkit-scrollbar-thumb:hover,
+.content-page .container-fluid > .card > .card-body::-webkit-scrollbar-thumb:hover {
+    background-color: #386276;
+}
+
+.customer-page-card > .card-body::-webkit-scrollbar-track,
+.content-page .container-fluid > .card > .card-body::-webkit-scrollbar-track {
+    background-color: #f1f1f1;
+}
 </style>
 
 <style>
@@ -347,71 +537,43 @@ nav>div a.nav-item.nav-link:hover, nav>div a.nav-item.nav-link:focus {
 	
 </script>
 <body>
-	<div th:replace="AStartheader :: header"></div>
-	<i class="fa fa-question-circle" style="float: right; margin-top: 10%;"
-		aria-hidden="true" onclick="docEmb('AMLCustGen')" id="ques"></i>
-	<div class="content-page">
+	<div th:insert="AStartheader :: header"></div>
+	<div class="content-page" style="margin-top: 5px;">
 		<div class="content">
-
-
-
-
-
-
-
-
-
-
-			<!--  ***************************************************CUSTOMER SUB TAB MENU*************************************************************  -->
-
-
-			<!--  ***************************************************CUSTOMER SUB TAB MENU STARTS************************************************************* -->
 
 
 
 			<div class="container-fluid">
 
-				<div class="card">
+				<div class="card customer-page-card">
 					<div class="card-header">
 						<div class="float-left">
-							<h4>CUSTOMER GENERAL DETAILS</h4>
+							<h4 th:if="${formmode}=='general'">CUSTOMER GENERAL DETAILS</h4>
+							<h4 th:if="${formmode}=='CustAccount'">CUSTOMER ACCOUNT DETAILS</h4>
+							<h4 th:if="${formmode}=='CustTransaction'">CUSTOMER TRANSACTION DETAILS</h4>
 						</div>
-
+						<div class="btn-group nav-buttons float-right">
+							<button type="button" class="btn btn-xs btn-primary btns"
+								th:if="${formmode}=='general'" id="btnAccount"
+								onclick="ACCOUNTDETAILS();">Account</button>
+							<button type="button" class="btn btn-xs btn-primary btns"
+								th:if="${formmode}=='general'" id="btnTransaction"
+								onclick="TRANSACTIONDETAILS();">Transaction</button>
+							<button type="button" class="btn btn-xs btn-primary btns"
+								th:if="${formmode}=='CustAccount'" id="btnTransaction"
+								onclick="TRANSACTIONDETAILSGeneral();">Transaction</button>
+							<button type="button" class="btn btn-xs btn-primary btns"
+								th:if="${formmode}=='general'" id="btnAudit"
+								onclick="AUDITDETAILS();">Audit</button>
+							<button type="button" class="btn btn-xs btn-primary btns"
+								th:if="${formmode}=='CustAccount'" id="btnAudit"
+								onclick="AUDITDETAILSGeneral();">Audit</button>
+						</div>
 					</div>
 					<div class="card-body">
 
 
 						<div class="form-group">
-
-							<div class="row formline">
-								<button type="button" class="btn btn-primary"
-									style="border: 2px solid black; width: 10%;"
-									th:if="${formmode}=='general'" id="btnHome"
-									onclick="ACCOUNTDETAILS();"
-									th:disabled="${formmode}=='CustAccount' OR ${formmode}=='CustTransaction'">Account</button>
-								<button type="button" class="btn btn-primary "
-									th:if="${formmode}=='general'"
-									style="border: 2px solid black; width: 12%;" id="btnBack"
-									onclick="TRANSACTIONDETAILS();"
-									th:disabled="${formmode}=='CustTransaction'">Transaction</button>
-								<button type="button" class="btn btn-primary "
-									th:if="${formmode}=='CustAccount'"
-									style="border: 2px solid black; width: 12%;" id="btnBack"
-									onclick="TRANSACTIONDETAILSGeneral();"
-									th:disabled="${formmode}=='CustTransaction'">Transaction</button>
-								<button type="button" class="btn btn-primary "
-									th:if="${formmode}=='general'"
-									style="border: 2px solid black; width: 12%;" id="btnBack"
-									onclick="AUDITDETAILS();"
-									th:disabled="${formmode}=='CustTransaction'">Audit</button>
-								<button type="button" class="btn btn-primary "
-									th:if="${formmode}=='CustAccount'"
-									style="border: 2px solid black; width: 12%;" id="btnBack"
-									onclick="AUDITDETAILSGeneral();"
-									th:disabled="${formmode}=='CustTransaction'">Audit</button>
-
-							</div>
-							<label></label>
 							<div th:if="${formmode}=='general'" class=" content">
 								<div class="form-group">
 									<div class="row formline">
@@ -1162,40 +1324,28 @@ nav>div a.nav-item.nav-link:hover, nav>div a.nav-item.nav-link:focus {
 						</div>
 
 					</div>
-				</div>
-			</div>
-			<div class="card-footer text-center"
-				style="background-color: #386276";>
-				<button type="button" class="btn btn-xs btn-primary" id="btnHome"
-					onclick="home();">Home</button>
-				<button type="button" class="btn btn-xs btn-primary"
-									id="btnBack" onclick="back();">Back</button>
-			</div>
-			<div class="modal fade" id="loadermodal" data-backdrop="static"
-					data-keyboard="false">
-					<div
-						class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-						<div class="modal-content" style="background-color: #94b8dd00;">
-							<div class="modal-body" style="text-align: center">
-								<div class="loader">Loading...</div>
-							</div>
-						</div>
+					<div class="card-footer text-center" style="background-color: #386276; height: 40px;">
+						<button type="button" class="btn btn-xs btn-primary" id="btnHome"
+							onclick="home();">Home</button>
+						<button type="button" class="btn btn-xs btn-primary" id="btnBack"
+							onclick="back();">Back</button>
 					</div>
 				</div>
+			</div>
 		</div>
 	</div>
 
-
-
-
-
-
-
-
-
-
-
-
+	<div class="modal fade" id="loadermodal" data-backdrop="static"
+			data-keyboard="false">
+			<div
+				class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+				<div class="modal-content" style="background-color: #94b8dd00;">
+					<div class="modal-body" style="text-align: center">
+						<div class="loader">Loading...</div>
+					</div>
+				</div>
+			</div>
+	</div>
 
 </body>
 </html>

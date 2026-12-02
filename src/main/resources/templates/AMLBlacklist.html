@@ -115,6 +115,12 @@ nav>div a.nav-item.nav-link:hover, nav>div a.nav-item.nav-link:focus {
 	font-size: 12px;
 }
 
+.table .thead-light th {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 10 !important;
+}
+
 /* White table background */
 #usertable,
 #usertable tbody td {
@@ -133,6 +139,195 @@ nav>div a.nav-item.nav-link:hover, nav>div a.nav-item.nav-link:focus {
 
 .btn {
 	line-height: 0.5rem;
+}
+
+/* ==========================================
+   CUSTOMER BLACK LISTING AND CAUTION LISTING - USER PROFILE FORM & LIST STYLE
+   ========================================== */
+
+.container.content {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.container.content > .row {
+    margin-left: -15px !important;
+    margin-right: -15px !important;
+}
+
+.container.content > .row > .col-sm-12 {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+#Ind_ListParameter,
+#Corp_ListParameter {
+    width: 100%;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+#Ind_ListParameter .card,
+#Corp_ListParameter .card {
+    width: 100%;
+    margin: 0 !important;
+    box-sizing: border-box;
+    border: 1px solid #386276;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 165px);
+}
+
+#Ind_ListParameter .card-header,
+#Corp_ListParameter .card-header {
+    background-color: #386276;
+    min-height: 40px;
+    padding: 8px 15px;
+    color: white;
+    z-index: 2;
+    position: relative;
+    font-size: 14px;
+    font-weight: 200;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    flex-shrink: 0;
+}
+
+/* Card Body scrollable when form is large; header, footer & flag stay fixed */
+#Ind_ListParameter .card-body,
+#Corp_ListParameter .card-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 8px 15px !important;
+    margin-bottom: 0 !important;
+    position: relative;
+    z-index: 1;
+}
+
+#Ind_ListParameter .card-body::-webkit-scrollbar,
+#Corp_ListParameter .card-body::-webkit-scrollbar {
+    width: 6px;
+}
+#Ind_ListParameter .card-body::-webkit-scrollbar-track,
+#Corp_ListParameter .card-body::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+#Ind_ListParameter .card-body::-webkit-scrollbar-thumb,
+#Corp_ListParameter .card-body::-webkit-scrollbar-thumb {
+    background: #a4b7c1;
+    border-radius: 3px;
+}
+#Ind_ListParameter .card-body::-webkit-scrollbar-thumb:hover,
+#Corp_ListParameter .card-body::-webkit-scrollbar-thumb:hover {
+    background: #386276;
+}
+
+/* User Profile compact form spacing */
+#Ind_ListParameter .form-group,
+#Corp_ListParameter .form-group {
+    margin-bottom: 0 !important;
+    line-height: normal !important;
+}
+
+#Ind_ListParameter .formline,
+#Corp_ListParameter .formline {
+    margin-bottom: 3px !important;
+    margin-top: 0 !important;
+    min-height: 0 !important;
+    align-items: center;
+}
+
+#Ind_ListParameter .formline > label[style*="height: 2px"],
+#Corp_ListParameter .formline > label[style*="height: 2px"] {
+    display: none !important;
+}
+
+#Ind_ListParameter .form-control,
+#Corp_ListParameter .form-control {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+#Ind_ListParameter br,
+#Corp_ListParameter br {
+    display: none !important;
+}
+
+/* Audit details (flag) - fixed at bottom, full width & same theme as form */
+.audit-table {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 10px 20px !important;
+    background-color: #dbdfe2 !important;
+    border: none !important;
+    border-top: 1px solid #386276 !important;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.audit-table .formline {
+    align-items: center;
+    margin-bottom: 3px !important;
+}
+
+.audit-table .formline:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* Footer - fixed directly above flag */
+#Ind_ListParameter .card-footer,
+#Corp_ListParameter .card-footer {
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 4px 10px !important;
+    margin-bottom: 0 !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    background-color: #386276;
+    border-top: 1px solid #386276;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+#Ind_ListParameter .card-footer .btn,
+#Ind_ListParameter .card-footer button,
+#Corp_ListParameter .card-footer .btn,
+#Corp_ListParameter .card-footer button {
+    height: 30px !important;
+    min-height: 30px !important;
+    line-height: 18px !important;
+    padding: 4px 12px !important;
+    margin: 0 4px !important;
+    font-size: 13px !important;
+    font-weight: 500;
+    border-radius: 3px;
+    box-sizing: border-box;
+    vertical-align: middle;
+}
+
+#Ind_ListParameter .card-header .btn,
+#Corp_ListParameter .card-header .btn {
+    height: 29px !important;
+    min-height: 29px !important;
+    line-height: 17px !important;
+    padding: 4px 12px !important;
+    margin: 0 !important;
+    font-size: 13px !important;
+}
+
+#Ind_ListParameter .btn,
+#Corp_ListParameter .btn {
+    line-height: 18px !important;
 }
 </style>
 <script type="text/javascript">
@@ -1265,10 +1460,9 @@ $(function() {
 							<label></label>
 
 							<!-- ***********************Individual Tab*************************************** -->
-							<div th:if="${formmode}=='Ind_list'" class="container content">
-								<div class="row">
-									<div class="col-sm-12">
-										<div class="card">
+							<div th:if="${formmode}=='Ind_list'" class="row formline" style="margin-top: 10px;">
+								<div class="col-sm-12" style="padding-left: 0 !important; padding-right: 0 !important; width: 100%;">
+									<div class="card" style="width: 100%; margin: 0;">
 											<div class="card-header " id="modheadtitle"
 												style="height: 50px;">
 												<b th:text="${menuname}"></b>
@@ -1283,39 +1477,39 @@ $(function() {
 															style="border-color: #66dbe0;">List</button>
 													</div> -->
 											</div>
-											<div style="height: 350px; overflow-y: scroll; overflow-x: auto; display: block;">
-											<table class="table table-bordered  table-hover table-sm"
-												style="width: 100%" id="usertable">
-												<thead class="thead-light">
+											<div style="max-height: 300px; overflow-y: auto; overflow-x: auto; display: block; margin-bottom: 0; padding-bottom: 0;">
+																											<table class="table  table-bordered  table-hover table-sm"
+																																			id="usertable" style="width: 100%; margin-bottom: 0; ">
+																																			<thead class="thead-light">
 
 													<tr>
-														<th style="width: 9%;">Master Data ID<i
+														<th style="width: 9%;position: sticky; top: 0;">Master Data ID<i
 															class="fas fa-search searchico" style="float: right;"
 															aria-hidden="true" onclick="custmasterdataidsearch()"></i></th>
-														<th style="width: 7%;">Customer ID <i
+														<th style="width: 7%;position: sticky; top: 0;">Customer ID <i
 															class="fas fa-search searchico" style="float: right;"
 															aria-hidden="true" onclick="custidsearch()"></i></th>
-														<th style="width: 12%;">Last name<i
+														<th style="width: 12%;position: sticky; top: 0;">Last name<i
 															class="fas fa-search searchico" style="float: right;"
 															aria-hidden="true" onclick="custlastnamesearch()"></i></th>
-														<th style="width: 14%;">First Name<i
+														<th style="width: 14%;position: sticky; top: 0;">First Name<i
 															class="fas fa-search searchico" style="float: right;"
 															aria-hidden="true" onclick="custfirstnamesearch()"></i></th>
-														<th style="width: 7%;">NID <i
+														<th style="width: 7%;position: sticky; top: 0;">NID <i
 															class="fas fa-search searchico" style="float: right;"
 															aria-hidden="true" onclick="custnidsearch()"></i></th>
-														<th style="width: 7%;">Risk Category <i
+														<th style="width: 7%;position: sticky; top: 0;">Risk Category <i
 															class="fas fa-search searchico" style="float: right;"
 															aria-hidden="true" onclick="custriskcategorysearch()"></i></th>
-														<th style="width: 7%;">Information Source</th>
-														<th style="width: 6%;">Status<i
+														<th style="width: 7%;position: sticky; top: 0;">Information Source</th>
+														<th style="width: 6%;position: sticky; top: 0;">Status<i
 															class="fas fa-search searchico" style="float: right;"
 															aria-hidden="true" onclick="custstatussearch()"></i></th>
-														<th style="width: 9%;">Reasons</th>
-														<th style="width: 8%;">Date freezed<i
+														<th style="width: 9%;position: sticky; top: 0;">Reasons</th>
+														<th style="width: 8%;position: sticky; top: 0;">Date freezed<i
 															class="fas fa-search searchico" style="float: right;"
 															aria-hidden="true" onclick="custdatefreezedsearch()"></i></th>
-														<th style="width: 8%;">Date de-freezed<i
+														<th style="width: 8%;position: sticky; top: 0;">Date de-freezed<i
 															class="fas fa-search searchico" style="float: right;"
 															aria-hidden="true" onclick="custdatedefreezedsearch()"></i></th>
 														<!-- <th style="width: 11%;">Active Product Type<i class="fas fa-search searchico" style="float: right;" aria-hidden="true" onclick="custprodtypesearch()"></i></th> -->
@@ -1424,54 +1618,49 @@ $(function() {
 												</tbody>
 											</table>
 											</div>
-
-
-
-											<!------------------------------ Report Details pagination - shown if paginated -------------------------------------------------->
-											<div class="float-right"
-												th:if="${custIndblackList.totalPages} gt 1">
-												<a href="#"><i class="fas fa-caret-left fa-2x"
-													th:onclick="|getInd_Userlist('prevpage',${custIndblackList.number},${custIndblackList.totalPages});|"></i></a>
-												<input type="text" id="pageno" style="width: 30px"
-													th:value="${custIndblackList.number+1}"
-													th:onchange="|getInd_Userlist('givenpage',${custIndblackList.number},${custIndblackList.totalPages});|"></input>
-												of <font th:text="${custIndblackList.totalPages}"></font> <a
-													href="#"><i class="fas fa-caret-right fa-2x"
-													th:onclick="|getInd_Userlist('nextpage',${custIndblackList.number},${custIndblackList.totalPages});|"></i></a>
-											</div>
-
+										<!------------------------------ Report Details pagination - shown if paginated -------------------------------------------------->
+										<div class="float-right" style="padding: 3px 10px; clear: both;"
+											th:if="${custIndblackList.totalPages} gt 1">
+											<a href="#"><i class="fas fa-caret-left fa-2x"
+												th:onclick="|getInd_Userlist('prevpage',${custIndblackList.number},${custIndblackList.totalPages});|"></i></a>
+											<input type="text" id="pageno" style="width: 30px"
+												th:value="${custIndblackList.number+1}"
+												th:onchange="|getInd_Userlist('givenpage',${custIndblackList.number},${custIndblackList.totalPages});|"></input>
+											of <font th:text="${custIndblackList.totalPages}"></font> <a
+												href="#"><i class="fas fa-caret-right fa-2x"
+												th:onclick="|getInd_Userlist('nextpage',${custIndblackList.number},${custIndblackList.totalPages});|"></i></a>
 										</div>
+
 										<div class="text-center"
-																     style="background-color: #386276;
-																            padding: 5px;
-																            width: 100%;
-																            box-sizing: border-box;
-																            margin: 0;">
-																    <div class="btn-group nav-buttons">
-																        <button type="button"
-																                class="btn btn-xs btn-primary"
-																                id="btnHome"
-																                onclick="home()"
-																                style="margin-right: 10px;">Home</button>
+											style="background-color: #386276;
+												   padding: 5px;
+												   width: 100%;
+												   box-sizing: border-box;
+												   margin: 0;
+												   border-radius: 0 0 5px 5px;
+												   clear: both;">
+											<div class="btn-group nav-buttons">
+												<button type="button"
+														class="btn btn-xs btn-primary"
+														id="btnHome"
+														onclick="home()"
+														style="margin-right: 10px;">Home</button>
 
-																        <button type="button"
-																                class="btn btn-xs btn-primary"
-																                id="btnBack"
-																                onclick="back()">Back</button>
-																    </div>
-																</div>
-
+												<button type="button"
+														class="btn btn-xs btn-primary"
+														id="btnBack"
+														onclick="back()">Back</button>
+											</div>
+										</div>
 									</div>
-
 								</div>
 							</div>
 
 						</div>
 						<div
 							th:if="${formmode}=='Ind_edit' OR ${formmode}=='Ind_add' OR ${formmode}=='Ind_view' OR ${formmode}=='Ind_verify'OR ${formmode}=='Ind_delete'"
-							class="container content">
-							<div class="row">
-								<div class="col-sm-12 " style="width: 100%;">
+							class="row formline" style="margin-top: 10px;">
+							<div class="col-sm-12" style="padding-left: 0 !important; padding-right: 0 !important; width: 100%;">
 
 									<form action="#" th:object="${Ind_ListParameter}" method="POST"
 										autocomplete="off" id="Ind_ListParameter">
@@ -1814,40 +2003,36 @@ $(function() {
 
 
 												</div>
-
-
-
-												<div class="card-footer text-center" style="height: 48px;">
-													<button th:if="${formmode}=='Ind_delete'" type="button"
-														class="btn btn-xs btn-primary" style="margin-top: -16px;"
-														onclick="Ind_submitform(this);" form="Ind_ListParameter"
-														id="btnDelete" th:attr="data-formmode=${formmode}">Delete</button>
-
-													<button th:if="${formmode}=='Ind_verify'" type="button"
-														class="btn btn-xs btn-primary" style="margin-top: -12px;"
-														onclick="Ind_verifyform(this);" form="Ind_ListParameter"
-														id="btnVerify" th:attr="data-formmode=${formmode}">Verify</button>
-
-													<button
-														th:if="${formmode}=='Ind_edit' OR ${formmode}=='Ind_add'"
-														type="button" style="margin-top: -12px;"
-														class="btn btn-xs btn-primary"
-														onclick="Ind_submitform(this);" form="Ind_ListParameter"
-														id="btnSubmit" th:attr="data-formmode=${formmode}">Submit</button>
-
-													<!-- <button type="button" class="btn btn-xs btn-primary"
-																	id="btnHome" style="margin-top: -12px;"
-																	onclick="homeDialog();">Home</button> -->
-
-													<button type="button" class="btn btn-xs btn-primary"
-														id="btnBack" style="margin-top: -12px;" onclick="back1();">Back</button>
-
-												</div>
 											</div>
-										</div>
 
-										<div class="container content"
-											style="border: 1px solid #36404a; padding: 15px;">
+											<div class="card-footer text-center" style="height: 40px;">
+												<button th:if="${formmode}=='Ind_delete'" type="button"
+													class="btn btn-xs btn-primary"
+													onclick="Ind_submitform(this);" form="Ind_ListParameter"
+													id="btnDelete" th:attr="data-formmode=${formmode}">Delete</button>
+
+												<button th:if="${formmode}=='Ind_verify'" type="button"
+													class="btn btn-xs btn-primary"
+													onclick="Ind_verifyform(this);" form="Ind_ListParameter"
+													id="btnVerify" th:attr="data-formmode=${formmode}">Verify</button>
+
+												<button
+													th:if="${formmode}=='Ind_edit' OR ${formmode}=='Ind_add'"
+													type="button"
+													class="btn btn-xs btn-primary"
+													onclick="Ind_submitform(this);" form="Ind_ListParameter"
+													id="btnSubmit" th:attr="data-formmode=${formmode}">Submit</button>
+
+												<!-- <button type="button" class="btn btn-xs btn-primary"
+																id="btnHome"
+																onclick="homeDialog();">Home</button> -->
+
+												<button type="button" class="btn btn-xs btn-primary"
+													id="btnBack" onclick="back1();">Back</button>
+											</div>
+
+											<div class="audit-table"
+												style="padding: 10px 20px; background-color: #dbdfe2; border-top: 1px solid #386276; margin: 0;">
 											<div class="row formline">
 
 												<label class="col-sm-2">Entry User</label>
@@ -1954,12 +2139,12 @@ $(function() {
 
 
 										</div>
+										</div>
 
 									</form>
 
 								</div>
 							</div>
-						</div>
 
 
 						<!------------------------Pop window - Domain  list Ends--------------------------------->
@@ -2119,13 +2304,12 @@ $(function() {
 						<!-- ***********************Corporate Black list tab*************************************** -->
 						<!-- ***********************Corporate Black list tab*************************************** -->
 
-						<div th:if="${formmode}=='Corp_list'" class="container content"
-							id="abc">
-							<div class="row">
-								<div class="col-sm-12">
-									<div class="card-header " id="modheadtitle"
-										style="height: 50px;">
-										<b th:text="${menuname_corp}"></b>
+						<div th:if="${formmode}=='Corp_list'" class="row formline" id="abc" style="margin-top: 10px;">
+							<div class="col-sm-12" style="padding-left: 0 !important; padding-right: 0 !important; width: 100%;">
+								<div class="card" style="width: 100%; margin: 0;">
+										<div class="card-header " id="modheadtitle"
+											style="height: 50px;">
+											<b th:text="${menuname_corp}"></b>
 
 										<!-- 	<div class="btn-group nav-buttons float-right">
 														<button type="button" class="btn btn-xs btn-primary "
@@ -2139,37 +2323,38 @@ $(function() {
 															style="border-color: #66dbe0;">List</button>
 													</div> -->
 									</div>
-									<table class="table table-bordered  table-hover table-sm"
-										style="width: 100%" id="usertable">
-										<thead class="thead-light">
+									<div style="max-height: 300px; overflow-y: auto; overflow-x: auto; display: block; margin-bottom: 0; padding-bottom: 0;">
+																									<table class="table  table-bordered  table-hover table-sm"
+																																	id="usertable" style="width: 100%; margin-bottom: 0; ">
+																																	<thead class="thead-light">
 
 											<tr>
-												<th style="width: 8%;">Master Data ID<i
+												<th style="width: 8%;position: sticky; top: 0;">Master Data ID<i
 													class="fas fa-search searchico" style="float: right;"
 													aria-hidden="true" onclick="custmasterdataidsearchCorp()"></i></th>
-												<th style="width: 7%;">Customer ID <i
+												<th style="width: 7%;position: sticky; top: 0;">Customer ID <i
 													class="fas fa-search searchico" style="float: right;"
 													aria-hidden="true" onclick="custidsearchCorp()"></i></th>
 												<!-- 														<th style="width:14%;">Last name<i class="fas fa-search searchico" style="float: right;"aria-hidden="true" onclick="custlastnamesearchCorp()"></i></th>
  -->
-												<th style="width: 13%;">Corporate Name<i
+												<th style="width: 13%;position: sticky; top: 0;">Corporate Name<i
 													class="fas fa-search searchico" style="float: right;"
 													aria-hidden="true" onclick="custfirstnamesearchCorp()"></i></th>
-												<th style="width: 8%;">BRN <i
+												<th style="width: 8%;position: sticky; top: 0;">BRN <i
 													class="fas fa-search searchico" style="float: right;"
 													aria-hidden="true" onclick="custnidsearchCorp()"></i></th>
-												<th style="width: 7%;">Risk Category <i
+												<th style="width: 7%;position: sticky; top: 0;">Risk Category <i
 													class="fas fa-search searchico" style="float: right;"
 													aria-hidden="true" onclick="custriskcategorysearchCorp()"></i></th>
 												<!-- <th>Sector</th> -->
-												<th style="width: 5%;">Status<i
+												<th style="width: 5%;position: sticky; top: 0;">Status<i
 													class="fas fa-search searchico" style="float: right;"
 													aria-hidden="true" onclick="custstatussearchCorp()"></i></th>
-												<th style="width: 8%;">Reasons</th>
-												<th style="width: 8%;">Date freezed<i
+												<th style="width: 8%;position: sticky; top: 0;">Reasons</th>
+												<th style="width: 8%;position: sticky; top: 0;">Date freezed<i
 													class="fas fa-search searchico" style="float: right;"
 													aria-hidden="true" onclick="custdatefreezedsearchCorp()"></i></th>
-												<th style="width: 8%;">Date de-freezed<i
+												<th style="width: 8%;position: sticky; top: 0;">Date de-freezed<i
 													class="fas fa-search searchico" style="float: right;"
 													aria-hidden="true" onclick="custdatedefreezedsearchCorp()"></i></th>
 												<!-- 															<th style="width: 11%;">Active Product Type<i class="fas fa-search searchico" style="float: right;" aria-hidden="true" onclick="custprodtypesearchCorp()"></i></th>
@@ -2271,26 +2456,29 @@ $(function() {
 											</tr>
 										</tbody>
 									</table>
-
-
-
-									<!------------------------------ Report Details pagination - shown if paginated -------------------------------------------------->
-									<div class="float-right"
-										th:if="${custCorpblackList.totalPages} gt 1">
-										<a href="#"><i class="fas fa-caret-left fa-2x"
-											th:onclick="|getCorp_Userlist('prevpage',${custCorpblackList.number},${custCorpblackList.totalPages});|"></i></a>
-										<input type="text" id="pageno" style="width: 30px"
-											th:value="${custCorpblackList.number+1}"
-											th:onchange="|getCorp_Userlist('givenpage',${custCorpblackList.number},${custCorpblackList.totalPages});|"></input>
-										of <font th:text="${custCorpblackList.totalPages}"></font> <a
-											href="#"><i class="fas fa-caret-right fa-2x"
-											th:onclick="|getCorp_Userlist('nextpage',${custCorpblackList.number},${custCorpblackList.totalPages});|"></i></a>
 									</div>
+								<!------------------------------ Report Details pagination - shown if paginated -------------------------------------------------->
+								<div class="float-right" style="padding: 3px 10px; clear: both;"
+									th:if="${custCorpblackList.totalPages} gt 1">
+									<a href="#"><i class="fas fa-caret-left fa-2x"
+										th:onclick="|getCorp_Userlist('prevpage',${custCorpblackList.number},${custCorpblackList.totalPages});|"></i></a>
+									<input type="text" id="pageno" style="width: 30px"
+										th:value="${custCorpblackList.number+1}"
+										th:onchange="|getCorp_Userlist('givenpage',${custCorpblackList.number},${custCorpblackList.totalPages});|"></input>
+									of <font th:text="${custCorpblackList.totalPages}"></font> <a
+										href="#"><i class="fas fa-caret-right fa-2x"
+										th:onclick="|getCorp_Userlist('nextpage',${custCorpblackList.number},${custCorpblackList.totalPages});|"></i></a>
 								</div>
-								<div class="text-center"
-									style="background-color: #386276; padding: 5px; width: 100%;">
 
-									<div class="btn-group nav-buttons " style="align: center;">
+								<div class="text-center"
+									style="background-color: #386276;
+										   padding: 5px;
+										   width: 100%;
+										   box-sizing: border-box;
+										   margin: 0;
+										   border-radius: 0 0 5px 5px;
+										   clear: both;">
+									<div class="btn-group nav-buttons">
 										<button type="button" class="btn btn-xs btn-primary"
 											id="btnCorp_home" onclick="Corp_home()"
 											style="margin-right: 10px;">Home</button>
@@ -2299,16 +2487,14 @@ $(function() {
 									</div>
 								</div>
 
+								</div>
 							</div>
-
 						</div>
-					</div>
 
 					<div
 						th:if="${formmode}=='Corp_edit' OR ${formmode}=='Corp_add' OR ${formmode}=='Corp_view' OR ${formmode}=='Corp_verify' OR ${formmode}=='Corp_delete'"
-						class="container content">
-						<div class="row">
-							<div class="col-sm-22 " style="width: 100%;">
+						class="row formline" style="margin-top: 10px;">
+						<div class="col-sm-12" style="padding-left: 0 !important; padding-right: 0 !important; width: 100%;">
 
 								<form action="#" th:object="${Corp_ListParameter}" method="POST"
 									autocomplete="off" id="Corp_ListParameter">
@@ -2614,41 +2800,37 @@ $(function() {
 
 
 											</div>
-
-
-
-											<div class="card-footer text-center" style="height: 48px;">
-												<button th:if="${formmode}=='Corp_delete'" type="button"
-													class="btn btn-xs btn-primary" style="margin-top: -16px;"
-													onclick="Corp_submitform(this);" form="Corp_ListParameter"
-													id="btnDelete" th:attr="data-formmode_corp=${formmode}">Delete</button>
-
-												<button th:if="${formmode}=='Corp_verify'" type="button"
-													class="btn btn-xs btn-primary" style="margin-top: -12px;"
-													onclick="Corp_verifyform(this);" form="Corp_ListParameter"
-													id="btnVerify" th:attr="data-formmode_corp=${formmode}">Verify</button>
-
-												<button
-													th:if="${formmode}=='Corp_edit' OR ${formmode}=='Corp_add'"
-													type="button" style="margin-top: -12px;"
-													class="btn btn-xs btn-primary"
-													onclick="Corp_submitform(this);" form="Corp_ListParameter"
-													id="btnSubmit" th:attr="data-formmode_corp=${formmode}">Submit</button>
-
-												<!-- 	<button type="button" class="btn btn-xs btn-primary"
-																	id="btnCorp_home" style="margin-top: -12px;"
-																	onclick="Corp_home1();">Home</button> -->
-
-												<button type="button" class="btn btn-xs btn-primary"
-													id="btnCorp_back" style="margin-top: -12px;"
-													onclick="Corp_back1();">Back</button>
-
-											</div>
 										</div>
-									</div>
 
-									<div class="container content"
-										style="border: 1px solid #36404a; padding: 15px;">
+										<div class="card-footer text-center" style="height: 40px;">
+											<button th:if="${formmode}=='Corp_delete'" type="button"
+												class="btn btn-xs btn-primary"
+												onclick="Corp_submitform(this);" form="Corp_ListParameter"
+												id="btnDelete" th:attr="data-formmode_corp=${formmode}">Delete</button>
+
+											<button th:if="${formmode}=='Corp_verify'" type="button"
+												class="btn btn-xs btn-primary"
+												onclick="Corp_verifyform(this);" form="Corp_ListParameter"
+												id="btnVerify" th:attr="data-formmode_corp=${formmode}">Verify</button>
+
+											<button
+												th:if="${formmode}=='Corp_edit' OR ${formmode}=='Corp_add'"
+												type="button"
+												class="btn btn-xs btn-primary"
+												onclick="Corp_submitform(this);" form="Corp_ListParameter"
+												id="btnSubmit" th:attr="data-formmode_corp=${formmode}">Submit</button>
+
+											<!-- 	<button type="button" class="btn btn-xs btn-primary"
+																id="btnCorp_home"
+																onclick="Corp_home1();">Home</button> -->
+
+											<button type="button" class="btn btn-xs btn-primary"
+												id="btnCorp_back"
+												onclick="Corp_back1();">Back</button>
+										</div>
+
+										<div class="audit-table"
+											style="padding: 10px 20px; background-color: #dbdfe2; border-top: 1px solid #386276; margin: 0;">
 										<div class="row formline">
 
 											<label class="col-sm-2">Entry User</label>
@@ -2753,12 +2935,12 @@ $(function() {
 
 
 									</div>
+									</div>
 
 								</form>
 
 							</div>
 						</div>
-					</div>
 
 					<!------------------------Pop window - Domain  list Ends--------------------------------->
 

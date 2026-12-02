@@ -20,5 +20,8 @@ public interface STR_REPOSITRY extends JpaRepository<AML_STR_ENTITY, String> {
 	
 	@Query(value = "select * from \"AML\".\"BAML_STR_TABLE\" where substring(\"TABLE_KEY\", 1, ?2) = ?1", nativeQuery = true)
 	AML_STR_ENTITY getCustAuditlist(Date tran_date);
+
+	@Query(value = "SELECT * FROM \"AML\".\"BAML_STR_TABLE\" WHERE \"REPORT_ID\" = ?1", nativeQuery = true)
+	AML_STR_ENTITY getByReportId(String reportId);
 	
 }

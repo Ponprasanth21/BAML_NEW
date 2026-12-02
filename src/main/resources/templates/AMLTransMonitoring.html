@@ -55,39 +55,163 @@
 	cursor: pointer;
 }
 
-.select {
-	/* margin-top: -93px;
-	margin-left: 645px; */
-	float: right;
-	background-color: #e3e3e4;
-	color: #5d3739;
-	/* width: 17%;
-	padding: 5px; */
+.underline:hover {
+	color: #056b9c;
+	font-weight: 600;
 }
+
+.customcol {
+	padding-left: 0px !important;
+	padding-right: 0px !important;
+}
+
+/* Main content width - use full available space */
+.container.content {
+	width: 100% !important;
+	max-width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+/* Header styling */
+#modheadtitle {
+	background-color: #386276;
+	color: #ffffff;
+	min-height: 40px;
+	height: 50px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0.65rem 1.3rem !important;
+	border-radius: 5px 5px 0 0;
+	margin: 0 !important;
+	box-sizing: border-box;
+	border: 1px solid #386276;
+	border-bottom: none;
+}
+
+#modheadtitle b {
+	font-size: 15px;
+	font-weight: 600;
+	color: #ffffff;
+}
+
+/* Filter form section */
+.filter-card-body {
+	background-color: #fdfdfd;
+	padding: 15px 20px 10px 20px;
+	border: 1px solid #386276;
+	border-top: none;
+	margin: 0;
+}
+
+.filter-card-body .formline {
+	margin-bottom: 8px;
+	align-items: center;
+}
+
+.filter-card-body label {
+	font-size: 12px;
+	font-weight: 600;
+	margin-bottom: 0;
+	color: #333333;
+}
+
+/* Table container styling - zero gap */
+.table-scroll-container {
+	max-height: calc(100vh - 360px);
+	min-height: 250px;
+	overflow-y: auto;
+	overflow-x: auto;
+	display: block;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 1px solid #386276;
+	border-top: none;
+	border-bottom: none;
+	background-color: #ffffff;
+}
+
+.table-scroll-container::-webkit-scrollbar {
+	width: 6px;
+	height: 6px;
+}
+.table-scroll-container::-webkit-scrollbar-track {
+	background: #f1f1f1;
+}
+.table-scroll-container::-webkit-scrollbar-thumb {
+	background: #a4b7c1;
+	border-radius: 3px;
+}
+.table-scroll-container::-webkit-scrollbar-thumb:hover {
+	background: #386276;
+}
+
+/* Table styling */
+#usertable {
+	width: 100%;
+	margin-bottom: 0 !important;
+	border-collapse: collapse;
+}
+
 #usertable thead th {
-    font-weight: 600 !important;
+	font-weight: 600 !important;
 	padding: 8px 9px;
 	font-size: 12px;
+	position: sticky !important;
+	top: 0 !important;
+	z-index: 10;
+	background-color: #e9ecef !important;
+	border-top: none;
 }
 
 /* White table background */
 #usertable,
 #usertable tbody td {
-    background-color: #ffffff !important;
+	background-color: #ffffff !important;
+	font-size: 12px;
+	padding: 6px 9px;
+	vertical-align: middle;
 }
 
 /* Keep hover effect subtle */
 #usertable tbody tr:hover td {
-    background-color: #f8f9fa !important;
+	background-color: #dce5ed !important;
 }
 
-/* Table row hover color */
-#usertable tbody tr:hover td {
-    background-color: #dce5ed !important;
+/* Pagination container */
+.pagination-panel {
+	background-color: #fdfdfd;
+	padding: 6px 15px;
+	border: 1px solid #386276;
+	border-top: none;
+	border-bottom: none;
+	margin: 0;
 }
 
-.btn {
-	line-height: 0.5rem;
+/* Footer styling - zero gap */
+.footer-panel {
+	background-color: #386276;
+	padding: 5px;
+	width: 100%;
+	box-sizing: border-box;
+	margin: 0 !important;
+	border-radius: 0 0 5px 5px;
+	border: 1px solid #386276;
+	border-top: none;
+	clear: both;
+}
+
+.nav-buttons .btn {
+	height: 30px !important;
+	min-height: 30px !important;
+	line-height: 18px !important;
+	padding: 4px 12px !important;
+	font-size: 13px !important;
+	font-weight: 500;
+	border-radius: 3px;
+	box-sizing: border-box;
+	vertical-align: middle;
 }
 </style>
 <script type="text/javascript">
@@ -1061,145 +1185,90 @@ function getUserlist(mode, num, maxpage) {
 
 <body>
 	<div th:insert="AStartheader :: header"></div>
-		<div class="content-page" style="margin-top: 5px;">
+	<div class="content-page" style="margin-top: 5px;">
 		<div class="content">
 			<div class="container-fluid">
-
 				<div class="row">
-					<div class="col-sm-12">
+					<div class="col-sm-12 customcol">
+						<!-- Header -->
 						<div class="card-header" id="modheadtitle">
 							<b>Transaction Monitoring</b>
 						</div>
-					</div>
-				</div>
-			</div>
 
+						<!-- Filter Form Section (zero gap to header) -->
+						<div class="filter-card-body">
+							<form action="#" th:object="${TransMonitoring}" method="POST" autocomplete="off" id="TransMonitoring">
+								<input type="hidden" id="rule_code_id" th:value="${rulecode}">
+								<input type="hidden" id="activated_date" th:value="${fromdate}">
+								<input type="hidden" id="lowvalue1" th:value="${lowvalue}">
+								<input type="hidden" id="highvalue1" th:value="${highvalue}">
+								<input type="hidden" id="noofdays" th:value="${noofdays}">
+								<input type="hidden" id="threshold" th:value="${threshold}">
 
-			<label></label>
-
-			<!---------------------rule input form Starts-------------------------------------------------->
-			<div class="container content">
-				<div class="row">
-					<div class="col-sm-12 ">
-						<form action="#" th:object="${TransMonitoring}" method="POST"
-							autocomplete="off" id="TransMonitoring">
-							<div class="card">
-								<!-- <div class="card-body" style="height: 1px;">
-
-								<select class="select btn btn-secondary btn-sm" id="value"
-									name="value" style="float: left; font-size: 13px;">
-									<option value="default">Rule Id</option>
-									<option id="option"
-										th:each="transmonitoring : ${transactionMonitoring}"
-										th:value="${transmonitoring.rule_code}"
-										th:text="${transmonitoring.rule_code}"></option>
-								</select>
-
-							</div> -->
-								<div class="card-body">
-									<div class="row formline">
-
-
-
-
-										<label class="col-sm-2">Rule Code</label>
-										<div class="col-sm-3">
-											<select class="form-control form-control-sm" id="rule_code" name="rule_code" onchange="ruleCodeSelected(this)">
-												<option value="">-- Select Rule Code --</option>
-												<option th:each="rule : ${transactionMonitoring}"
-													th:value="${rule.rule_code}"
-													th:text="${rule.rule_code} + ' - ' + ${rule.rule_code_desc}"
-													th:attr="data-desc=${rule.rule_code_desc},data-low=${rule.low_value},data-high=${rule.high_value},data-threshold=${rule.threshold_limit},data-days=${rule.no_of_days}"
-													th:selected="${rule.rule_code == rulecode}">
-												</option>
-											</select>
-										</div>
-										<div class="col-sm-1">
-											<a href="javascript:void(0);"><i class="fas fa-search searchico"
-												data-toggle="modal" data-target="#finusers" id="iconacc" title="Search Rule"></i></a>
-										</div>
-
-										<label class="col-sm-2">Code Description</label>
-										<div class="col-sm-3">
-											<input type="hidden" id="activated_date" th:value="${fromdate}">
-											<input type="hidden" id="lowvalue1" th:value="${lowvalue}">
-											<input type="hidden" id="highvalue1" th:value="${highvalue}">
-											<input type="hidden" id="noofdays" th:value="${noofdays}">
-											<input type="hidden" id="threshold" th:value="${threshold}">
-											<input type="text" th:value="${ruledescription}"
-												id="rule_code_desc" name="rule_code_desc"
-												class="form-control form-control-sm" autocomplete="off"
-												readonly style="background-color: #e9ecef;" />
-										</div>
-										<div class="col-sm-1"></div>
-
+								<div class="row formline">
+									<label class="col-sm-2">Rule Code</label>
+									<div class="col-sm-3">
+										<select class="form-control form-control-sm" id="rule_code" name="rule_code" onchange="ruleCodeSelected(this)">
+											<option value="">-- Select Rule Code --</option>
+											<option th:each="rule : ${transactionMonitoring}"
+												th:value="${rule.rule_code}"
+												th:text="${rule.rule_code} + ' - ' + ${rule.rule_code_desc}"
+												th:attr="data-rolecodedesc=${rule.rule_code_desc},data-low=${rule.low_value},data-high=${rule.high_value},data-threshold=${rule.threshold_limit},data-date=${rule.no_of_days}"
+												th:selected="${rule.rule_code == rulecode}">
+											</option>
+										</select>
+									</div>
+									<div class="col-sm-1">
+										<a href="javascript:void(0);"><i class="fas fa-search searchico"
+											data-toggle="modal" data-target="#finusers" id="iconacc" title="Search Rule"></i></a>
 									</div>
 
-									<label></label>
-
-									<div class="row formline">
-
-										<label class="col-sm-2">Report Date</label>
-										<div class="col-sm-3">
-											<input type="text" th:value="${today}" id="suspended_date"
-												name="suspended_date" placeholder="dd/mm/yyyy"
-												class="form-control form-control-sm" autocomplete="off" />
-										</div>
-										<div class="col-sm-1">
-											<a href="javascript:void(0);" onclick="gettrans();" title="Search"><i class="fas fa-arrow-circle-right" style="font-size: 20px; color: #386276; margin-top: 5px; cursor: pointer;"></i></a>
-										</div>
-										<label class="col-sm-2">No Of Days</label>
-										<div class="col-sm-3">
-											<input type="text" id="noofdays1" th:value="${noofdays}"
-												name="noofdays" style="background-color: #e9ecef"
-												class="form-control form-control-sm" autocomplete="off" readonly />
-										</div>
+									<label class="col-sm-2">Code Description</label>
+									<div class="col-sm-3">
+										<input type="text" th:value="${ruledescription}"
+											id="rule_code_desc" name="rule_code_desc"
+											class="form-control form-control-sm" autocomplete="off"
+											readonly style="background-color: #e9ecef;" />
 									</div>
-										<label></label>
-
-									<div class="row formline">
-
-										<label class="col-sm-2">Celling(Rs)</label>
-										<div class="col-sm-3">
-											<input type="text" id="lowvalue12" 
-											th:value="${lowvalue != null ? #numbers.formatDecimal(lowvalue, 1, 'COMMA', 2, 'POINT') : ''}"
-												name="lowvalue12" style="background-color: #e9ecef"
-												class="form-control form-control-sm" autocomplete="off" readonly />
-										</div>
-										<div class="col-sm-1">
-										</div>
-										
-									</div>
+									<div class="col-sm-1"></div>
 								</div>
-								<label></label>
 
-							</div>
-						</form>
-					</div>
-				</div>
-			</div>
+								<div class="row formline">
+									<label class="col-sm-2">Report Date</label>
+									<div class="col-sm-3">
+										<input type="text" th:value="${today}" id="suspended_date"
+											name="suspended_date" placeholder="dd/mm/yyyy"
+											class="form-control form-control-sm" autocomplete="off" />
+									</div>
+									<div class="col-sm-1">
+										<a href="javascript:void(0);" onclick="gettrans();" title="Search"><i class="fas fa-arrow-circle-right" style="font-size: 20px; color: #386276; margin-top: 5px; cursor: pointer;"></i></a>
+									</div>
 
+									<label class="col-sm-2">No Of Days</label>
+									<div class="col-sm-3">
+										<input type="text" id="noofdays1" th:value="${noofdays}"
+											name="noofdays" style="background-color: #e9ecef"
+											class="form-control form-control-sm" autocomplete="off" readonly />
+									</div>
+									<div class="col-sm-1"></div>
+								</div>
 
+								<div class="row formline">
+									<label class="col-sm-2">Ceiling(Rs)</label>
+									<div class="col-sm-3">
+										<input type="text" id="lowvalue12" 
+											th:value="${lowvalue != null ? #numbers.formatDecimal(lowvalue, 1, 'COMMA', 2, 'POINT') : ''}"
+											name="lowvalue12" style="background-color: #e9ecef"
+											class="form-control form-control-sm" autocomplete="off" readonly />
+									</div>
+									<div class="col-sm-7"></div>
+								</div>
+							</form>
+						</div>
 
-
-
-
-
-
-
-
-			<div th:if="${formmode}=='tranlist'" class="container content">
-				<div class="row">
-					<div class="col-sm-12">
-						<div style="height: 350px; overflow-y: scroll; overflow-x: auto; display: block;">
-
-						<div class="table-responsive"
-							style="overflow-x: scroll; overflow-y: hidden;">
-
-
-							<table class="table table-bordered  table-hover table-sm"
-								style="width: 100%"
-								id="usertable">
+						<!-- Table Section (when formmode=='tranlist') directly attached with zero gap -->
+						<div th:if="${formmode}=='tranlist'" class="table-scroll-container">
+							<table class="table table-bordered table-hover table-sm" id="usertable">
 								<thead class="thead-light">
 									<tr>
 										<th>Tran Type</th>
@@ -1214,8 +1283,7 @@ function getUserlist(mode, num, maxpage) {
 								</thead>
 								<tbody>
 									<tr th:if="${TransactionMaster == null || TransactionMaster.totalElements == 0}">
-										<td colspan="8" style="text-align: center; color: red">No
-											record available for this period</td>
+										<td colspan="8" style="text-align: center; color: red">No record available for this period</td>
 									</tr>
 
 									<tr th:if="${TransactionMaster != null && TransactionMaster.totalElements != 0}"
@@ -1238,77 +1306,56 @@ function getUserlist(mode, num, maxpage) {
 											<td th:case="'SC'">Service Charge</td>
 											<td th:case="*" th:text="${transactionMaster.tran_sub_type}"></td>
 										</th:block>
-										<td
-											th:text="${transactionMaster.tran_date != null ? #dates.format(transactionMaster.tran_date,'dd/MM/yyyy') : ''}"></td>
+										<td th:text="${transactionMaster.tran_date != null ? #dates.format(transactionMaster.tran_date,'dd/MM/yyyy') : ''}"></td>
 										<td class="underline" onclick="fnClickTran(this);"
 											th:attr="data-tran_id=${transactionMaster.transactionmasterembeddedid?.tran_id},data-tran_date=${transactionMaster.tran_date != null ? #dates.format(transactionMaster.tran_date,'dd-MMM-yyyy') : ''},data-foracid=${transactionMaster.aCCT_MASTER?.foracid},data-parttran=${transactionMaster.part_tran_srl_num}"
 											th:text="${transactionMaster.transactionmasterembeddedid?.tran_id}">
 										</td>
-										<th:block
-											th:switch="${transactionMaster.transactionmasterembeddedid?.part_tran_type}">
+										<th:block th:switch="${transactionMaster.transactionmasterembeddedid?.part_tran_type}">
 											<td th:case="'D'">Debit</td>
 											<td th:case="'C'">Credit</td>
 											<td th:case="*" th:text="${transactionMaster.transactionmasterembeddedid?.part_tran_type}"></td>
 										</th:block>
 										<td th:text="${transactionMaster.tran_crncy_code != null ? transactionMaster.tran_crncy_code : (transactionMaster.crncy_code != null ? transactionMaster.crncy_code : 'MUR')}"></td>
-										<td
-											th:text="${transactionMaster.tran_amt != null ? #numbers.formatDecimal(transactionMaster.tran_amt, 1, 'COMMA', 2, 'POINT') : ''}"
-											align="right"></td>
+										<td th:text="${transactionMaster.tran_amt != null ? #numbers.formatDecimal(transactionMaster.tran_amt, 1, 'COMMA', 2, 'POINT') : ''}" align="right"></td>
 										<td class="underline" onclick="fnClickAcct(this);"
 											th:attr="data-acctnum=${transactionMaster.aCCT_MASTER?.foracid != null ? transactionMaster.aCCT_MASTER?.foracid : transactionMaster.cust_id},data-custid=${transactionMaster.aCCT_MASTER?.cif_id != null ? transactionMaster.aCCT_MASTER?.cif_id : transactionMaster.cust_id},data-acid=${transactionMaster.aCCT_MASTER?.acid}"
 											th:text="${transactionMaster.aCCT_MASTER?.foracid != null ? transactionMaster.aCCT_MASTER?.foracid : transactionMaster.cust_id}"></td>
 									</tr>
 								</tbody>
 							</table>
+						</div>
+
+						<!-- Pagination Section -->
+						<div class="pagination-panel clearfix" th:if="${formmode}=='tranlist' and ${TransactionMaster != null} and ${TransactionMaster.totalPages gt 1}">
+							<div class="float-right">
+								<a href="javascript:void(0);"><i class="fas fa-caret-left fa-2x"
+									th:onclick="|getUserlist('prevpage',${TransactionMaster.number},${TransactionMaster.totalPages});|"></i></a>
+								<input type="text" id="pageno" style="width: 30px; text-align: center;"
+									th:value="${TransactionMaster.number+1}"
+									th:onchange="|getUserlist('givenpage',${TransactionMaster.number},${TransactionMaster.totalPages});|"></input>
+								of <font th:text="${TransactionMaster.totalPages}"></font>
+								<a href="javascript:void(0);"><i class="fas fa-caret-right fa-2x"
+									th:onclick="|getUserlist('nextpage',${TransactionMaster.number},${TransactionMaster.totalPages});|"></i></a>
 							</div>
 						</div>
-						<div class="float-right"
-							th:if="${TransactionMaster.totalPages} gt 1">
-							<a href="javascript:void(0);"><i class="fas fa-caret-left fa-2x"
-								th:onclick="|getUserlist('prevpage',${TransactionMaster.number},${TransactionMaster.totalPages});|"></i></a>
-							<input type="text" id="pageno" style="width: 30px"
-								th:value="${TransactionMaster.number+1}"
-								th:onchange="|getUserlist('givenpage',${TransactionMaster.number},${TransactionMaster.totalPages});|"></input>
-							of <font th:text="${TransactionMaster.totalPages}"></font> <a
-								href="javascript:void(0);"><i class="fas fa-caret-right fa-2x"
-								th:onclick="|getUserlist('nextpage',${TransactionMaster.number},${TransactionMaster.totalPages});|"></i></a>
+
+						<!-- Footer Panel directly attached (zero gap) -->
+						<div class="text-center footer-panel">
+							<div class="btn-group nav-buttons">
+								<button type="button" class="btn btn-xs btn-primary" id="btnHome" onclick="home()" style="margin-right: 10px;">Home</button>
+								<button type="button" class="btn btn-xs btn-primary" id="btnBack" onclick="back()">Back</button>
+							</div>
 						</div>
-
-
-
-
-
 					</div>
 				</div>
 			</div>
-
-
-			<div class="col-sm-12 ">
-			<div class="text-center"
-			     style="background-color: #386276;
-			            padding: 5px;
-			            width: 100%;
-			            box-sizing: border-box;
-			            margin: 0;">
-			    <div class="btn-group nav-buttons">
-			        <button type="button"
-			                class="btn btn-xs btn-primary"
-			                id="btnHome"
-			                onclick="home()"
-			                style="margin-right: 10px;">Home</button>
-
-			        <button type="button"
-			                class="btn btn-xs btn-primary"
-			                id="btnBack"
-			                onclick="back()">Back</button>
-			    </div>
-			</div>
-			</div>
+		</div>
+	</div>
 
 
 			<div class="modal fade" id="finusers">
-				<div
-					class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+				<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
 					<div class="modal-content" style="border: 2px solid black;">
 
 						<!-- Modal Header -->
@@ -1320,73 +1367,51 @@ function getUserlist(mode, num, maxpage) {
 						<!-- Modal body -->
 						<div class="modal-body" style="background-color: #e6eaed;">
 							<div style="height: 350px; overflow-y: scroll; overflow-x: auto; display: block;">
-							<table class="table table-hover" id="finusertb">
-								<thead class="thead-light" style="background-color: #386276;">
-									<tr>
-										<th
-											style="color: #ffffff; width: 100px; background-color: #386276; border-color: #495561; font-size: 11px;">Rule
-											Code</th>
-										<th
-											style="color: #ffffff; background-color: #386276; border-color: #495561; font-size: 11px;">Rule
-											Code Description</th>
-
-									</tr>
-								</thead>
-								<tbody>
-									<tr th:each="alert: ${transactionMonitoring}"
-										th:attr="data-rulecode=${alert.rule_code},data-low=${alert.low_value},data-high = ${alert.high_value},data-rolecodedesc =${alert.rule_code_desc},data-date = ${alert.no_of_days},data-threshold =${alert.threshold_limit}"
-										th:id="${alert.rule_code}" th:onclick="finuser(this)"
-										class="userlist1">
-										<td style="color: black;" th:text="${alert.rule_code}"></td>
-										<td style="color: black;" th:text="${alert.rule_code_desc}"></td>
-
-									</tr>
-								</tbody>
-							</table>
+								<table class="table table-hover" id="finusertb">
+									<thead class="thead-light" style="background-color: #386276;">
+										<tr>
+											<th style="color: #ffffff; width: 100px; background-color: #386276; border-color: #495561; font-size: 11px;">Rule Code</th>
+											<th style="color: #ffffff; background-color: #386276; border-color: #495561; font-size: 11px;">Rule Code Description</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr th:each="alert: ${transactionMonitoring}"
+											th:attr="data-rulecode=${alert.rule_code},data-low=${alert.low_value},data-high = ${alert.high_value},data-rolecodedesc =${alert.rule_code_desc},data-date = ${alert.no_of_days},data-threshold =${alert.threshold_limit}"
+											th:id="${alert.rule_code}" th:onclick="finuser(this)"
+											class="userlist1">
+											<td style="color: black;" th:text="${alert.rule_code}"></td>
+											<td style="color: black;" th:text="${alert.rule_code_desc}"></td>
+										</tr>
+									</tbody>
+								</table>
 							</div>
 						</div>
-
 					</div>
 				</div>
 			</div>
-			<!-- 
-			<div class="card-footer text-center">
 
-				<button type="button" class="btn btn-xs btn-primary" id="btnHome"
-					onclick="home();">Home</button>
-				<button type="button" class="btn btn-xs btn-primary" id="btnBack"
-					onclick="back();">Back</button>
-
-			</div>
- -->
-			<!------------------------Pop window - Domain  list Ends--------------------------------->
 			<!--------------------------------------------------------------- Modal for alert messages-------------------------------->
 			<div class="modal fade" id="alert">
-				<div
-					class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+				<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
 					<div class="modal-content">
 						<div class="modal-body" style="text-align: center">
 							<p id="alertmsg"></p>
-							<button type="button" class="btn btn-primary"
-								data-dismiss="modal">Close</button>
+							<button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
 						</div>
 					</div>
 				</div>
 			</div>
-		</div>
-		<div class="modal fade" id="datadelete" data-backdrop="static"
-			data-keyboard="false">
-			<div
-				class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-				<div class="modal-content" style="background-color: #94b8dd00;">
-					<div class="modal-body" style="text-align: center">
-						<div class="loader">Loading...</div>
+
+			<div class="modal fade" id="datadelete" data-backdrop="static" data-keyboard="false">
+				<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+					<div class="modal-content" style="background-color: #94b8dd00;">
+						<div class="modal-body" style="text-align: center">
+							<div class="loader">Loading...</div>
+						</div>
 					</div>
 				</div>
 			</div>
-		</div>
 
-	</div>
 	<!------------------------------------ Modal for alert messages -------------------------------->
 </body>
 </html>

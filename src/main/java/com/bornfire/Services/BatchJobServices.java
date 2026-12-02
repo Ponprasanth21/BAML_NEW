@@ -33,11 +33,11 @@ public class BatchJobServices {
 
 	    DecimalFormat numformate = new DecimalFormat("00");
 
-	    BigDecimal billNumber = (BigDecimal) hs
+	    Number billNumber = (Number) hs
 	            .createNativeQuery("SELECT nextval('\"AML\".\"BATCHJOB\"')")
 	            .getSingleResult();
 
-	    String serialno = "JOB" + numformate.format(billNumber);
+	    String serialno = "JOB" + numformate.format(billNumber != null ? billNumber.longValue() : 0);
 
 	    System.out.println("billno" + serialno);
 

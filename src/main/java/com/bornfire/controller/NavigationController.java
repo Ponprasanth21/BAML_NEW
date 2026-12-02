@@ -30,6 +30,10 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.core.io.InputStreamResource;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -5893,8 +5897,9 @@ System.out.println("AuditlogValue "+AuditlogValue);
 			md.addAttribute("aml_str_rep", baml_STR_SERVICE.getSrlNo(report_id));
 		} else if (formmode.equals("view")) {
 			md.addAttribute("formmode", "view");
+			md.addAttribute("reportid", report_id);
 			md.addAttribute("aml_str_rep", baml_STR_SERVICE.getSrlNo(report_id));
-		} else if (formmode.equals("downlaod")) {
+		} else if (formmode.equals("downlaod") || formmode.equals("download")) {
 			md.addAttribute("formmode", "download");
 			md.addAttribute("output_path", baml_STR_SERVICE.getFile(report_id));
 		}
@@ -5973,31 +5978,30 @@ System.out.println("AuditlogValue "+AuditlogValue);
 	}
 
 	@RequestMapping(value = "AML_STR_REPORTDOWNLOAD", method = RequestMethod.GET)
-	@ResponseBody
-	public InputStreamResource AML_STR_REPORTDOWNLOAD(HttpServletResponse response,
+	public ResponseEntity<InputStreamResource> AML_STR_REPORTDOWNLOAD(
 			@RequestParam("report_id") String report_id,
-
 			@RequestParam(value = "secid", required = false) String secid,
 			@RequestParam(value = "dtltype", required = false) String dtltype,
 			@RequestParam(value = "reportingTime", required = false) String reportingTime,
 			@RequestParam(value = "instancecode", required = false) String instancecode,
-			@RequestParam(value = "filetype", required = false) String filetype) throws IOException, SQLException {
-		response.setContentType("application/octet-stream");
-
-		InputStreamResource resource = null;
+			@RequestParam(value = "filetype", required = false) String filetype) {
 		try {
 			logger.info("Getting download File :" + report_id + ", FileType :" + filetype);
 			File repfile = baml_STR_SERVICE.getFile(report_id);
 			if (repfile != null && repfile.exists()) {
-				response.setHeader("Content-Disposition", "attachment; filename=" + repfile.getName());
-				resource = new InputStreamResource(new FileInputStream(repfile));
+				HttpHeaders headers = new HttpHeaders();
+				headers.setContentType(MediaType.APPLICATION_PDF);
+				headers.set(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + repfile.getName() + "\"");
+				headers.setContentLength(repfile.length());
+				return new ResponseEntity<>(new InputStreamResource(new FileInputStream(repfile)), headers, HttpStatus.OK);
 			} else {
 				logger.error("STR report file not found or could not be generated for: " + report_id);
+				return new ResponseEntity<>(HttpStatus.NOT_FOUND);
 			}
 		} catch (Exception e) {
 			logger.error("Error downloading STR report: " + report_id, e);
+			return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
 		}
-		return resource;
 	}
 
 	@RequestMapping(value = "createSTR", method = RequestMethod.POST)
@@ -6022,7 +6026,9 @@ System.out.println("AuditlogValue "+AuditlogValue);
 			@RequestParam(value = "reportid", required = false) String reportid, @ModelAttribute AML_STR_ENTITY strform,
 			Model md, HttpServletRequest rq) {
 		String userid = (String) rq.getSession().getAttribute("USERID");
-
+		if (reportid == null || reportid.trim().isEmpty()) {
+			reportid = strform.getReport_id();
+		}
 		String msg = baml_STR_SERVICE.addPARAMETER1(strform, formmode, userid, reportid);
 
 		md.addAttribute("menu", "UserProfile"); // To highlight the menu
@@ -8259,7 +8265,18 @@ System.out.println("AuditlogValue "+AuditlogValue);
 			md.addAttribute("formmode", "docview");
 			md.addAttribute("menuname1", "Case Document - View");
 			md.addAttribute("comments", baml_Case_Docs_Rep.findByIdCustom(cust_id));
+		} else if (formmode.equals("view")) {
+			md.addAttribute("formmode", "view");
+			md.addAttribute("menuname1", "AML Case Management - Inquiry");
+			md.addAttribute("Modi", aml_Case_List_Rep.findByIdCustom(cust_id));
+		} else if (formmode.equals("delete")) {
+			md.addAttribute("formmode", "delete");
+			md.addAttribute("menuname1", "AML Case Management - Delete");
+			md.addAttribute("Modi", aml_Case_List_Rep.findByIdCustom(cust_id));
 		}
+
+		md.addAttribute("casemanagementflag", "casemanagementflag");
+		md.addAttribute("menu", "Case Management");
 
 		return "AMLCaseManagementList";
 	}
@@ -8564,39 +8581,44 @@ System.out.println("AuditlogValue "+AuditlogValue);
 				String up_occ = cust_type != null ? cust_type.toUpperCase() : "";
 				String occ_code = cmgMaster.getOccupationcode(up_occ);
 				System.out.println("OCCUPATION - "+occ_code);
-				List<Object[]> lst_Objects = baml_SCR_Alert_Oper_Repository.findAllCustIdforLoansCustType(schme_code,
-						gl_sub_head_code, date1,occ_code);
+				List<Object[]> lst_Objects = null;
+				try {
+					lst_Objects = baml_SCR_Alert_Oper_Repository.findAllCustIdforLoansCustType(schme_code,
+							gl_sub_head_code, date1, occ_code);
+				} catch (Exception e) {
+					System.out.println("Error in findAllCustIdforLoansCustType: " + e.getMessage());
+				}
 
-				for (Object[] obj : lst_Objects) {
-					BAML_SCR_Alert_Oper_Entity info = new BAML_SCR_Alert_Oper_Entity();
-//							try {
-//								info.setTran_date(new SimpleDateFormat("dd-MM-yyyy").parse(String.valueOf(obj[0])));
-//							} catch (ParseException e) {
-//							}
-					info.setCUST_ID(String.valueOf(obj[0]));
-					info.setACID(String.valueOf(obj[2]));
-					info.setFORACID(String.valueOf(obj[3]));
-					info.setACCT_NAME(String.valueOf(obj[4]));
-					info.setACCT_OPN_DATE((Date) obj[5]);
-					info.setSANCT_LIM((BigDecimal) obj[6]);
-					info.setGL_SUB_HEAD_CODE(gl_sub_head_code);
-					info.setSCHM_CODE(schme_code);
-					info.setDIS_AMT(info.getSANCT_LIM());
-					info.setTRAN_AMT((BigDecimal) obj[6]);
-					info.setDATE_DIS((Date) obj[5]);
-//					BigDecimal obj1 = new BigDecimal(loanlimit);
-					info.setCEILING(loanlimit);
-					custMaster_List.add(info);
+				if (lst_Objects != null) {
+					for (Object[] obj : lst_Objects) {
+						BAML_SCR_Alert_Oper_Entity info = new BAML_SCR_Alert_Oper_Entity();
+						info.setCUST_ID(String.valueOf(obj[0]));
+						info.setACID(String.valueOf(obj[2]));
+						info.setFORACID(String.valueOf(obj[3]));
+						info.setACCT_NAME(String.valueOf(obj[4]));
+						info.setACCT_OPN_DATE((Date) obj[5]);
+						info.setSANCT_LIM((BigDecimal) obj[6]);
+						info.setGL_SUB_HEAD_CODE(gl_sub_head_code);
+						info.setSCHM_CODE(schme_code);
+						info.setDIS_AMT(info.getSANCT_LIM());
+						info.setTRAN_AMT((BigDecimal) obj[6]);
+						info.setDATE_DIS((Date) obj[5]);
+						info.setCEILING(loanlimit);
+						custMaster_List.add(info);
+					}
 				}
 
 				for (BAML_SCR_Alert_Oper_Entity info1 : custMaster_List) {
-					List<Object[]> lst_Ob = baml_SCR_Alert_Oper_Repository
-							.findAllCustIdforLoansLimit(info1.getCUST_ID(), info1.getCEILING());
+					try {
+						List<Object[]> lst_Ob = baml_SCR_Alert_Oper_Repository
+								.findAllCustIdforLoansLimit(info1.getCUST_ID(), info1.getCEILING());
 
-					if (lst_Ob != null && !lst_Ob.isEmpty()) {
-						Object[] ob = lst_Ob.get(0);
-//						//using this field to display the total sanct limt
-						info1.setDIS_AMT((BigDecimal) ob[0]);
+						if (lst_Ob != null && !lst_Ob.isEmpty()) {
+							Object[] ob = lst_Ob.get(0);
+							info1.setDIS_AMT((BigDecimal) ob[0]);
+							custMaster_finalList.add(info1);
+						}
+					} catch (Exception e) {
 						custMaster_finalList.add(info1);
 					}
 				}
@@ -8668,38 +8690,42 @@ System.out.println("AuditlogValue "+AuditlogValue);
 				List<BAML_SCR_Alert_Oper_Entity> custMaster_List = new ArrayList<BAML_SCR_Alert_Oper_Entity>();
 				List<BAML_SCR_Alert_Oper_Entity> custMaster_finalList = new ArrayList<BAML_SCR_Alert_Oper_Entity>();
 
-				List<Object[]> lst_Objects = baml_SCR_Alert_Oper_Repository.findAllCustIdforLoans(schme_code,
-						gl_sub_head_code, date2);
+				List<Object[]> lst_Objects = null;
+				try {
+					lst_Objects = baml_SCR_Alert_Oper_Repository.findAllCustIdforLoans(schme_code,
+							gl_sub_head_code, date2);
+				} catch (Exception e) {
+					System.out.println("Error in findAllCustIdforLoans: " + e.getMessage());
+				}
 
-				for (Object[] obj : lst_Objects) {
-					BAML_SCR_Alert_Oper_Entity info = new BAML_SCR_Alert_Oper_Entity();
-//						try {
-//							info.setTran_date(new SimpleDateFormat("dd-MM-yyyy").parse(String.valueOf(obj[0])));
-//						} catch (ParseException e) {
-//						}
-					info.setCUST_ID(String.valueOf(obj[0]));
-					info.setACID(String.valueOf(obj[2]));
-					info.setFORACID(String.valueOf(obj[3]));
-					info.setACCT_NAME(String.valueOf(obj[4]));
-					info.setACCT_OPN_DATE((Date) obj[5]);
-					info.setSANCT_LIM((BigDecimal) obj[6]);
-					info.setGL_SUB_HEAD_CODE(gl_sub_head_code);
-					info.setSCHM_CODE(schme_code);
-					info.setDIS_AMT(info.getSANCT_LIM());
-					info.setTRAN_AMT((BigDecimal) obj[6]);
-					info.setDATE_DIS((Date) obj[5]);
-//					BigDecimal obj1 = new BigDecimal(loanlimit);
-					info.setCEILING(loanlimit);
-					custMaster_List.add(info);
+				if (lst_Objects != null) {
+					for (Object[] obj : lst_Objects) {
+						BAML_SCR_Alert_Oper_Entity info = new BAML_SCR_Alert_Oper_Entity();
+						info.setCUST_ID(String.valueOf(obj[0]));
+						info.setACID(String.valueOf(obj[2]));
+						info.setFORACID(String.valueOf(obj[3]));
+						info.setACCT_NAME(String.valueOf(obj[4]));
+						info.setACCT_OPN_DATE((Date) obj[5]);
+						info.setSANCT_LIM((BigDecimal) obj[6]);
+						info.setGL_SUB_HEAD_CODE(gl_sub_head_code);
+						info.setSCHM_CODE(schme_code);
+						info.setDIS_AMT(info.getSANCT_LIM());
+						info.setTRAN_AMT((BigDecimal) obj[6]);
+						info.setDATE_DIS((Date) obj[5]);
+						info.setCEILING(loanlimit);
+						custMaster_List.add(info);
+					}
 				}
 
 				for (BAML_SCR_Alert_Oper_Entity info1 : custMaster_List) {
-					List<Object[]> lst_Ob = baml_SCR_Alert_Oper_Repository
-							.findAllCustIdforLoansLimit(info1.getCUST_ID(), info1.getCEILING());
+					try {
+						List<Object[]> lst_Ob = baml_SCR_Alert_Oper_Repository
+								.findAllCustIdforLoansLimit(info1.getCUST_ID(), info1.getCEILING());
 
-					if (lst_Ob != null && !lst_Ob.isEmpty()) {
-//						Object[] ob = lst_Ob.get(0);
-//						info1.setDIS_AMT((BigDecimal) ob[0]);
+						if (lst_Ob != null && !lst_Ob.isEmpty()) {
+							custMaster_finalList.add(info1);
+						}
+					} catch (Exception e) {
 						custMaster_finalList.add(info1);
 					}
 				}
@@ -9644,10 +9670,12 @@ System.out.println("AuditlogValue "+AuditlogValue);
 	 * 
 	 */
 	@RequestMapping(value = "RejectReport", method = { RequestMethod.GET, RequestMethod.POST })
-	public String RejectedReport(@RequestParam(required = false) String formmode,
+	public String RejectedReport(@RequestParam(value = "formmode", required = false) String formmode,
 			@RequestParam(value = "name", required = false) String name,
-			@RequestParam(required = false) String custName2, @RequestParam(required = false) String cust_id,
-			@RequestParam(required = false) String srlno, @RequestParam(required = false) Optional<Integer> page,
+			@RequestParam(value = "custName2", required = false) String custName2,
+			@RequestParam(value = "cust_id", required = false) String cust_id,
+			@RequestParam(value = "srlno", required = false) String srlno,
+			@RequestParam(value = "page", required = false) Optional<Integer> page,
 			@RequestParam(value = "size", required = false) Optional<Integer> size, Model md, HttpServletRequest req) {
 
 		int currentPage = page.orElse(0);
@@ -9696,7 +9724,9 @@ System.out.println("AuditlogValue "+AuditlogValue);
 			md.addAttribute("TRANREJ", inputReportRejectServices.getTranSrlNo());
 			md.addAttribute("menuname1", "Transactions terminated or not processed due to concerns about CDD -Add");
 			// md.addAttribute("Cust", cmgMaster.getcustId(cust_id));
-			md.addAttribute("Cust", cmgMaster.getcustomerName(custName2));
+			if (custName2 != null && !custName2.trim().isEmpty()) {
+				md.addAttribute("Cust", cmgMaster.getcustomerName("%" + custName2.trim() + "%"));
+			}
 
 		} else if (formmode.equals("TransactionAdd1")) {
 			System.out.println("formmode::" + formmode);
@@ -9706,9 +9736,10 @@ System.out.println("AuditlogValue "+AuditlogValue);
 			md.addAttribute("TRANREJ", inputReportRejectServices.getTranSrlNo());
 			md.addAttribute("menuname1", "Transactions terminated or not processed due to concerns about CDD -Add");
 
-			md.addAttribute("CustName", cmgMaster.getcustName(cust_id));
-
-			md.addAttribute("CustType", cmgMaster.getcustType(cust_id));
+			if (cust_id != null && !cust_id.trim().isEmpty()) {
+				md.addAttribute("CustName", cmgMaster.getcustName(cust_id.trim()));
+				md.addAttribute("CustType", cmgMaster.getcustType(cust_id.trim()));
+			}
 
 			md.addAttribute("reportsflag", "reportsflag");
 		}
@@ -9763,16 +9794,21 @@ System.out.println("AuditlogValue "+AuditlogValue);
 			@RequestParam(value = "formmode", required = false) String formmode,
 			@RequestParam(value = "filetype", required = false) String filetype,
 			@RequestParam(value = "reportid", required = false) String reportid) throws IOException, SQLException {
-		response.setContentType("application/octet-stream");
+		if (filetype != null && filetype.equalsIgnoreCase("pdf")) {
+			response.setContentType("application/pdf");
+		} else {
+			response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+		}
 
 		InputStreamResource resource = null;
 		try {
-
 			File repfile = inputReportRejectServices.getFile(formmode, filetype, reportid);
-
-			response.setHeader("Content-Disposition", "attachment; filename=" + repfile.getName());
-			resource = new InputStreamResource(new FileInputStream(repfile));
-		} catch (JRException e) {
+			if (repfile != null && repfile.exists()) {
+				response.setHeader("Content-Disposition", "attachment; filename=" + repfile.getName());
+				response.setContentLengthLong(repfile.length());
+				resource = new InputStreamResource(new FileInputStream(repfile));
+			}
+		} catch (Exception e) {
 			e.printStackTrace();
 		}
 		return resource;
@@ -9785,16 +9821,21 @@ System.out.println("AuditlogValue "+AuditlogValue);
 			@RequestParam(value = "formmode", required = false) String formmode,
 			@RequestParam(value = "filetype", required = false) String filetype,
 			@RequestParam(value = "reportid", required = false) String reportid) throws IOException, SQLException {
-		response.setContentType("application/octet-stream");
+		if (filetype != null && filetype.equalsIgnoreCase("pdf")) {
+			response.setContentType("application/pdf");
+		} else {
+			response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+		}
 
 		InputStreamResource resource = null;
 		try {
-
 			File repfile = inputReportRejectServices.getTranFile(formmode, filetype, reportid);
-
-			response.setHeader("Content-Disposition", "attachment; filename=" + repfile.getName());
-			resource = new InputStreamResource(new FileInputStream(repfile));
-		} catch (JRException e) {
+			if (repfile != null && repfile.exists()) {
+				response.setHeader("Content-Disposition", "attachment; filename=" + repfile.getName());
+				response.setContentLengthLong(repfile.length());
+				resource = new InputStreamResource(new FileInputStream(repfile));
+			}
+		} catch (Exception e) {
 			e.printStackTrace();
 		}
 		return resource;
@@ -9807,16 +9848,21 @@ System.out.println("AuditlogValue "+AuditlogValue);
 			@RequestParam(value = "formmode", required = false) String formmode,
 			@RequestParam(value = "filetype", required = false) String filetype,
 			@RequestParam(value = "reportid", required = false) String reportid) throws IOException, SQLException {
-		response.setContentType("application/octet-stream");
+		if (filetype != null && filetype.equalsIgnoreCase("pdf")) {
+			response.setContentType("application/pdf");
+		} else {
+			response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+		}
 
 		InputStreamResource resource = null;
 		try {
-
 			File repfile = inputReportRejectServices.getAccFile(formmode, filetype, reportid);
-
-			response.setHeader("Content-Disposition", "attachment; filename=" + repfile.getName());
-			resource = new InputStreamResource(new FileInputStream(repfile));
-		} catch (JRException e) {
+			if (repfile != null && repfile.exists()) {
+				response.setHeader("Content-Disposition", "attachment; filename=" + repfile.getName());
+				response.setContentLengthLong(repfile.length());
+				resource = new InputStreamResource(new FileInputStream(repfile));
+			}
+		} catch (Exception e) {
 			e.printStackTrace();
 		}
 		return resource;

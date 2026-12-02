@@ -164,6 +164,188 @@ td input {
 	    background-color: #f8f9fa !important;
 	}
 
+/* ==========================================
+   BATCH JOB - USER PROFILE FORM STYLE
+   ========================================== */
+
+/* Main content width - use full available space */
+.container.content:has(#BatchJob),
+.container.content {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-bottom: 0 !important;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+    padding-bottom: 0 !important;
+}
+
+#BatchJob {
+    width: 100%;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+#BatchJob .card {
+    width: 100%;
+    margin: 0 !important;
+    box-sizing: border-box;
+    border: 1px solid #386276;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 95px);
+}
+
+#BatchJob .card-header {
+    background-color: #386276;
+    min-height: 40px;
+    padding: 8px 15px;
+    color: white;
+    z-index: 2;
+    position: relative;
+    font-size: 14px;
+    font-weight: 200;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    flex-shrink: 0;
+}
+
+/* Card Body scrollable when form is large; header, footer & flag stay fixed */
+#BatchJob .card-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 8px 15px !important;
+    margin-bottom: 0 !important;
+    position: relative;
+    z-index: 1;
+}
+
+#BatchJob .card-body::-webkit-scrollbar {
+    width: 6px;
+}
+#BatchJob .card-body::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+#BatchJob .card-body::-webkit-scrollbar-thumb {
+    background: #a4b7c1;
+    border-radius: 3px;
+}
+#BatchJob .card-body::-webkit-scrollbar-thumb:hover {
+    background: #386276;
+}
+
+/* User Profile compact form spacing */
+#BatchJob .form-group {
+    margin-bottom: 0 !important;
+    line-height: normal !important;
+}
+
+#BatchJob .formline {
+    margin-bottom: 3px !important;
+    margin-top: 0 !important;
+    min-height: 0 !important;
+    align-items: center;
+}
+
+#BatchJob .formline > label[style*="height: 2px"] {
+    display: none !important;
+}
+
+#BatchJob .form-control {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+#BatchJob h4 {
+    font-size: 14px;
+    font-weight: 200;
+    margin: 0 !important;
+    line-height: 20px !important;
+}
+
+#BatchJob br {
+    display: none !important;
+}
+
+/* Audit details (flag) - fixed at bottom, full width & same theme as form */
+#BatchJob .audit-table {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 10px 20px !important;
+    background-color: #dbdfe2 !important;
+    border: none !important;
+    border-top: 1px solid #386276 !important;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+#BatchJob .audit-table .formline {
+    align-items: center;
+    margin-bottom: 3px !important;
+}
+
+#BatchJob .audit-table .formline:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* ==========================================
+   FOOTER SIZE AND ALIGNMENT
+   ========================================== */
+
+#BatchJob .card-footer {
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 4px 10px !important;
+    margin-bottom: 0 !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    background-color: #386276;
+    border-top: 1px solid #386276;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+/* ==========================================
+   BUTTON SIZE STANDARDIZATION
+   ========================================== */
+
+#BatchJob .card-footer .btn,
+#BatchJob .card-footer button {
+    height: 30px !important;
+    min-height: 30px !important;
+    line-height: 18px !important;
+    padding: 4px 12px !important;
+    margin: 0 4px !important;
+    font-size: 13px !important;
+    font-weight: 500;
+    border-radius: 3px;
+    box-sizing: border-box;
+    vertical-align: middle;
+}
+
+/* Header List button */
+#BatchJob .card-header .btn {
+    height: 29px !important;
+    min-height: 29px !important;
+    line-height: 17px !important;
+    padding: 4px 12px !important;
+    margin: 0 !important;
+    font-size: 13px !important;
+}
+
+#BatchJob .btn {
+    line-height: 18px !important;
+}
+
 	/* Table row hover color */
 	#usertable tbody tr:hover td {
 	    background-color: #dce5ed !important;
@@ -529,9 +711,8 @@ td input {
 
 
 			<div class="container-fluid" th:if="${formmode}=='list'">
-				<div>
-					<div class="row">
-								<div class="col-sm-12  customcol">
+				<div class="row">
+					<div class="col-sm-12 customcol">
 							<div class="card-header" id="modheadtitle">
 								<b th:text="${menuname}"></b>
 								<div class="btn-group nav-buttons float-right">
@@ -542,10 +723,10 @@ td input {
 								</div>
 							</div>
 							<div class="alert alert-danger" role="alert" th:if="${message}" th:text="${message}" style="margin-top: 10px;"></div>
-							<div style="max-height: 350px; overflow-y: auto; overflow-x: hidden;margin-bottom: 0">
-							<table class="table table-bordered  table-hover table-sm" style="width: 100%";
-								id="usertable">
-								<thead class="thead-light">
+							<div style="max-height: 300px; overflow-y: auto; overflow-x: auto; display: block; margin-bottom: 0; padding-bottom: 0;">
+																							<table class="table  table-bordered  table-hover table-sm"
+																															id="usertable" style="width: 100%; margin-bottom: 0; ">
+																															<thead class="thead-light">
 
 
 									<tr>
@@ -636,6 +817,21 @@ td input {
 							</table>
 							</div>
 
+							<div class="text-center"
+								style="background-color: #386276;
+								       padding: 5px;
+								       width: 100%;
+								       box-sizing: border-box;
+								       margin: 0;
+								       border-radius: 0 0 5px 5px;">
+
+								<div class="btn-group nav-buttons" style="align: center;">
+									<button type="button" class="btn btn-xs btn-primary"
+										id="btnHome" onclick="home();" style="margin-right: 10px;">Home</button>
+									<button type="button" class="btn btn-xs btn-primary"
+										id="btnBack" onclick="back();">Back</button>
+								</div>
+							</div>
 
 							<!------------------------------ Report Details pagination - shown if paginated -------------------------------------------------->
 							<div class="float-right" th:if="${BatchJobSchedular.totalPages} gt 1">
@@ -649,36 +845,18 @@ td input {
 										th:onclick="|getUserlist('nextpage',${BatchJobSchedular.number},${BatchJobSchedular.totalPages});|"></i></a>
 							</div>
 
-
 						</div>
-
-
-
 					</div>
-					<div class="text-center"
-												style="background-color: #386276;
-												           padding: 5px;
-												           width: 100%;
-												           margin-top: 0; border-radius: 0 0 5px 5px;">
+				</div>
 
-													<div class="btn-group nav-buttons " style="align: center;">
-														<button type="button" class="btn btn-xs btn-primary"
-															id="btnHome" onclick="home();" style="margin-right: 10px;">Home</button>
-														<button type="button" class="btn btn-xs btn-primary"
-															id="btnBack" onclick="back();">Back</button>
-													</div>
-												</div>
-			</div>
-
-
-			<div th:if="${formmode}=='edit' OR ${formmode}=='add' OR ${formmode}=='view' OR ${formmode}=='verify'OR ${formmode}=='delete'"
+			<div th:if="${formmode}=='edit' OR ${formmode}=='add' OR ${formmode}=='view' OR ${formmode}=='verify' OR ${formmode}=='delete'"
 				class="container content">
 				<div class="row">
-					<div class="col-sm-12 ">
+					<div class="col-sm-12 customcol">
 
 						<form action="#" method="POST" autocomplete="off" id="BatchJob">
 							<div class="card">
-								<div class="card-header">
+								<div class="card-header" style="background-color: #386276; min-height: 40px;">
 									<div class="float-left">
 										<b th:text="${menuname1}"></b> <input type="hidden" th:value="${formmode}"
 											id="formmode1" style="display: none;">
@@ -697,9 +875,7 @@ td input {
 								<div class="card-body">
 									<div class="form-group">
 										<div class="row formline">
-											<div class="col-sm-2">
-												<label for="srl_no">Set Id</label>
-											</div>
+											<label class="col-sm-2">Set Id</label>
 											<div class="col-sm-3">
 												<input type="text" id="set_id" name="set_id"
 													class="form-control form-control-sm" autocomplete="off" readonly>
@@ -707,7 +883,7 @@ td input {
 
 											<div class="col-sm-1"></div>
 
-											<label for="userName" class="col-sm-2">Sol Id </label>
+											<label class="col-sm-2">Sol Id </label>
 											<div class="col-sm-3">
 												<input type="text" id="sol_id" name="sol_id"
 													class="form-control form-control-sm" autocomplete="off" readonly>
@@ -716,9 +892,7 @@ td input {
 
 
 										<div class="row formline">
-											<div class="col-sm-2">
-												<label for="ref_code">Job ID</label>
-											</div>
+											<label class="col-sm-2">Job ID</label>
 											<div th:if="${formmode}=='view' OR ${formmode}=='edit' OR ${formmode}=='verify' OR ${formmode}=='delete'"
 												class="col-sm-3">
 												<input type="text" th:value="${batchJob?.job_id}" name="job_id"
@@ -731,8 +905,7 @@ td input {
 											</div>
 
 											<div class="col-sm-1"></div>
-											<label for="userName" class="col-sm-2">Job
-												Description</label>
+											<label class="col-sm-2">Job Description</label>
 											<div th:if="${formmode}=='view' OR ${formmode}=='edit' OR ${formmode}=='verify' OR ${formmode}=='delete'"
 												class="col-sm-3">
 												<input type="text" th:value="${batchJob?.job_desc}" name="job_desc"
@@ -751,9 +924,7 @@ td input {
 
 
 										<div class="row formline">
-											<div class="col-sm-2">
-												<label for="srl_no">Script Type</label>
-											</div>
+											<label class="col-sm-2">Script Type</label>
 											<div th:if="${formmode}=='edit'" class="col-sm-3">
 												<input type="text" id="hideme2" onclick="edit2(this);"
 													th:value="${batchJob?.script_type}"
@@ -805,9 +976,7 @@ td input {
 
 
 										<div class="row formline">
-											<div class="col-sm-2">
-												<label for="srl_no">Parameters </label>
-											</div>
+											<label class="col-sm-2">Parameters </label>
 											<div th:if="${formmode}=='view' OR ${formmode}=='edit' OR ${formmode}=='verify' OR ${formmode}=='delete'"
 												class="col-sm-3">
 												<input type="text" th:value="${batchJob?.parmeters}" name="parmeters"
@@ -839,9 +1008,7 @@ td input {
 
 
 										<div class="row formline">
-											<div class="col-sm-2">
-												<label for="srl_no">Start Date </label>
-											</div>
+											<label class="col-sm-2">Start Date </label>
 											<div th:if="${formmode}=='view' OR ${formmode}=='edit' OR ${formmode}=='verify' OR ${formmode}=='delete'"
 												class="col-sm-3">
 												<input type="text"
@@ -856,7 +1023,7 @@ td input {
 											</div>
 
 											<div class="col-sm-1"></div>
-											<label for="userName" class="col-sm-2">End Date </label>
+											<label class="col-sm-2">End Date </label>
 											<div th:if="${formmode}=='view' OR ${formmode}=='edit' OR ${formmode}=='verify' OR ${formmode}=='delete'"
 												class="col-sm-3">
 												<input type="text"
@@ -871,9 +1038,7 @@ td input {
 											</div>
 										</div>
 										<div class="row formline">
-											<div class="col-sm-2">
-												<label for="srl_no">Suspended Flag</label>
-											</div>
+											<label class="col-sm-2">Suspended Flag</label>
 											<div th:if="${formmode}=='view' OR ${formmode}=='verify' OR ${formmode}=='delete'"
 												class="col-sm-3">
 												<input type="text" id="suspend_flg" name="suspend_flg"
@@ -904,8 +1069,7 @@ td input {
 											</div>
 
 											<div class="col-sm-1"></div>
-											<label for="userName" class="col-sm-2">Date of
-												Suspension</label>
+											<label class="col-sm-2">Date of Suspension</label>
 											<div th:if="${formmode}=='view' OR ${formmode}=='edit' OR ${formmode}=='verify' OR ${formmode}=='delete'"
 												class="col-sm-3">
 												<input type="text"
@@ -920,9 +1084,7 @@ td input {
 											</div>
 										</div>
 										<div class="row formline">
-											<div class="col-sm-2">
-												<label for="srl_no">Execution Process</label>
-											</div>
+											<label class="col-sm-2">Execution Process</label>
 											<div th:if="${formmode}=='view' OR ${formmode}=='edit' OR ${formmode}=='verify' OR ${formmode}=='delete'"
 												class="col-sm-3">
 												<input type="text" th:value="${batchJob?.exec_process}"
@@ -936,7 +1098,7 @@ td input {
 											</div>
 
 											<div class="col-sm-1"></div>
-											<label for="userName" class="col-sm-2">Frequency</label>
+											<label class="col-sm-2">Frequency</label>
 											<div th:if="${formmode}=='view' OR ${formmode}=='verify' OR ${formmode}=='delete'"
 												class="col-sm-3">
 												<input type="text" th:value="${batchJob?.exec_freq}" name="exec_freq"
@@ -983,9 +1145,7 @@ td input {
 
 
 										<div class="row formline">
-											<div class="col-sm-2">
-												<label for="srl_no">Last Tried Date </label>
-											</div>
+											<label class="col-sm-2">Last Tried Date </label>
 											<div th:if="${formmode}=='view' OR ${formmode}=='edit' OR ${formmode}=='verify' OR ${formmode}=='delete'"
 												class="col-sm-3">
 												<input type="text"
@@ -1000,8 +1160,7 @@ td input {
 											</div>
 
 											<div class="col-sm-1"></div>
-											<label for="userName" class="col-sm-2">Execution
-												Status </label>
+											<label class="col-sm-2">Execution Status </label>
 											<div th:if="${formmode}=='view' OR ${formmode}=='edit' OR ${formmode}=='verify' OR ${formmode}=='delete' OR ${formmode}=='add'"
 												class="col-sm-3">
 												<input type="text" th:value="${batchJob?.exec_status}"
@@ -1012,9 +1171,7 @@ td input {
 
 										</div>
 										<div class="row formline">
-											<div class="col-sm-2">
-												<label for="userName">Next Due Date </label>
-											</div>
+											<label class="col-sm-2">Next Due Date </label>
 											<div th:if="${formmode}=='view' OR ${formmode}=='edit' OR ${formmode}=='verify' OR ${formmode}=='delete'"
 												class="col-sm-3">
 												<input type="text"
@@ -1028,7 +1185,7 @@ td input {
 													class="form-control form-control-sm" autocomplete="off" required>
 											</div>
 											<div class="col-sm-1"></div>
-											<label for="userName" class="col-sm-2"> Status </label>
+											<label class="col-sm-2"> Status </label>
 											<div th:if="${formmode}=='view' OR ${formmode}=='edit' OR ${formmode}=='verify' OR ${formmode}=='delete'"
 												class="col-sm-3">
 												<input type="text" th:if="${batchJob?.del_flg}=='Y'" value="Inactive"
@@ -1046,9 +1203,7 @@ td input {
 											</div>
 										</div>
 										<div class="row formline">
-											<div class="col-sm-2">
-												<label for="srl_no">Alert Flag </label>
-											</div>
+											<label class="col-sm-2">Alert Flag </label>
 											<div th:if="${formmode}=='view' OR  ${formmode}=='verify' OR ${formmode}=='delete'"
 												class="col-sm-3">
 												<input type="text" th:value="${batchJob?.alert_flg}" name="alert_flg"
@@ -1081,7 +1236,7 @@ td input {
 
 
 											<div class="col-sm-1"></div>
-											<label for="userName" class="col-sm-2">Alert User </label>
+											<label class="col-sm-2">Alert User </label>
 											<div th:if="${formmode}=='view' OR ${formmode}=='edit' OR ${formmode}=='verify' OR ${formmode}=='delete'"
 												class="col-sm-3">
 												<input type="text" th:value="${batchJob?.aler_user}" name="alert_user"
@@ -1095,9 +1250,7 @@ td input {
 											</div>
 										</div>
 										<div class="row formline">
-											<div class="col-sm-2">
-												<label for="srl_no">Alert Email Id </label>
-											</div>
+											<label class="col-sm-2">Alert Email Id </label>
 											<div th:if="${formmode}=='view' OR ${formmode}=='edit' OR ${formmode}=='verify' OR ${formmode}=='delete'"
 												class="col-sm-3">
 												<input type="email" th:value="${batchJob?.alert_email_id}"
@@ -1111,8 +1264,7 @@ td input {
 											</div>
 
 											<div class="col-sm-1"></div>
-											<label for="userName" class="col-sm-2">Alert Mobile
-												No</label>
+											<label class="col-sm-2">Alert Mobile No</label>
 											<div th:if="${formmode}=='view' OR ${formmode}=='edit' OR ${formmode}=='verify' OR ${formmode}=='delete'"
 												class="col-sm-3">
 												<input type="number" th:value="${batchJob?.alert_mobile}"
@@ -1132,111 +1284,96 @@ td input {
 
 								</div>
 
-								<div class="card-footer text-center" style="height: 38px;">
+								<div class="card-footer text-center" style="height: 40px;">
 
 									<button type="button" class="btn btn-xs btn-primary" id="btnHome"
-										style="margin-top: -12px;" onclick="home1(this);">Home</button>
+										onclick="home1(this);">Home</button>
 									<button th:if="${formmode}=='delete'" type="button" class="btn btn-xs btn-primary"
 										onclick="submitJob(this);" form="BatchJob" id="btnDelete"
-										style="margin-top: -12px;" th:attr="data-formmode=${formmode}">Delete</button>
+										th:attr="data-formmode=${formmode}">Delete</button>
 									<button th:if="${formmode}=='verify'" type="button" class="btn btn-xs btn-primary"
 										onclick="verifyform(this);" form="BatchJob" id="btnVerify"
-										style="margin-top: -12px;" th:attr="data-formmode=${formmode}">Verify</button>
+										th:attr="data-formmode=${formmode}">Verify</button>
 									<button th:if="${formmode}=='add'" type="button" class="btn btn-xs btn-primary"
 										th:attr="data-formmode=${formmode}" onclick="submitJob(this);" form="BatchJob"
-										id="btnSubmit" style="margin-top: -12px;">Submit</button>
+										id="btnSubmit">Submit</button>
 									<button th:if="${formmode}=='edit'" type="button" class="btn btn-xs btn-primary"
 										th:attr="data-formmode=${formmode}" onclick="submitJob(this);" form="BatchJob"
-										id="btnSubmit" style="margin-top: -12px;">Submit</button>
+										id="btnSubmit">Submit</button>
 									<button type="button" class="btn btn-xs btn-primary" id="btnBack"
-										style="margin-top: -12px;" onclick="back1(this);">Back</button>
+										onclick="back1(this);">Back</button>
 								</div>
-							</div>
 
-
-							<div th:if="${formmode}=='edit' OR ${formmode}=='add' OR ${formmode}=='verify' OR ${formmode}=='delete'"
-								class="container content" style="border: 1px solid #36404a; padding: 15px;">
+							<div th:if="${formmode}=='edit' OR ${formmode}=='verify' OR ${formmode}=='delete' OR ${formmode}=='view'"
+								class="audit-table" style="padding: 12px 20px; background-color: #dbdfe2; border-top: 1px solid #386276; margin: 0;">
 
 								<div class="row formline">
-
 									<label class="col-sm-2">Entry User</label>
 									<div class="col-sm-2">
-										<input type="text" th:if="${formmode}=='verify' "
-											th:value="${batchJob?.entry_user}" id="entry_user" name="entry_user"
-											class="form-control form-control-sm" autocomplete="off" readonly /> <input
-											type="text"
-											th:if="${formmode}=='delete' OR ${formmode}=='edit' OR  ${formmode}=='add'"
-											th:value="${session.USERID}" id="entry_user" name="entry_user"
+										<input type="text"
+											th:value="${batchJob?.entry_user}" id="entry_user_audit"
 											class="form-control form-control-sm" autocomplete="off" readonly />
-
 									</div>
+
 									<label class="col-sm-2">Modify User</label>
 									<div class="col-sm-2">
-										<input type="text" th:if="${formmode}=='verify' "
-											th:value="${batchJob?.modify_user}" name="modify_user" id="modify_user"
-											class="form-control form-control-sm" autocomplete="off" readonly /> <input
-											type="text"
-											th:if="${formmode}=='add' OR  ${formmode}=='edit' OR ${formmode}=='delete' "
-											th:value="${session.USERID}" id="modify_user" name="modify_user"
+										<input type="text" th:if="${formmode}=='verify' OR ${formmode}=='view' OR ${formmode}=='delete'"
+											th:value="${batchJob?.modify_user}" id="modify_user_audit"
+											class="form-control form-control-sm" autocomplete="off" readonly />
+										<input type="text" th:if="${formmode}=='edit'"
+											th:value="${session.USERID}" id="modify_user_audit"
 											class="form-control form-control-sm" autocomplete="off" readonly />
 									</div>
+
 									<label class="col-sm-2">Verify User</label>
 									<div class="col-sm-2">
-										<input type="text"
-											th:if="${formmode}=='add' OR ${formmode}=='edit' OR ${formmode}=='delete'  "
-											id="verify_user" name="verify_user" th:value="${batchJob?.verify_user}"
-											class="form-control form-control-sm" autocomplete="off" readonly /> <input
-											type="text" th:if="${formmode}=='verify' " th:value="${session.USERID}"
-											id="verify_user" name="verify_user" class="form-control form-control-sm"
-											autocomplete="off" readonly />
+										<input type="text" th:if="${formmode}=='edit' OR ${formmode}=='view' OR ${formmode}=='delete'"
+											id="verify_user_audit" th:value="${batchJob?.verify_user}"
+											class="form-control form-control-sm" autocomplete="off" readonly />
+										<input type="text" th:if="${formmode}=='verify'"
+											th:value="${session.USERID}" id="verify_user_audit"
+											class="form-control form-control-sm" autocomplete="off" readonly />
 									</div>
 								</div>
 
 								<div class="row formline">
+									<label style="height: 2px;"></label>
+								</div>
 
+								<div class="row formline">
 									<label class="col-sm-2">Entry Time</label>
 									<div class="col-sm-2">
-										<input type="text" th:if=" ${formmode}=='verify' "
-											th:value="${#dates.format(batchJob?.entry_time,'dd/MM/yyyy')}"
-											id="entry_time" name="entry_time" class="form-control form-control-sm"
-											autocomplete="off" readonly /> <input type="text"
-											th:if="${formmode}=='edit' OR ${formmode}=='add' OR ${formmode}=='delete'"
-											id="entry_date" name="entry_time" class="form-control form-control-sm"
+										<input type="text"
+											th:value="${#dates.format(batchJob?.entry_time,'dd-MM-yyyy')}"
+											id="entry_date_audit" class="form-control form-control-sm"
 											autocomplete="off" readonly />
 									</div>
 
 									<label class="col-sm-2">Modify Time</label>
 									<div class="col-sm-2">
-										<input type="text" th:if="${formmode}=='verify' "
-											th:value="${#dates.format(batchJob?.modify_time,'dd/MM/yyyy')}"
-											id="modify_time" name="modify_time" class="form-control form-control-sm"
-											autocomplete="off" readonly /> <input type="text"
-											th:if="${formmode}=='edit' OR ${formmode}=='add' OR ${formmode}=='delete'"
-											id="verify_date" name="entry_time" class="form-control form-control-sm"
+										<input type="text" th:if="${formmode}=='verify' OR ${formmode}=='view' OR ${formmode}=='delete'"
+											th:value="${#dates.format(batchJob?.modify_time,'dd-MM-yyyy')}"
+											id="modify_date_audit" class="form-control form-control-sm"
 											autocomplete="off" readonly />
-
+										<input type="text" th:if="${formmode}=='edit'"
+											th:value="${#dates.format(new java.util.Date(),'dd-MM-yyyy')}"
+											id="modify_date_audit" class="form-control form-control-sm"
+											autocomplete="off" readonly />
 									</div>
-
-
 
 									<label class="col-sm-2">Verify Time</label>
 									<div class="col-sm-2">
-										<input type="text"
-											th:if="${formmode}=='add' OR ${formmode}=='edit' OR ${formmode}=='delete' "
-											th:value="${#dates.format(batchJob?.verify_time,'dd/MM/yyyy')}"
-											id="verify_time" name="verify_time" class="form-control form-control-sm"
-											autocomplete="off" readonly /> <input type="text"
-											th:if="${formmode}=='verify'" id="modify_date" name="entry_time"
-											class="form-control form-control-sm" autocomplete="off" readonly />
-
+										<input type="text" th:if="${formmode}=='edit' OR ${formmode}=='view' OR ${formmode}=='delete'"
+											th:value="${#dates.format(batchJob?.verify_time,'dd-MM-yyyy')}"
+											id="verify_date_audit" class="form-control form-control-sm"
+											autocomplete="off" readonly />
+										<input type="text" th:if="${formmode}=='verify'"
+											th:value="${#dates.format(new java.util.Date(),'dd-MM-yyyy')}"
+											id="verify_date_audit" class="form-control form-control-sm"
+											autocomplete="off" readonly />
 									</div>
-
-									<div class="row formline">
-										<label style="height: 2px;"></label>
-
-									</div>
-
 								</div>
+							</div>
 							</div>
 						</form>
 					</div>

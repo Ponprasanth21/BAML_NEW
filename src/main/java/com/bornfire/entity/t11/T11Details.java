@@ -3,6 +3,7 @@ package com.bornfire.entity.t11;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.persistence.Table;
@@ -13,40 +14,80 @@ import org.springframework.format.annotation.DateTimeFormat;
 @Table(name = "\"T11_CDD_TRAN_TERM_DETAILS\"", schema = "\"AML\"")
 public class T11Details {
 
+	@Column(name = "\"CUST_ID\"")
 	private String	cust_id;
+	@Column(name = "\"CUST_NAME\"")
 	private String	cust_name;
+	@Column(name = "\"CUST_TYPE\"")
 	private String	cust_type;
+	@Column(name = "\"CUST_RATING\"")
 	private String	cust_rating;
+	@Column(name = "\"ACCT_NO\"")
 	private String	acct_no;
+	@Column(name = "\"ACCT_NAME\"")
 	private String	acct_name;
+	@Column(name = "\"TRAN_TYPE\"")
 	private String	tran_type;
+	@Column(name = "\"TRAN_SUB_TYPE\"")
 	private String	tran_sub_type;
 	@DateTimeFormat(pattern = "dd/MM/yyyy")
+	@Column(name = "\"TRAN_DATE\"")
 	private Date	tran_date;
+	@Column(name = "\"TRAN_ID\"")
 	private String	tran_id;
+	@Column(name = "\"PART_TRAN_ID\"")
 	private BigDecimal	part_tran_id;
+	@Column(name = "\"PART_TRAN_TYPE\"")
 	private Character	part_tran_type;
+	@Column(name = "\"TRAN_CRNCY\"")
 	private String	tran_crncy;
+	@Column(name = "\"TRAN_AMT\"")
 	private BigDecimal	tran_amt;
+	@Column(name = "\"TRAN_CATEGORY\"")
 	private String	tran_category;
+	@Column(name = "\"QTR_FLG\"")
 	private Character	qtr_flg;
+	@Column(name = "\"ENTITY_FLG\"")
 	private Character	entity_flg;
+	@Column(name = "\"DEL_FLG\"")
 	private Character	del_flg;
+	@Column(name = "\"MODIFY_FLG\"")
 	private Character	modify_flg;
+	@Column(name = "\"ENTRY_DATE\"")
 	private Date	entry_date;
+	@Column(name = "\"MODIFY_DATE\"")
 	private Date	modify_date;
+	@Column(name = "\"VERIFY_DATE\"")
 	private Date	verify_date;
+	@Column(name = "\"ENTRY_USER\"")
 	private String	entry_user;
+	@Column(name = "\"MODIFY_USER\"")
 	private String	modify_user;
+	@Column(name = "\"VERIFY_USER\"")
 	private String	verify_user;
+	@Column(name = "\"REPORT_CODE\"")
 	private String	report_code;
+	@Column(name = "\"REPORT_NAME\"")
 	private Date	report_name;
 	@DateTimeFormat(pattern = "dd/MM/yyyy")
+	@Column(name = "\"REPORT_DATE\"")
 	private Date	report_date;
+	@Column(name = "\"ARCH_FLG\"")
 	private Character	arch_flg;
+	@Column(name = "\"CDD\"")
 	private String cdd;
+	@Column(name = "\"CFT\"")
+	private String cft;
 	@Id
+	@Column(name = "\"SRL_NO\"")
 	private String srl_no;
+	
+	public String getCft() {
+		return cft;
+	}
+	public void setCft(String cft) {
+		this.cft = cft;
+	}
 	
 	
 	

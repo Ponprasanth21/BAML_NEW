@@ -47,9 +47,18 @@ PURPOSE		:
 	}
 
 	#usertable thead th {
+	    position: sticky !important;
+	    top: 0 !important;
+	    z-index: 10 !important;
 	    font-weight: 600 !important;
 		padding: 8px 9px;
 		font-size: 12px;
+	}
+
+	#modheadtitle {
+	    position: sticky;
+	    top: 0;
+	    z-index: 15;
 	}
 
 	/* White table background */
@@ -71,6 +80,188 @@ PURPOSE		:
 	.btn {
 		line-height: 0.5rem;
 	}
+
+/* ==========================================
+   PEP LISTING - USER PROFILE FORM STYLE
+   ========================================== */
+
+/* Main content width - use full available space */
+.container.content:has(#PepParameter),
+.container.content {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-bottom: 0 !important;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+    padding-bottom: 0 !important;
+}
+
+#PepParameter {
+    width: 100%;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+#PepParameter .card {
+    width: 100%;
+    margin: 0 !important;
+    box-sizing: border-box;
+    border: 1px solid #386276;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 95px);
+}
+
+#PepParameter .card-header {
+    background-color: #386276;
+    min-height: 40px;
+    padding: 8px 15px;
+    color: white;
+    z-index: 2;
+    position: relative;
+    font-size: 14px;
+    font-weight: 200;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    flex-shrink: 0;
+}
+
+/* Card Body scrollable when form is large; header, footer & flag stay fixed */
+#PepParameter .card-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 8px 15px !important;
+    margin-bottom: 0 !important;
+    position: relative;
+    z-index: 1;
+}
+
+#PepParameter .card-body::-webkit-scrollbar {
+    width: 6px;
+}
+#PepParameter .card-body::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+#PepParameter .card-body::-webkit-scrollbar-thumb {
+    background: #a4b7c1;
+    border-radius: 3px;
+}
+#PepParameter .card-body::-webkit-scrollbar-thumb:hover {
+    background: #386276;
+}
+
+/* User Profile compact form spacing */
+#PepParameter .form-group {
+    margin-bottom: 0 !important;
+    line-height: normal !important;
+}
+
+#PepParameter .formline {
+    margin-bottom: 3px !important;
+    margin-top: 0 !important;
+    min-height: 0 !important;
+    align-items: center;
+}
+
+#PepParameter .formline > label[style*="height: 2px"] {
+    display: none !important;
+}
+
+#PepParameter .form-control {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+#PepParameter h4 {
+    font-size: 14px;
+    font-weight: 200;
+    margin: 0 !important;
+    line-height: 20px !important;
+}
+
+#PepParameter br {
+    display: none !important;
+}
+
+/* Audit details (flag) - fixed at bottom, full width & same theme as form */
+#PepParameter .audit-table {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 10px 20px !important;
+    background-color: #dbdfe2 !important;
+    border: none !important;
+    border-top: 1px solid #386276 !important;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+#PepParameter .audit-table .formline {
+    align-items: center;
+    margin-bottom: 3px !important;
+}
+
+#PepParameter .audit-table .formline:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* ==========================================
+   FOOTER SIZE AND ALIGNMENT
+   ========================================== */
+
+#PepParameter .card-footer {
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 4px 10px !important;
+    margin-bottom: 0 !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    background-color: #386276;
+    border-top: 1px solid #386276;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+/* ==========================================
+   BUTTON SIZE STANDARDIZATION
+   ========================================== */
+
+#PepParameter .card-footer .btn,
+#PepParameter .card-footer button {
+    height: 30px !important;
+    min-height: 30px !important;
+    line-height: 18px !important;
+    padding: 4px 12px !important;
+    margin: 0 4px !important;
+    font-size: 13px !important;
+    font-weight: 500;
+    border-radius: 3px;
+    box-sizing: border-box;
+    vertical-align: middle;
+}
+
+/* Header List button */
+#PepParameter .card-header .btn {
+    height: 29px !important;
+    min-height: 29px !important;
+    line-height: 17px !important;
+    padding: 4px 12px !important;
+    margin: 0 !important;
+    font-size: 13px !important;
+}
+
+#PepParameter .btn {
+    line-height: 18px !important;
+}
 </style>
 <!----------------------------------------Scripts to edit report details-------------------------------------------->
 <script th:inline="javascript">
@@ -123,9 +314,15 @@ PURPOSE		:
 			mm = '0' + mm;
 		}
 		var today = dd + '-' + mm + '-' + yyyy;
-		document.getElementById('entry_time1').value = today;
-		document.getElementById('verify_time1').value = today;
-		document.getElementById('modify_time1').value = today;
+		if (document.getElementById('entry_time1')) {
+			document.getElementById('entry_time1').value = today;
+		}
+		if (document.getElementById('verify_time1')) {
+			document.getElementById('verify_time1').value = today;
+		}
+		if (document.getElementById('modify_time1')) {
+			document.getElementById('modify_time1').value = today;
+		}
 	});
 
 	$(document).ready(function () {
@@ -579,35 +776,35 @@ PURPOSE		:
 										style="border-color: #66dbe0;">List</button>
 								</div>
 							</div>
-							<div style="height: 350px; overflow-y: scroll; overflow-x: auto; display: block;">
-							<table class="table table-bordered  table-hover table-sm" style="width: 100%"
-								id="usertable">
-								<thead class="thead-light">
+							<div style="max-height: 300px; overflow-y: auto; overflow-x: auto; display: block; margin-bottom: 0; padding-bottom: 0;">
+																							<table class="table  table-bordered  table-hover table-sm"
+																															id="usertable" style="width: 100%; margin-bottom: 0; ">
+																															<thead class="thead-light">
 									<tr>
 
 
 										<!-- <th>ID</th> -->
-										<th>Customer ID <i class="fas fa-search searchico" style="float: right;"
+										<th style="position: sticky; top: 0;">Customer ID <i class="fas fa-search searchico" style="float: right;"
 												aria-hidden="true" onclick="custidsearch()"></i></th>
-										<th style="width: 18%;">Last name<i class="fas fa-search searchico"
+										<th style="width: 18%; position: sticky; top: 0;">Last name<i class="fas fa-search searchico"
 												style="float: right;" aria-hidden="true"
 												onclick="custlastnamesearch()"></i></th>
-										<th style="width: 23%;">First Name<i class="fas fa-search searchico"
+										<th style="width: 23%; position: sticky; top: 0;">First Name<i class="fas fa-search searchico"
 												style="float: right;" aria-hidden="true"
 												onclick="custfirstnamesearch()"></i></th>
-										<th>NID <i class="fas fa-search searchico" style="float: right;"
+										<th style="position: sticky; top: 0;">NID <i class="fas fa-search searchico" style="float: right;"
 												aria-hidden="true" onclick="custnidsearch()"></i></th>
 
-										<th>Risk Category <i class="fas fa-search searchico" style="float: right;"
+										<th style="position: sticky; top: 0;">Risk Category <i class="fas fa-search searchico" style="float: right;"
 												aria-hidden="true" onclick="custriskcategorysearch()"></i></th>
 										<!-- <th>Business Desc</th>
 													
 													<th>Sector</th> -->
 
-										<th>Start Date</th>
-										<th>Active Product Type</th>
-										<th>Status</th>
-										<th>Select</th>
+										<th style="position: sticky; top: 0;">Start Date</th>
+										<th style="position: sticky; top: 0;">Active Product Type</th>
+										<th style="position: sticky; top: 0;">Status</th>
+										<th style="position: sticky; top: 0;">Select</th>
 									</tr>
 								</thead>
 								<tbody class="databody det1" id="det1">
@@ -734,7 +931,7 @@ PURPOSE		:
 				<div th:if="${formmode}=='edit' OR ${formmode}=='add' OR ${formmode}=='view' OR ${formmode}=='verify'OR ${formmode}=='delete'"
 					class="container content">
 					<div class="row">
-						<div class="col-sm-22 ">
+						<div class="col-sm-12 ">
 
 							<form action="#" th:object="${PepParameter}" method="POST" autocomplete="off"
 								id="PepParameter">
@@ -1220,35 +1417,33 @@ PURPOSE		:
 
 
 										</div>
-
-
-										<div class="card-footer text-center" style="height: 38px;">
-											<button th:if="${formmode}=='delete'" type="button"
-												class="btn btn-xs btn-primary" style="margin-top: -12px;"
-												onclick="submitform(this);" form="PepParameter" id="btnDelete"
-												th:attr="data-formmode=${formmode}">Delete</button>
-
-											<button th:if="${formmode}=='verify'" type="button"
-												class="btn btn-xs btn-primary" style="margin-top: -12px;"
-												onclick="verifyform(this);" form="PepParameter" id="btnVerify"
-												th:attr="data-formmode=${formmode}">Verify</button>
-
-											<button th:if="${formmode}=='edit' OR ${formmode}=='add'" type="button"
-												style="margin-top: -12px;" class="btn btn-xs btn-primary"
-												onclick="submitform(this);" form="PepParameter" id="btnSubmit"
-												th:attr="data-formmode=${formmode}">Submit</button>
-
-											<button type="button" class="btn btn-xs btn-primary" id="btnHome"
-												style="margin-top: -12px;" onclick="home1();">Home</button>
-
-											<button type="button" class="btn btn-xs btn-primary" id="btnBack"
-												style="margin-top: -12px;" onclick="back1();">Back</button>
-
-										</div>
 									</div>
-								</div>
 
-								<div class="container content" style="border: 1px solid #36404a; padding: 15px;">
+									<div class="card-footer text-center" style="height: 40px;">
+										<button type="button" class="btn btn-xs btn-primary" id="btnHome"
+											onclick="home1();">Home</button>
+
+										<button th:if="${formmode}=='edit' OR ${formmode}=='add'" type="button"
+											class="btn btn-xs btn-primary"
+											onclick="submitform(this);" form="PepParameter" id="btnSubmit"
+											th:attr="data-formmode=${formmode}">Submit</button>
+
+										<button th:if="${formmode}=='verify'" type="button"
+											class="btn btn-xs btn-primary"
+											onclick="verifyform(this);" form="PepParameter" id="btnVerify"
+											th:attr="data-formmode=${formmode}">Verify</button>
+
+										<button th:if="${formmode}=='delete'" type="button"
+											class="btn btn-xs btn-primary"
+											onclick="submitform(this);" form="PepParameter" id="btnDelete"
+											th:attr="data-formmode=${formmode}">Delete</button>
+
+										<button type="button" class="btn btn-xs btn-primary" id="btnBack"
+											onclick="back1();">Back</button>
+									</div>
+
+									<div class="audit-table"
+										style="padding: 10px 20px; background-color: #dbdfe2; border-top: 1px solid #386276; margin: 0;">
 									<div class="row formline">
 
 										<label class="col-sm-2">Entry User</label>
@@ -1314,7 +1509,7 @@ PURPOSE		:
 												class="form-control form-control-sm" autocomplete="off" readonly />
 											<input type="text" th:if="${formmode}=='edit' "
 												th:value="${#dates.format(PepParameter?.aml_modify_time,'dd-MM-yyyy')}"
-												id="entry_time1" name="aml_modify_time"
+												id="modify_time1" name="aml_modify_time"
 												class="form-control form-control-sm" autocomplete="off" readonly />
 
 										</div>
@@ -1329,7 +1524,7 @@ PURPOSE		:
 												class="form-control form-control-sm" autocomplete="off" readonly />
 											<input type="text" th:if="${formmode}=='verify'"
 												th:value="${#dates.format(PepParameter?.aml_verify_time,'dd-MM-yyyy')}"
-												id="entry_time1" name="aml_verify_time"
+												id="verify_time1" name="aml_verify_time"
 												class="form-control form-control-sm" autocomplete="off" readonly />
 
 										</div>
@@ -1340,6 +1535,7 @@ PURPOSE		:
 
 
 
+								</div>
 								</div>
 
 							</form>

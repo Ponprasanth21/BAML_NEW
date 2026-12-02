@@ -131,7 +131,9 @@ PURPOSE		:
 		    font-weight: 600 !important;
 			font-size: 12px;
 			padding: 8px 9px;
-			bottom: 0;
+			position: sticky !important;
+			top: 0 !important;
+			z-index: 10;
 		}
 
 		/* White table background */
@@ -151,6 +153,188 @@ PURPOSE		:
 		}
 		#usertable thead th {
 		    font-weight: 500 !important;
+		}
+
+		/* ==========================================
+		   ALERT PARAMETERS - FORM WIDTH & SCROLL
+		   ========================================== */
+
+		/* Main content width - use full available space */
+		.container.content:has(#AlertParameter),
+		.container.content {
+		    width: 100% !important;
+		    max-width: 100% !important;
+		    margin-left: 0 !important;
+		    margin-right: 0 !important;
+		    margin-bottom: 0 !important;
+		    padding-left: 15px !important;
+		    padding-right: 15px !important;
+		    padding-bottom: 0 !important;
+		}
+
+		#AlertParameter {
+		    width: 100%;
+		    margin-bottom: 0 !important;
+		    padding-bottom: 0 !important;
+		}
+
+		#AlertParameter .card {
+		    width: 100%;
+		    margin: 0 !important;
+		    box-sizing: border-box;
+		    border: 1px solid #386276;
+		    overflow: hidden;
+		    display: flex;
+		    flex-direction: column;
+		    max-height: calc(100vh - 95px);
+		}
+
+		#AlertParameter .card-header {
+		    background-color: #386276;
+		    min-height: 40px;
+		    padding: 8px 15px;
+		    color: white;
+		    z-index: 2;
+		    position: relative;
+		    font-size: 14px;
+		    font-weight: 200;
+		    display: flex;
+		    justify-content: space-between;
+		    align-items: center;
+		    text-align: left;
+		    flex-shrink: 0;
+		}
+
+		/* Card Body scrollable when form is large; header, footer & flag stay fixed */
+		#AlertParameter .card-body {
+		    flex: 1 1 auto;
+		    min-height: 0;
+		    overflow-y: auto !important;
+		    overflow-x: hidden !important;
+		    padding: 8px 15px !important;
+		    margin-bottom: 0 !important;
+		    position: relative;
+		    z-index: 1;
+		}
+
+		#AlertParameter .card-body::-webkit-scrollbar {
+		    width: 6px;
+		}
+		#AlertParameter .card-body::-webkit-scrollbar-track {
+		    background: #f1f1f1;
+		}
+		#AlertParameter .card-body::-webkit-scrollbar-thumb {
+		    background: #a4b7c1;
+		    border-radius: 3px;
+		}
+		#AlertParameter .card-body::-webkit-scrollbar-thumb:hover {
+		    background: #386276;
+		}
+
+		/* User Profile compact form spacing */
+		#AlertParameter .form-group {
+		    margin-bottom: 0 !important;
+		    line-height: normal !important;
+		}
+
+		#AlertParameter .formline {
+		    margin-bottom: 3px !important;
+		    margin-top: 0 !important;
+		    min-height: 0 !important;
+		    align-items: center;
+		}
+
+		#AlertParameter .formline > label[style*="height: 2px"] {
+		    display: none !important;
+		}
+
+		#AlertParameter .form-control {
+		    margin-top: 0 !important;
+		    margin-bottom: 0 !important;
+		}
+
+		#AlertParameter h4 {
+		    font-size: 14px;
+		    font-weight: 200;
+		    margin: 0 !important;
+		    line-height: 20px !important;
+		}
+
+		#AlertParameter br {
+		    display: none !important;
+		}
+
+		/* Audit details (flag) - fixed at bottom, full width & same theme as form */
+		#AlertParameter .audit-table {
+		    width: 100% !important;
+		    max-width: 100% !important;
+		    margin: 0 !important;
+		    padding: 10px 20px !important;
+		    background-color: #dbdfe2 !important;
+		    border: none !important;
+		    border-top: 1px solid #386276 !important;
+		    box-sizing: border-box;
+		    flex-shrink: 0;
+		}
+
+		#AlertParameter .audit-table .formline {
+		    align-items: center;
+		    margin-bottom: 3px !important;
+		}
+
+		#AlertParameter .audit-table .formline:last-child {
+		    margin-bottom: 0 !important;
+		}
+
+		/* ==========================================
+		   FOOTER SIZE AND ALIGNMENT
+		   ========================================== */
+
+		#AlertParameter .card-footer {
+		    height: 40px !important;
+		    min-height: 40px !important;
+		    padding: 4px 10px !important;
+		    margin-bottom: 0 !important;
+		    display: flex;
+		    justify-content: center;
+		    align-items: center;
+		    gap: 5px;
+		    background-color: #386276;
+		    border-top: 1px solid #386276;
+		    box-sizing: border-box;
+		    flex-shrink: 0;
+		}
+
+		/* ==========================================
+		   BUTTON SIZE STANDARDIZATION
+		   ========================================== */
+
+		#AlertParameter .card-footer .btn,
+		#AlertParameter .card-footer button {
+		    height: 30px !important;
+		    min-height: 30px !important;
+		    line-height: 18px !important;
+		    padding: 4px 12px !important;
+		    margin: 0 4px !important;
+		    font-size: 13px !important;
+		    font-weight: 500;
+		    border-radius: 3px;
+		    box-sizing: border-box;
+		    vertical-align: middle;
+		}
+
+		/* Header List button */
+		#AlertParameter .card-header .btn {
+		    height: 29px !important;
+		    min-height: 29px !important;
+		    line-height: 17px !important;
+		    padding: 4px 12px !important;
+		    margin: 0 !important;
+		    font-size: 13px !important;
+		}
+
+		#AlertParameter .btn {
+		    line-height: 18px !important;
 		}
 	</style>
 	<script th:inline="javascript">
@@ -466,6 +650,7 @@ PURPOSE		:
 				var formmode = $("#formmode1").val();
 				if (formmode == 'view' || formmode == 'verify') {
 					$('input').attr('readonly', true);
+					$('input[type=radio]').attr('disabled', true);
 					$('select').attr('disabled', true);
 					return;
 				}
@@ -532,9 +717,7 @@ PURPOSE		:
 </head>
 
 <body onUnload="LogOff()">
-	<div th:insert="AStartheader :: header" th:if="${formmode}=='list' OR ${formmode}=='view' "></div>
-	<div th:insert="TESTHEADER :: header"
-		th:if="${formmode}=='edit' OR ${formmode}=='add' OR ${formmode}=='delete' OR ${formmode}=='verify'"></div>
+	<div th:insert="AStartheader :: header"></div>
 	
 	<div class="content-page" style="margin-top: 5px;">
 		<div class="content">
@@ -554,10 +737,10 @@ PURPOSE		:
 										onclick="list()" style="border-color: #66dbe0;">List</button>
 								</div>
 							</div>
-							<div style="max-height: 350px; overflow-y: auto; overflow-x: auto; display: block; margin-bottom: 0; padding-bottom: 0;">
-							<table class="table table-bordered  table-hover table-sm" style="width: 100%"
-								id="usertable">
-								<thead class="thead-light">
+							<div style="max-height: 300px; overflow-y: auto; overflow-x: auto; display: block; margin-bottom: 0; padding-bottom: 0;">
+																						<table class="table  table-bordered  table-hover table-sm"
+																														id="usertable" style="width: 100%; margin-bottom: 0; ">
+																														<thead class="thead-light">
 
 									<tr>
 										<th  style="width: 10%;position: sticky; top: 0;">Srl No</th>
@@ -686,24 +869,18 @@ PURPOSE		:
 							<form action="#" th:object="${AlertParameter}" method="POST" autocomplete="off"
 								id="AlertParameter">
 								<div class="card">
-									<div class="card-header">
+									<div class="card-header" style="background-color: #386276; min-height: 40px;">
 										<div class="float-left">
-											<h4 th:if="${formmode}=='add'">Alert Parameters - ADD</h4>
-											<h4 th:if="${formmode}=='edit'">Alert Parameters -
-												MODIFY</h4>
-											<h4 th:if="${formmode}=='verify'">Alert Parameters -
-												VERIFY</h4>
-											<h4 th:if="${formmode}=='view'">Alert Parameters -
-												INQUIRY</h4>
-											<h4 th:if="${formmode}=='delete'">Alert Parameters -
-												DELETE</h4>
+											<b th:if="${formmode}=='add'">Alert Parameters - Add</b>
+											<b th:if="${formmode}=='edit'">Alert Parameters - Modify</b>
+											<b th:if="${formmode}=='verify'">Alert Parameters - Verify</b>
+											<b th:if="${formmode}=='view'">Alert Parameters - Inquiry</b>
+											<b th:if="${formmode}=='delete'">Alert Parameters - Delete</b>
 										</div>
 										<div class="btn-group nav-buttons float-right">
-
 											<button type="button" class="btn btn-xs btn-primary btns" id="btnInq"
 												onclick="list()" style="border-color: #66dbe0;">List</button>
 										</div>
-
 									</div>
 									<div class="card-body">
 
@@ -850,23 +1027,25 @@ PURPOSE		:
 
 
 											<div class="row formline">
-												<label style="padding: 12px;">Email Required</label><label
-													class="col-sm-1"></label>
+												<label class="col-sm-2">Email Required</label>
 
-												<div class="form-check-inline  ">
-													<label class="form-check-label" for="radio1"> <input
-															th:checked="${AlertParameter?.email_flg}=='Y'" type="radio"
-															class="form-check-input " id="emailyes" name="email_flg"
-															value="Y">Yes
-													</label>
+												<div class="col-sm-3" style="display: flex; align-items: center; gap: 15px;">
+													<div class="form-check-inline">
+														<label class="form-check-label" for="emailyes"> <input
+																th:checked="${AlertParameter?.email_flg}=='Y'" type="radio"
+																class="form-check-input" id="emailyes" name="email_flg"
+																value="Y">Yes
+														</label>
+													</div>
+													<div class="form-check-inline">
+														<label class="form-check-label" for="emailno"> <input
+																th:checked="${AlertParameter?.email_flg}=='N'" type="radio"
+																class="form-check-input" id="emailno" name="email_flg"
+																value="N">No
+														</label>
+													</div>
 												</div>
-												<div class="form-check-inline -3">
-													<label class="form-check-label " for="radio2"> <input
-															th:checked="${AlertParameter?.email_flg}=='N'" type="radio"
-															class="form-check-input" id="emailno" name="email_flg"
-															value="N">No
-													</label>
-												</div>
+												<div class="col-sm-1"></div>
 											</div>
 
 
@@ -951,23 +1130,25 @@ PURPOSE		:
 
 
 											<div class="row formline">
-												<label style="padding: 12px;">Sms Required</label><label
-													class="col-sm-1"></label>
+												<label class="col-sm-2">Sms Required</label>
 
-												<div class="form-check-inline  ">
-													<label class="form-check-label" for="radio1"> <input
-															th:checked="${AlertParameter?.sms_flg}=='Y'" type="radio"
-															class="form-check-input " id="smsyes" name="sms_flg"
-															value="Y">Yes
-													</label>
+												<div class="col-sm-3" style="display: flex; align-items: center; gap: 15px;">
+													<div class="form-check-inline">
+														<label class="form-check-label" for="smsyes"> <input
+																th:checked="${AlertParameter?.sms_flg}=='Y'" type="radio"
+																class="form-check-input" id="smsyes" name="sms_flg"
+																value="Y">Yes
+														</label>
+													</div>
+													<div class="form-check-inline">
+														<label class="form-check-label" for="smsno"> <input
+																th:checked="${AlertParameter?.sms_flg}=='N'" type="radio"
+																class="form-check-input" id="smsno" name="sms_flg"
+																value="N">No
+														</label>
+													</div>
 												</div>
-												<div class="form-check-inline -3">
-													<label class="form-check-label " for="radio2"> <input
-															th:checked="${AlertParameter?.sms_flg}=='N'" type="radio"
-															class="form-check-input" id="smsno" name="sms_flg"
-															value="N">No
-													</label>
-												</div>
+												<div class="col-sm-1"></div>
 											</div>
 
 
@@ -1048,23 +1229,25 @@ PURPOSE		:
 											</div>
 
 											<div class="row formline">
-												<label style="padding: 12px;">Alert Required</label><label
-													class="col-sm-1"></label>
+												<label class="col-sm-2">Alert Required</label>
 
-												<div class="form-check-inline  ">
-													<label class="form-check-label" for="radio1"> <input
-															th:checked="${AlertParameter?.alert_flg}=='Y'" type="radio"
-															class="form-check-input " id="alertyes" name="alert_flg"
-															value="Y" checked>Yes
-													</label>
+												<div class="col-sm-3" style="display: flex; align-items: center; gap: 15px;">
+													<div class="form-check-inline">
+														<label class="form-check-label" for="alertyes"> <input
+																th:checked="${AlertParameter?.alert_flg}=='Y'" type="radio"
+																class="form-check-input" id="alertyes" name="alert_flg"
+																value="Y" checked>Yes
+														</label>
+													</div>
+													<div class="form-check-inline">
+														<label class="form-check-label" for="alertno"> <input
+																th:checked="${AlertParameter?.alert_flg}=='N'" type="radio"
+																class="form-check-input" id="alertno" name="alert_flg"
+																value="N">No
+														</label>
+													</div>
 												</div>
-												<div class="form-check-inline -3">
-													<label class="form-check-label " for="radio2"> <input
-															th:checked="${AlertParameter?.alert_flg}=='N'" type="radio"
-															class="form-check-input" id="alertno" name="alert_flg"
-															value="N">No
-													</label>
-												</div>
+												<div class="col-sm-1"></div>
 											</div>
 
 
@@ -1249,31 +1432,26 @@ PURPOSE		:
 
 
 										</div>
-
-
-
-										<div class="card-footer text-center" style="height: 38px;">
-
-
-											<button
-												th:if="${formmode}=='edit' OR ${formmode}=='add'  OR ${formmode}=='delete'"
-												type="button" class="btn btn-xs btn-primary" onclick="submitform(this);"
-												style="margin-top: -12px;" form="AlertParameter" id="btnSubmit"
-												th:attr="data-formmode=${formmode}">Submit</button>
-											<button th:if="${formmode}=='verify'" type="button"
-												class="btn btn-xs btn-primary" onclick="verifyform(this);"
-												style="margin-top: -12px;" form="AlertParameter" id="btnVerify"
-												th:attr="data-formmode=${formmode}">Verify</button>
-											<button type="button" class="btn btn-xs btn-primary" id="btnHome"
-												style="margin-top: -12px;" onclick="home1();">Home</button>
-											<button type="button" class="btn btn-xs btn-primary" id="btnBack"
-												style="margin-top: -12px;" onclick="back1();">Back</button>
-
-										</div>
 									</div>
-									<div class="container content"
+
+									<div class="card-footer text-center" style="height: 40px;">
+										<button type="button" class="btn btn-xs btn-primary" id="btnHome"
+											onclick="home1();">Home</button>
+										<button th:if="${formmode}=='edit' OR ${formmode}=='add' OR ${formmode}=='delete'"
+											type="button" class="btn btn-xs btn-primary" onclick="submitform(this);"
+											form="AlertParameter" id="btnSubmit"
+											th:attr="data-formmode=${formmode}">Submit</button>
+										<button th:if="${formmode}=='verify'" type="button"
+											class="btn btn-xs btn-primary" onclick="verifyform(this);"
+											form="AlertParameter" id="btnVerify"
+											th:attr="data-formmode=${formmode}">Verify</button>
+										<button type="button" class="btn btn-xs btn-primary" id="btnBack"
+											onclick="back1();">Back</button>
+									</div>
+
+									<div class="audit-table"
 										th:if="${formmode}=='edit' OR ${formmode}=='verify' OR ${formmode}=='view'"
-										style="border: 1px solid #36404a; padding: 15px; margin-top: 10px;">
+										style="padding: 12px 20px; background-color: #dbdfe2; border-top: 1px solid #386276; margin: 0;">
 
 										<div class="row formline">
 											<label class="col-sm-2">Entry User</label>
@@ -1332,6 +1510,7 @@ PURPOSE		:
 											</div>
 										</div>
 									</div>
+								</div>
 							</form>
 
 						</div>

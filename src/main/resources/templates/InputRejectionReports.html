@@ -2,12 +2,12 @@
 <!--
 PROJECT NAME: AML
 FILE NAME   : InputRejectionReports
-CREATED BY	: Ramprasath 
-CREATED ON	: 25-MAY-2020
-MODIFY ON   :
-PURPOSE		: 
+CREATED BY  : Ramprasath 																																																				
+CREATED ON  : 25-MAY-2020
+MODIFY ON   : 16-NOV-2026
+PURPOSE     : Operation Rejection (T4 Customer & Account Rejections, T11 CDD Transaction Terminations)
  -->
-<html lang="en" >
+<html lang="en">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,7 +26,6 @@ PURPOSE		:
 <link rel="shortcut icon" th:href="@{/favicon.ico}" type="image/x-icon">
 <link rel="icon" th:href="@{/favicon.ico}" type="image/x-icon">
 
-
 <script src="/webjars/popper.js/1.14.7/umd/popper.min.js"
 	th:src="@{/webjars/popper.js/1.14.7/umd/popper.min.js}"></script>
 <script src="/webjars/jquery/3.4.1/jquery.min.js"
@@ -40,81 +39,265 @@ PURPOSE		:
 <script src="/webjars/jquery-validation/1.19.0/jquery.validate.min.js"
 	th:src="@{/webjars/jquery-validation/1.19.0/jquery.validate.min.js}"></script>
 
-
 <script src="js/bootstrap411.js"></script>
 
+<title>AML</title>
 <style type="text/css">
-.btn {
-	line-height: 0.5rem;
-}
-
 .underline {
 	text-decoration: underline;
 	color: #08a6f1;
 	cursor: pointer;
 }
 
-.dropdown-menu a:hover {
-	background-color: black;
+.searchico {
+	cursor: pointer;
+}
+
+.btn {
+	line-height: 0.5rem;
 }
 
 #usertable thead th {
-    font-weight: 600 !important;
+	font-weight: 600 !important;
 	padding: 8px 9px;
 	font-size: 12px;
+}
+
+.table .thead-light th {
+	position: sticky !important;
+	top: 0 !important;
+	z-index: 10 !important;
 }
 
 /* White table background */
 #usertable,
 #usertable tbody td {
-    background-color: #ffffff !important;
+	background-color: #ffffff !important;
 }
 
 /* Keep hover effect subtle */
 #usertable tbody tr:hover td {
-    background-color: #f8f9fa !important;
+	background-color: #f8f9fa !important;
 }
 
 /* Table row hover color */
 #usertable tbody tr:hover td {
-    background-color: #dce5ed !important;
+	background-color: #dce5ed !important;
 }
 
-.btn {
-	line-height: 0.5rem;
-}#usertable thead th {
-    font-weight: 600 !important;
-	padding: 8px 9px;
-	font-size: 12px;
+#modheadtitle {
+	position: sticky;
+	top: 0;
+	z-index: 15;
 }
 
-/* White table background */
-#usertable,
-#usertable tbody td {
-    background-color: #ffffff !important;
+/* ==========================================
+   OPERATION REJECTION - FORM & LIST STYLE
+   ========================================== */
+
+.container.content {
+	width: 100% !important;
+	max-width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
 }
 
-/* Keep hover effect subtle */
-#usertable tbody tr:hover td {
-    background-color: #f8f9fa !important;
+.container.content > .row {
+	margin-left: -15px !important;
+	margin-right: -15px !important;
 }
 
-/* Table row hover color */
-#usertable tbody tr:hover td {
-    background-color: #dce5ed !important;
+.container.content > .row > .col-sm-12 {
+	padding-left: 0 !important;
+	padding-right: 0 !important;
 }
 
-.btn {
-	line-height: 0.5rem;
+#CustomerRej, #AccountRej, #TransactionRej {
+	width: 100%;
+	margin-bottom: 0 !important;
+	padding-bottom: 0 !important;
+}
+
+#CustomerRej .card, #AccountRej .card, #TransactionRej .card {
+	width: 100%;
+	margin: 0 !important;
+	box-sizing: border-box;
+	border: 1px solid #386276;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	max-height: calc(100vh - 165px);
+}
+
+#CustomerRej .card-header, #AccountRej .card-header, #TransactionRej .card-header {
+	background-color: #386276;
+	min-height: 40px;
+	padding: 8px 15px;
+	color: white;
+	z-index: 2;
+	position: relative;
+	font-size: 14px;
+	font-weight: 500;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	text-align: left;
+	flex-shrink: 0;
+}
+
+#CustomerRej .card-body, #AccountRej .card-body, #TransactionRej .card-body {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow-y: auto !important;
+	overflow-x: hidden !important;
+	padding: 8px 15px !important;
+	margin-bottom: 0 !important;
+	position: relative;
+	z-index: 1;
+}
+
+#CustomerRej .card-body::-webkit-scrollbar,
+#AccountRej .card-body::-webkit-scrollbar,
+#TransactionRej .card-body::-webkit-scrollbar {
+	width: 6px;
+}
+#CustomerRej .card-body::-webkit-scrollbar-track,
+#AccountRej .card-body::-webkit-scrollbar-track,
+#TransactionRej .card-body::-webkit-scrollbar-track {
+	background: #f1f1f1;
+}
+#CustomerRej .card-body::-webkit-scrollbar-thumb,
+#AccountRej .card-body::-webkit-scrollbar-thumb,
+#TransactionRej .card-body::-webkit-scrollbar-thumb {
+	background: #a4b7c1;
+	border-radius: 3px;
+}
+#CustomerRej .card-body::-webkit-scrollbar-thumb:hover,
+#AccountRej .card-body::-webkit-scrollbar-thumb:hover,
+#TransactionRej .card-body::-webkit-scrollbar-thumb:hover {
+	background: #386276;
+}
+
+/* Compact form spacing */
+#CustomerRej .form-group,
+#AccountRej .form-group,
+#TransactionRej .form-group {
+	margin-bottom: 0 !important;
+	line-height: normal !important;
+}
+
+#CustomerRej .formline,
+#AccountRej .formline,
+#TransactionRej .formline {
+	margin-bottom: 3px !important;
+	margin-top: 0 !important;
+	min-height: 0 !important;
+	align-items: center;
+}
+
+#CustomerRej .formline > label[style*="height: 2px"],
+#AccountRej .formline > label[style*="height: 2px"],
+#TransactionRej .formline > label[style*="height: 2px"] {
+	display: none !important;
+}
+
+#CustomerRej .form-control,
+#AccountRej .form-control,
+#TransactionRej .form-control {
+	margin-top: 0 !important;
+	margin-bottom: 0 !important;
+}
+
+#CustomerRej br,
+#AccountRej br,
+#TransactionRej br {
+	display: none !important;
+}
+
+#CustomerRej .form-group > label,
+#AccountRej .form-group > label,
+#TransactionRej .form-group > label {
+	display: none !important;
+}
+
+/* Audit details (flag) - fixed at bottom, full width & same theme as form */
+.audit-table {
+	width: 100% !important;
+	max-width: 100% !important;
+	margin: 0 !important;
+	padding: 10px 20px !important;
+	background-color: #dbdfe2 !important;
+	border: none !important;
+	border-top: 1px solid #386276 !important;
+	box-sizing: border-box;
+	flex-shrink: 0;
+}
+
+.audit-table .formline {
+	align-items: center;
+	margin-bottom: 3px !important;
+}
+
+.audit-table .formline:last-child {
+	margin-bottom: 0 !important;
+}
+
+/* ==========================================
+   FOOTER SIZE AND ALIGNMENT
+   ========================================== */
+
+#CustomerRej .card-footer, #AccountRej .card-footer, #TransactionRej .card-footer {
+	height: 40px !important;
+	min-height: 40px !important;
+	padding: 4px 10px !important;
+	margin-bottom: 0 !important;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 5px;
+	background-color: #386276;
+	border-top: 1px solid #386276;
+	box-sizing: border-box;
+	flex-shrink: 0;
+}
+
+#CustomerRej .card-footer .btn,
+#CustomerRej .card-footer button,
+#AccountRej .card-footer .btn,
+#AccountRej .card-footer button,
+#TransactionRej .card-footer .btn,
+#TransactionRej .card-footer button {
+	height: 30px !important;
+	min-height: 30px !important;
+	line-height: 18px !important;
+	padding: 4px 12px !important;
+	margin: 0 4px !important;
+	font-size: 13px !important;
+	font-weight: 500;
+	border-radius: 3px;
+	box-sizing: border-box;
+	vertical-align: middle;
+}
+
+#CustomerRej .card-header .btn,
+#AccountRej .card-header .btn,
+#TransactionRej .card-header .btn {
+	height: 29px !important;
+	min-height: 29px !important;
+	line-height: 17px !important;
+	padding: 4px 12px !important;
+	margin: 0 !important;
+	font-size: 13px !important;
+}
+
+#CustomerRej .btn, #AccountRej .btn, #TransactionRej .btn {
+	line-height: 18px !important;
 }
 </style>
 
-<link rel="stylesheet"
-	href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
 <script th:inline="javascript">
 	/*<![CDATA[*/
 	function getUserlist(mode, num, maxpage) {
-
 		var n = parseInt(num);
 		var max = parseInt(maxpage);
 
@@ -147,52 +330,42 @@ PURPOSE		:
 
 		location.href = Callurl;
 	}
-	function CustAdd(a) {
 
+	function CustAdd(a) {
 		location.href = 'RejectReport?formmode=CustomerAdd';
 	}
 
 	function AccountAdd(a) {
-
 		location.href = 'RejectReport?formmode=AccountAdd';
 	}
 
 	function TranAdd(a) {
 		location.href = 'RejectReport?formmode=TransactionAdd';
-		//$("#addedit").modal("toggle");
 	}
-	/* function Summary(a) {
-		location.href = 'RejectReport?formmode=TransactionSummary';
-
-	} */
 
 	function home() {
-		location.href = 'Dashboard'
-	}
-	function home1() {
-		$("#dataHome").modal("toggle");
+		location.href = 'Dashboard';
 	}
 
 	function back() {
-
-		location.href = './RejectReport?formmode=Customer';
-	}
-	function back1() {
-
-		location.href = './RejectReport?formmode=Account';
+		var urlParams = new URLSearchParams(window.location.search);
+		var currentMode = urlParams.get('formmode') || 'Customer';
+		if (currentMode === 'Customer') {
+			location.href = 'Dashboard';
+		} else {
+			location.href = './RejectReport?formmode=Customer';
+		}
 	}
 
 	function Customer(a) {
 		location.href = './RejectReport?formmode=Customer';
 	}
+
 	function Account(a) {
 		location.href = './RejectReport?formmode=Account';
 	}
-	function Transaction(a) {
-		location.href = './RejectReport?formmode=Transaction';
-	}
 
-	function Details(a) {
+	function Transaction(a) {
 		location.href = './RejectReport?formmode=Transaction';
 	}
 
@@ -208,144 +381,115 @@ PURPOSE		:
 	}
 
 	function CustomerSubmit(a) {
-
 		if ($("#CustomerRej").valid()) {
 			var formmode = a.getAttribute("data-formmode");
-			//var DateAppl = $("#date_of_appl1").val();
-			//var Daterej  =$("#date_of_rej1").val();	
 			var url = "./RejectAdd?formmode=" + formmode;
 			$("#CustomerRej").attr('action', url);
 			var options = {
 				success : showResponse
-			// post-submit callback 
 			};
 			$("#CustomerRej").ajaxSubmit(options);
 
 			function showResponse(responseText, statusText, xhr, $form) {
-
 				$("#alertmsg").text(responseText);
-
 				$('#alert').modal("toggle");
-
 			}
-			;
 		}
-	};
+	}
 
 	function AccountSubmit(a) {
-
 		if ($("#AccountRej").valid()) {
 			var formmode = a.getAttribute("data-formmode");
 			var url = "./RejectAdd?formmode=" + formmode;
 			$("#AccountRej").attr('action', url);
 			var options = {
 				success : showResponse
-			// post-submit callback 
 			};
-
 			$("#AccountRej").ajaxSubmit(options);
 
 			function showResponse(responseText, statusText, xhr, $form) {
-
 				$("#alertmsg").text(responseText);
-
 				$('#alert').modal("toggle");
-
 			}
-			;
 		}
-	};
+	}
 
 	function TransactionSubmit(a) {
-
-		//alert("Hiii");
-
 		if ($("#TransactionRej").valid()) {
 			var formmode = a.getAttribute("data-formmode");
-		
 			var url = "./RejectAdd?formmode=" + formmode;
-			//alert(url);
-
 			$("#TransactionRej").attr('action', url);
 
 			var options = {
 				success : showResponse
-			// post-submit callback 
 			};
-
 			$("#TransactionRej").ajaxSubmit(options);
+
 			function showResponse(responseText, statusText, xhr, $form) {
 				$("#alertmsg").text(responseText);
 				$('#alert').modal("toggle");
-
 			}
-			;
 		}
-	};
+	}
 
 	function cust123(a) {
-
 		var cust_id = (a && a.value) ? a.value : (document.getElementById("cust_id12345") ? document.getElementById("cust_id12345").value : "");
 		if (cust_id && cust_id.trim() !== "") {
-
 			location.href = "./RejectReport?formmode=TransactionAdd1&cust_id="
 					+ encodeURIComponent(cust_id.trim());
-
 		}
 	}
 
 	function pdfCustomerdown(a) {
-		var filetype = a.getAttribute("data-filetype")
+		var filetype = a.getAttribute("data-filetype");
 		location.href = './DownloadRej?formmode=Customer' + '&reportid=T4'
 				+ '&filetype=' + filetype;
 	}
+
 	function xcelCustomerdown(a) {
-		var filetype = a.getAttribute("data-filetype")
+		var filetype = a.getAttribute("data-filetype");
 		location.href = './DownloadRej?formmode=Customer' + '&reportid=T4'
 				+ '&filetype=' + filetype;
 	}
+
 	function pdfAccountdown(a) {
-		var filetype = a.getAttribute("data-filetype")
+		var filetype = a.getAttribute("data-filetype");
 		location.href = './AccDownloadRej?formmode=Account'
 				+ '&reportid=T4Account' + '&filetype=' + filetype;
 	}
+
 	function xcelAccountdown(a) {
-		var filetype = a.getAttribute("data-filetype")
+		var filetype = a.getAttribute("data-filetype");
 		location.href = './AccDownloadRej?formmode=Account'
 				+ '&reportid=T4Account' + '&filetype=' + filetype;
 	}
 
 	function pdfTransactiondown(a) {
-		var filetype = a.getAttribute("data-filetype")
+		var filetype = a.getAttribute("data-filetype");
 		location.href = './TranDownloadRej?formmode=TransactionSummary'
 				+ '&reportid=T11' + '&filetype=' + filetype;
 	}
+
 	function xcelTransactiondown(a) {
-		var filetype = a.getAttribute("data-filetype")
+		var filetype = a.getAttribute("data-filetype");
 		location.href = './TranDownloadRej?formmode=TransactionSummary'
 				+ '&reportid=T11' + '&filetype=' + filetype;
 	}
 
 	$(function() {
-
 		$("#date_of_appl1, #date_of_rej1, #modify_time1").datepicker({
 			changeMonth : true,
 			changeYear : true,
 			maxDate : new Date(),
-			dateFormat : "dd/MM/yyyy"
+			dateFormat : "dd/mm/yy"
 		});
 
 		var today = new Date();
 		var dd = today.getDate();
-		var mm = today.getMonth() + 1; //January is 0!
-
+		var mm = today.getMonth() + 1;
 		var yyyy = today.getFullYear();
-		if (dd < 10) {
-			dd = '0' + dd;
-		}
-		if (mm < 10) {
-			mm = '0' + mm;
-		}
+		if (dd < 10) dd = '0' + dd;
+		if (mm < 10) mm = '0' + mm;
 		var todayStr = dd + '/' + mm + '/' + yyyy;
 		if (document.getElementById('date_of_appl1')) {
 			document.getElementById('date_of_appl1').value = todayStr;
@@ -353,31 +497,22 @@ PURPOSE		:
 		if (document.getElementById('date_of_rej1')) {
 			document.getElementById('date_of_rej1').value = todayStr;
 		}
-		if (document.getElementById('modify_time1')) {
-			document.getElementById('modify_time1').value = todayStr;
-		}
 	});
 
 	$(function() {
-
 		$("#date_of_appl2, #date_of_rej2, #modify_time2").datepicker({
 			changeMonth : true,
 			changeYear : true,
 			maxDate : new Date(),
-			dateFormat : "dd/MM/yyyy"
+			dateFormat : "dd/mm/yy"
 		});
 
 		var today = new Date();
 		var dd = today.getDate();
-		var mm = today.getMonth() + 1; //January is 0!
-
+		var mm = today.getMonth() + 1;
 		var yyyy = today.getFullYear();
-		if (dd < 10) {
-			dd = '0' + dd;
-		}
-		if (mm < 10) {
-			mm = '0' + mm;
-		}
+		if (dd < 10) dd = '0' + dd;
+		if (mm < 10) mm = '0' + mm;
 		var todayStr = dd + '/' + mm + '/' + yyyy;
 		if (document.getElementById('date_of_appl2')) {
 			document.getElementById('date_of_appl2').value = todayStr;
@@ -385,1533 +520,1129 @@ PURPOSE		:
 		if (document.getElementById('date_of_rej2')) {
 			document.getElementById('date_of_rej2').value = todayStr;
 		}
-		if (document.getElementById('modify_time2')) {
-			document.getElementById('modify_time2').value = todayStr;
-		}
 	});
 
 	$(function() {
-
 		$("#date_tran3, #date_of_rej3, #modify_time3").datepicker({
 			changeMonth : true,
 			changeYear : true,
 			maxDate : new Date(),
-			dateFormat : "dd/MM/yyyy"
+			dateFormat : "dd/mm/yy"
 		});
 
 		var today = new Date();
 		var dd = today.getDate();
-		var mm = today.getMonth() + 1; //January is 0!
-
+		var mm = today.getMonth() + 1;
 		var yyyy = today.getFullYear();
-		if (dd < 10) {
-			dd = '0' + dd;
-		}
-		if (mm < 10) {
-			mm = '0' + mm;
-		}
+		if (dd < 10) dd = '0' + dd;
+		if (mm < 10) mm = '0' + mm;
 		var todayStr = dd + '/' + mm + '/' + yyyy;
 		if (document.getElementById('date_tran3')) {
 			document.getElementById('date_tran3').value = todayStr;
 		}
-		if (document.getElementById('date_of_rej3')) {
-			document.getElementById('date_of_rej3').value = todayStr;
-		}
-		if (document.getElementById('modify_time3')) {
-			document.getElementById('modify_time3').value = todayStr;
-		}
 	});
-
 	/*]]>*/
 </script>
-<style>
-.underline {
-	text-decoration: underline;
-	color: #08a6f1;
-	cursor: pointer;
-}
-</style>
 </head>
 
 <body>
 	<div th:insert="AStartheader :: header"></div>
 	<div class="content-page" style="margin-top: 5px;">
-
 		<div class="content">
 			<div class="container-fluid">
 
-				<div th:if="${formmode}=='Customer'" class="content">
-					<div class="row">
-						<div class="col-sm-12">
-							<div class="card-header " id="modheadtitle" >
-								<b th:text="${menuname}"></b>
+				<div class="card">
+					<div class="card-header">
+						<div class="float-left">
+							<h4>Operation Rejection</h4>
+						</div>
+					</div>
 
-								<div class="btn-group nav-buttons float-right">
-									<button type="button" class="btn btn-primary"
-										onclick="CustAdd(this)" id="detailsbtn">Add</button>
+					<div class="card-body">
+						<div class="form-group">
 
-									 <div class="btn-group">
-										<button type="button" class="btn btn-primary dropdown-toggle"
-											data-toggle="dropdown">
-											Download <span class="caret"></span>
-										</button>
-										<ul class="dropdown-menu" role="menu">
-											<li><a class="underline" id="pdf"
-												onclick="pdfCustomerdown(this);"
-												th:attr="data-filetype='pdf'">Pdf</a></li>
-											<li><a class="underline" id="xcel"
-												onclick="xcelCustomerdown(this);"
-												th:attr="data-filetype='excel'">Excel</a></li>
+							<div class="row formline">
+								<button
+									th:if="${formmode}=='Customer' OR ${formmode}=='Account' OR ${formmode}=='Transaction'"
+									type="button" class="btn btn-primary"
+									style="border: 2px solid black; width: 33.333%;" id="btnCustomer"
+									onclick="Customer();" th:disabled="${formmode}=='Customer'">Customer</button>
 
+								<button
+									th:if="${formmode}=='Customer' OR ${formmode}=='Account' OR ${formmode}=='Transaction'"
+									type="button" class="btn btn-primary"
+									style="border: 2px solid black; width: 33.333%;" id="btnAccount"
+									onclick="Account();" th:disabled="${formmode}=='Account'">Account</button>
 
-										</ul>
-									</div>
-								</div>
+								<button
+									th:if="${formmode}=='Customer' OR ${formmode}=='Account' OR ${formmode}=='Transaction'"
+									type="button" class="btn btn-primary"
+									style="border: 2px solid black; width: 33.333%;" id="btnTransaction"
+									onclick="Transaction();" th:disabled="${formmode}=='Transaction'">Transaction</button>
 							</div>
+
 							<label></label>
-							<div class="form-group">
-								<div class="row formline">
-									<button type="button" class="btn btn-primary"
-										style="border: 2px solid black; background-color: #26729f; margin-left: 15px; width: 10%;"
-										id="btnHome" onclick="Customer(this);">Customer</button>
-									<button type="button" class="btn btn-primary"
-										style="border: 2px solid black; width: 12%;" id="btnBack"
-										onclick="Account(this);">Account</button>
-									<button type="button" class="btn btn-primary"
-										style="border: 2px solid black; width: 12%;" id="btnBack"
-										onclick="Transaction(this);">Transaction</button>
 
+							<!-- *********************** Customer List Tab *************************************** -->
+							<div th:if="${formmode}=='Customer'" class="row formline" style="margin-top: 10px;">
+								<div class="col-sm-12" style="padding-left: 0 !important; padding-right: 0 !important; width: 100%;">
+									<div class="card" style="width: 100%; margin: 0;">
+											<div class="card-header " id="modheadtitle" style="height: 50px;">
+												<b th:text="${menuname}">Table 4: New Customer Applications Rejected</b>
 
-								</div>
-								<label></label>
-								<div style="height: 350px; overflow-y: scroll; overflow-x: auto; display: block;">
-								<table class="table  table-bordered  table-hover table-sm" id="">
-									<thead class="thead-light">
-										<tr>
-											<!-- <th></th> -->
+												<div class="btn-group nav-buttons float-right">
+													<button type="button" class="btn btn-xs btn-primary btns"
+														onclick="CustAdd(this)" id="detailsbtn">Add</button>
 
-
-											<th>SRL No</th>
-											<th>Customer Name</th>
-											<th>Customer Type</th>
-											<th>Date Of Application</th>
-											<th>Reason For Rejection</th>
-											<th>Date Of Rejection</th>
-											<th>Remarks</th>
-
-										</tr>
-
-
-									</thead>
-									<tbody>
-										<tr th:each="report : ${reportsummary.content}">
-											<td th:text="${report?.srl_no}">CHENNAI</td>
-											<td th:text="${report?.cust_name}">CHENNAI</td>
-											<td th:text="${report?.cust_type}">CHENNAI</td>
-											<td
-												th:text="${#dates.format(report?.date_of_appl,'dd/MM/yyyy')}">CHENNAI</td>
-											<td th:text="${report?.reason_reject}">CHENNAI</td>
-											<td
-												th:text="${#dates.format(report?.date_of_rej,'dd/MM/yyyy')}">CHENNAI</td>
-											<td th:text="${report?.remarks}">CHENNAI</td>
-										</tr>
-										<tr th:if="${reportsummary.content.empty}">
-											<td colspan="7" style="text-align: center;">No records found</td>
-										</tr>
-									</tbody>
-								</table>
-								</div>
-
-							</div>
-							<!------------------------------ Report Details pagination - shown if paginated -------------------------------------------------->
-							<div class="float-right" th:if="${reportsummary.totalPages} gt 1">
-								<a href="#"><i class="fas fa-caret-left fa-2x"
-									th:onclick="|getUserlist('prevpage',${reportsummary.number},${reportsummary.totalPages});|"></i></a>
-								<input type="text" id="pageno" style="width: 30px"
-									th:value="${reportsummary.number+1}"
-									th:onchange="|getUserlist('givenpage',${reportsummary.number},${reportsummary.totalPages});|"></input>
-								of <font th:text="${reportsummary.totalPages}"></font> <a
-									href="#"><i class="fas fa-caret-right fa-2x"
-									th:onclick="|getUserlist('nextpage',${reportsummary.number},${reportsummary.totalPages});|"></i></a>
-							</div>
-
-
-
-
-						</div>
-						<div class="text-center"
-												     style="background-color: #386276;
-												            padding: 5px;
-												            width: 100%;
-												            box-sizing: border-box;
-												            margin: 0;">
-												    <div class="btn-group nav-buttons">
-												        <button type="button"
-												                class="btn btn-xs btn-primary"
-												                id="btnHome"
-												                onclick="home()"
-												                style="margin-right: 10px;">Home</button>
-
-												        <button type="button"
-												                class="btn btn-xs btn-primary"
-												                id="btnBack"
-												                onclick="back()">Back</button>
-												    </div>
+													<div class="btn-group">
+														<button type="button" class="btn btn-xs btn-primary dropdown-toggle btns"
+															data-toggle="dropdown">
+															Download <span class="caret"></span>
+														</button>
+														<ul class="dropdown-menu" role="menu">
+															<li><a class="underline" id="pdf"
+																onclick="pdfCustomerdown(this);"
+																th:attr="data-filetype='pdf'">Pdf</a></li>
+															<li><a class="underline" id="xcel"
+																onclick="xcelCustomerdown(this);"
+																th:attr="data-filetype='excel'">Excel</a></li>
+														</ul>
+													</div>
 												</div>
-												
-					</div>
-				</div>
-
-
-
-				<div th:if="${formmode}=='CustomerAdd'">
-					<div class="row">
-						<div class="col-sm-12">
-							<form action="#" th:object="${CustomerRej}" method="POST"
-								autocomplete="off" id="CustomerRej">
-
-								<div class="card">
-									<div class="card-header">
-										<div class="float-left">
-											<b th:text="${menuname1}"></b> <input type="hidden"
-												th:value="${formmode}" id="formmode1" style="display: none;">
-										</div>
-
-										<div class="btn-group nav-buttons float-right">
-											<!-- <button type="button"
-												class="btn btn-xs btn-primary btns  active"
-												onclick='alert_add(this)' th:attr="frmode=add">Add
-												Parameter</button> -->
-											<button type="button" class="btn btn-xs btn-primary btns"
-												id="btnInq" onclick="Customer(this)">List</button>
-										</div>
-
-									</div>
-									<div class="card-body">
-
-
-										<div class="row formline">
-											<div class="col-sm-2">
-												<label for="dataid">Srl No</label>
+											</div>
+											<div style="max-height: 300px; overflow-y: auto; overflow-x: auto; display: block; margin-bottom: 0; padding-bottom: 0;">
+												<table class="table table-bordered table-hover table-sm" id="usertable" style="width: 100%; margin-bottom: 0;">
+													<thead class="thead-light">
+														<tr>
+															<th style="width: 10%; position: sticky; top: 0;">SRL No</th>
+															<th style="width: 18%; position: sticky; top: 0;">Customer Name</th>
+															<th style="width: 14%; position: sticky; top: 0;">Customer Type</th>
+															<th style="width: 12%; position: sticky; top: 0;">Date Of Application</th>
+															<th style="width: 18%; position: sticky; top: 0;">Reason For Rejection</th>
+															<th style="width: 12%; position: sticky; top: 0;">Date Of Rejection</th>
+															<th style="width: 16%; position: sticky; top: 0;">Remarks</th>
+														</tr>
+													</thead>
+													<tbody>
+														<tr th:each="report : ${reportsummary.content}" th:if="${report != null}">
+															<td th:text="${report?.srl_no}">CHENNAI</td>
+															<td th:text="${report?.cust_name}">CHENNAI</td>
+															<td th:text="${report?.cust_type}">CHENNAI</td>
+															<td th:text="${report?.date_of_appl != null ? #dates.format(report?.date_of_appl,'dd/MM/yyyy') : ''}">CHENNAI</td>
+															<td th:text="${report?.reason_reject}">CHENNAI</td>
+															<td th:text="${report?.date_of_rej != null ? #dates.format(report?.date_of_rej,'dd/MM/yyyy') : ''}">CHENNAI</td>
+															<td th:text="${report?.remarks}">CHENNAI</td>
+														</tr>
+														<tr th:if="${reportsummary == null or reportsummary.content.empty}">
+															<td colspan="7" style="text-align: center;">No records found</td>
+														</tr>
+													</tbody>
+												</table>
+											</div>
+											<!------------------------------ Pagination -------------------------------------------------->
+											<div class="float-right" style="padding: 3px 10px; clear: both;" th:if="${reportsummary != null and reportsummary.totalPages gt 1}">
+												<a href="#"><i class="fas fa-caret-left fa-2x"
+													th:onclick="|getUserlist('prevpage',${reportsummary.number},${reportsummary.totalPages});|"></i></a>
+												<input type="text" id="pageno" style="width: 30px"
+													th:value="${reportsummary.number+1}"
+													th:onchange="|getUserlist('givenpage',${reportsummary.number},${reportsummary.totalPages});|"></input>
+												of <font th:text="${reportsummary.totalPages}"></font>
+												<a href="#"><i class="fas fa-caret-right fa-2x"
+													th:onclick="|getUserlist('nextpage',${reportsummary.number},${reportsummary.totalPages});|"></i></a>
 											</div>
 
-											<div class="col-sm-3">
-												<input type="text" id="srl_no" th:value="${CUSTREJ}"
-													class="form-control form-control-sm" name="srl_no"
-													autocomplete="off" required /> <input type="hidden"
-													id="srl_no" th:value="${repDate}"
-													class="form-control form-control-sm" name="report_date"
-													autocomplete="off" required />
+											<div class="text-center"
+												 style="background-color: #386276;
+														padding: 5px;
+														width: 100%;
+														box-sizing: border-box;
+														margin: 0;
+														border-radius: 0 0 5px 5px;
+														clear: both;">
+												<div class="btn-group nav-buttons">
+													<button type="button" class="btn btn-xs btn-primary" id="btnHome" onclick="home()" style="margin-right: 10px;">Home</button>
+													<button type="button" class="btn btn-xs btn-primary" id="btnBack" onclick="back()">Back</button>
+												</div>
 											</div>
-											<div class="col-sm-1"></div>
-											<label class="col-sm-2">Customer Name</label>
-
-
-											<div class="col-sm-3">
-												<input type="text" id="cust_name" name="cust_name"
-													class="form-control form-control-sm" autocomplete="false"
-													required />
-											</div>
-
-										</div>
-
-										<label></label>
-
-										<div class="form-group">
-											<div class="row formline">
-												<div class="col-sm-2">
-													<label for="first_name">Customer Type</label>
-												</div>
-
-												<div class="col-sm-3">
-													<select class="form-control form-control-sm" id="showme3"
-														name="cust_type" style="float: left; font-size: 13px;"
-														required>
-														<option value="">Select</option>
-
-														<option value="INDR">Individuals - Residents</option>
-														<option value="INDNR">Individuals - Non-Residents</option>
-														<option value="CFIR">Corporates: Financial
-															Institutions -Residents</option>
-														<option value="CFINR">Corporates: Financial
-															Institutions - Non-Residents</option>
-														<option value="CNFIR">Corporates: Non Financial
-															Institutions -Residents</option>
-														<option value="CNFINR">Corporates: Non Financial
-															Institutions - Non-Residents</option>
-														<option value="NPORC">Non Profit Organisations -
-															Residents - Charities</option>
-														<option value="NPORT">Non Profit Organisations -
-															Residents - Trust</option>
-														<option value="NPORR">Non Profit Organisations -
-															Residents - Religious Organizations</option>
-														<option value="NPORN">Non Profit Organisations -
-															Residents - Non-Government Organizations</option>
-														<option value="NPORO">Non Profit Organisations -
-															Residents - Other NPOs</option>
-														<option value="NPONRC">Non Profit Organisations -
-															Non-Residents - Charities</option>
-														<option value="NPONRT">Non Profit Organisations -
-															Non-Residents - Trust</option>
-														<option value="NPONRR">Non Profit Organisations -
-															Non-Residents - Religious Organizations</option>
-														<option value="NPONRN">Non Profit Organisations -
-															Non-Residents - Non-Government Organizations</option>
-														<option value="NPONRO">Non Profit Organisations -
-															Non-Residents - Other NPOs</option>
-														<option value="TR">Trusts (Other than NPOs and
-															TCSPs)-Residents</option>
-														<option value="TNR">Trusts (Other than NPOs and
-															TCSPs)- Non-Residents</option>
-														<option value="OTHR">All others - Residents</option>
-														<option value="OTHNR">All others - Non-Residents</option>
-														<option value="PEPD">PEPs-Domestic</option>
-														<option value="PEPF">PEPs-Foreign</option>
-														<option value="CLG">Car & Luxury Goods Dealers</option>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-														<!-- <option th:each="monitoringparam : ${custType}"
-															th:text="${monitoringparam}"></option> -->
-													</select>
-												</div>
-												<div class="col-sm-1"></div>
-												<label class="col-sm-2">Date Of Application</label>
-
-
-												<div class="col-sm-3">
-													<input type="text" id="date_of_appl1" name="date_of_appl"
-														class="form-control form-control-sm" autocomplete="false"
-														 />
-												</div>
-
-											</div>
-
-											<label></label>
-
-											<div class="row formline">
-												<div class="col-sm-2">
-													<label for="first_name">Reason For Rejection</label>
-												</div>
-
-												<div class="col-sm-3">
-													<input type="text" id="reason_reject"
-														class="form-control form-control-sm" name="reason_reject"
-														autocomplete="off" required>
-												</div>
-												<div class="col-sm-1"></div>
-												<label class="col-sm-2">Date Of Rejection</label>
-
-
-												<div class="col-sm-3">
-													<input type="text" id="date_of_rej1"  name="date_of_rej" 
-														class="form-control form-control-sm" autocomplete="false"
-														readonly />
-												</div>
-
-											</div>
-
-											<label></label>
-
-
-											<div class="row formline">
-
-												<label class="col-sm-2">Remarks</label>
-												<div class="col-sm-3">
-													<input type="text" id="remarks" name="remarks" value=""
-														class="form-control form-control-sm" autocomplete="off"
-														required />
-												</div>
-												<div class="col-sm-1"></div>
-											</div>
-
-
 										</div>
 									</div>
 								</div>
 
+							<!-- *********************** Customer Add Form *************************************** -->
+							<div th:if="${formmode}=='CustomerAdd'" class="row formline" style="margin-top: 10px;">
+								<div class="col-sm-12" style="padding-left: 0 !important; padding-right: 0 !important; width: 100%;">
+										<form action="#" th:object="${CustomerRej}" method="POST" autocomplete="off" id="CustomerRej">
+											<div class="card">
+												<div class="card-header" style="background-color: #386276; min-height: 40px;">
+													<div class="float-left">
+														<b th:text="${menuname1}">Table 4: New Customer Applications Rejected - Add</b>
+														<input type="hidden" th:value="${formmode}" id="formmode1" style="display: none;">
+													</div>
+													<div class="btn-group nav-buttons float-right">
+														<button type="button" class="btn btn-xs btn-primary btns" id="btnInq" onclick="Customer(this)">List</button>
+													</div>
+												</div>
+												<div class="card-body">
+													<div class="form-group">
+														<div class="row formline">
+															<div class="col-sm-2">
+																<label for="srl_no">Srl No</label>
+															</div>
+															<div class="col-sm-3">
+																<input type="text" id="srl_no" th:value="${CUSTREJ}"
+																	class="form-control form-control-sm" name="srl_no"
+																	autocomplete="off" readonly required />
+																<input type="hidden" id="report_date" th:value="${repDate}" name="report_date" />
+															</div>
+															<div class="col-sm-1"></div>
+															<label class="col-sm-2">Customer Name</label>
+															<div class="col-sm-3">
+																<input type="text" id="cust_name" name="cust_name"
+																	class="form-control form-control-sm" autocomplete="off" required />
+															</div>
+															<div class="col-sm-1"></div>
+														</div>
+														<label></label>
+														<div class="row formline">
+															<div class="col-sm-2">
+																<label for="cust_type">Customer Type</label>
+															</div>
+															<div class="col-sm-3">
+																<select class="form-control form-control-sm" id="cust_type" name="cust_type" required>
+																	<option value="">Select</option>
+																	<option value="INDR">Individuals - Residents</option>
+																	<option value="INDNR">Individuals - Non-Residents</option>
+																	<option value="CFIR">Corporates: Financial Institutions -Residents</option>
+																	<option value="CFINR">Corporates: Financial Institutions - Non-Residents</option>
+																	<option value="CNFIR">Corporates: Non Financial Institutions -Residents</option>
+																	<option value="CNFINR">Corporates: Non Financial Institutions - Non-Residents</option>
+																	<option value="NPORC">Non Profit Organisations - Residents - Charities</option>
+																	<option value="NPORT">Non Profit Organisations - Residents - Trust</option>
+																	<option value="NPORR">Non Profit Organisations - Residents - Religious Organizations</option>
+																	<option value="NPORN">Non Profit Organisations - Residents - Non-Government Organizations</option>
+																	<option value="NPORO">Non Profit Organisations - Residents - Other NPOs</option>
+																	<option value="NPONRC">Non Profit Organisations - Non-Residents - Charities</option>
+																	<option value="NPONRT">Non Profit Organisations - Non-Residents - Trust</option>
+																	<option value="NPONRR">Non Profit Organisations - Non-Residents - Religious Organizations</option>
+																	<option value="NPONRN">Non Profit Organisations - Non-Residents - Non-Government Organizations</option>
+																	<option value="NPONRO">Non Profit Organisations - Non-Residents - Other NPOs</option>
+																	<option value="TR">Trusts (Other than NPOs and TCSPs)-Residents</option>
+																	<option value="TNR">Trusts (Other than NPOs and TCSPs)- Non-Residents</option>
+																	<option value="OTHR">All others - Residents</option>
+																	<option value="OTHNR">All others - Non-Residents</option>
+																	<option value="PEPD">PEPs-Domestic</option>
+																	<option value="PEPF">PEPs-Foreign</option>
+																	<option value="CLG">Car &amp; Luxury Goods Dealers</option>
+																</select>
+															</div>
+															<div class="col-sm-1"></div>
+															<label class="col-sm-2">Date Of Application</label>
+															<div class="col-sm-3">
+																<input type="text" id="date_of_appl1" name="date_of_appl"
+																	class="form-control form-control-sm" autocomplete="off" required />
+															</div>
+															<div class="col-sm-1"></div>
+														</div>
+														<label></label>
+														<div class="row formline">
+															<div class="col-sm-2">
+																<label for="reason_reject">Reason For Rejection</label>
+															</div>
+															<div class="col-sm-3">
+																<input type="text" id="reason_reject"
+																	class="form-control form-control-sm" name="reason_reject"
+																	autocomplete="off" required>
+															</div>
+															<div class="col-sm-1"></div>
+															<label class="col-sm-2">Date Of Rejection</label>
+															<div class="col-sm-3">
+																<input type="text" id="date_of_rej1" name="date_of_rej" 
+																	class="form-control form-control-sm" autocomplete="off" required />
+															</div>
+															<div class="col-sm-1"></div>
+														</div>
+														<label></label>
+														<div class="row formline">
+															<label class="col-sm-2">Remarks</label>
+															<div class="col-sm-3">
+																<input type="text" id="remarks" name="remarks" value=""
+																	class="form-control form-control-sm" autocomplete="off" required />
+															</div>
+															<div class="col-sm-1"></div>
+														</div>
+													</div>
+												</div>
+												<div class="card-footer text-center">
+													<button type="button" class="btn btn-xs btn-primary" id="btnHome" onclick="home();">Home</button>
+													<button th:if="${formmode}=='CustomerAdd'" type="button" class="btn btn-xs btn-primary"
+														onclick="CustomerSubmit(this);" form="CustomerRej" id="btnSubmit" th:attr="data-formmode=${formmode}">Submit</button>
+													<button type="button" class="btn btn-xs btn-primary" id="btnBack" onclick="Customer(this);">Back</button>
+												</div>
 
-
-								<div class="card-footer text-center" style="height: 38px;">
-
-									<button type="button" class="btn btn-xs btn-primary"
-										id="btnHome" style="margin-top: -12px;" onclick="home();">Home</button>
-									<button th:if="${formmode}=='CustomerAdd' " type="button"
-										style="margin-top: -12px;" class="btn btn-xs btn-primary"
-										onclick="CustomerSubmit(this);" form="CustomerRej"
-										id="btnSubmit" th:attr="data-formmode=${formmode}">Submit</button>
-
-									<button type="button" class="btn btn-xs btn-primary"
-										id="btnBack" style="margin-top: -12px;" onclick="back();">Back</button>
-
-								</div>
-							</form>
-						</div>
-					</div>
-
-				</div>
-
-
-
-
-
-
-
-
-
-
-
-
-				<!-- ------------------Account-List -->
-				<div th:if="${formmode}=='Account'" class="container content">
-					<div class="row">
-						<div class="col-sm-12">
-							<div class="card-header " id="modheadtitle" style="height: 65px;">
-								<b th:text="${menuname}"></b>
-
-								<div class="btn-group nav-buttons float-right">
-									<button type="button" class="btn btn-primary"
-										onclick="AccountAdd(this)" id="detailsbtn">Add</button>
-
-									<!-- <div class="btn-group">
-										<button type="button" class="btn btn-primary dropdown-toggle"
-											data-toggle="dropdown">
-											Download <span class="caret"></span>
-										</button>
-										<ul class="dropdown-menu" role="menu">
-											<li><a class="underline" id="pdf"
-												onclick="pdfAccountdown(this);"
-												th:attr="data-filetype='pdf'">Pdf</a></li>
-											<li><a class="underline" id="xcel"
-												onclick="xcelAccountdown(this);"
-												th:attr="data-filetype='excel'">Excel</a></li>
-
-
-
-										</ul>
-									</div> -->
-								</div>
-							</div>
-							<label></label>
-							<div class="form-group">
-								<div class="row formline">
-									<button type="button" class="btn btn-primary"
-										style="border: 2px solid black; margin-left: 15px; width: 10%;"
-										id="btnHome" onclick="Customer();">Customer</button>
-									<button type="button" class="btn btn-primary"
-										style="border: 2px solid black; background-color: #26729f; width: 12%;"
-										id="btnBack" onclick="Account();">Accounts</button>
-									<button type="button" class="btn btn-primary"
-										style="border: 2px solid black; width: 12%;" id="btnBack"
-										onclick="Transaction();">Transaction</button>
-
-
-								</div>
-								<label></label>
-
-								<table class="table  table-bordered  table-hover table-sm" id="">
-									<thead class="thead-light">
-										<tr>
-											<!-- <th></th> -->
-
-
-											<th>SRL No</th>
-											<th>Account Name</th>
-											<th>Account Type</th>
-											<th>Date Of Application</th>
-											<th>Reason For Rejection</th>
-											<th>Date Of Rejection</th>
-											<th>Remarks</th>
-
-										</tr>
-
-
-									</thead>
-									<tbody>
-										<tr th:each="report : ${reportsummary.content}">
-											<td th:text="${report?.srl_no}">CHENNAI</td>
-											<td th:text="${report?.acct_name}">CHENNAI</td>
-											<td th:text="${report?.acct_type}">CHENNAI</td>
-											<td
-												th:text="${#dates.format(report?.date_of_appl,'dd/MM/yyyy')}">CHENNAI</td>
-											<td th:text="${report?.reason_reject}">CHENNAI</td>
-											<td
-												th:text="${#dates.format(report?.date_of_rej,'dd/MM/yyyy')}">CHENNAI</td>
-											<td th:text="${report?.remarks}">CHENNAI</td>
-										</tr>
-										<tr th:if="${reportsummary.content.empty}">
-											<td colspan="7" style="text-align: center;">No records found</td>
-										</tr>
-									</tbody>
-								</table>
-
-
-
-								<!------------------------------ Report Details pagination - shown if paginated -------------------------------------------------->
-								<div class="float-right"
-									th:if="${reportsummary.totalPages} gt 1">
-									<a href="#"><i class="fas fa-caret-left fa-2x"
-										th:onclick="|getUserlist('prevpage',${reportsummary.number},${reportsummary.totalPages});|"></i></a>
-									<input type="text" id="pageno" style="width: 30px"
-										th:value="${reportsummary.number+1}"
-										th:onchange="|getUserlist('givenpage',${reportsummary.number},${reportsummary.totalPages});|"></input>
-									of <font th:text="${reportsummary.totalPages}"></font> <a
-										href="#"><i class="fas fa-caret-right fa-2x"
-										th:onclick="|getUserlist('nextpage',${reportsummary.number},${reportsummary.totalPages});|"></i></a>
-								</div>
-
-
-							</div>
-						</div>
-						<div class="text-center"
-							style="background-color: #386276; padding: 5px; width: 100%;">
-
-							<div class="btn-group nav-buttons " style="align: center;">
-								<button type="button" class="btn btn-xs btn-primary"
-									id="btnHome" onclick="home();" style="margin-right: 10px;">Home</button>
-
-
-								<button type="button" class="btn btn-xs btn-primary"
-									id="btnBack" onclick="window.history.back();">Back</button>
-							</div>
-						</div>
-
-					</div>
-
-				</div>
-				<!--------------------------entityview--------------------- -->
-
-				<div th:if="${formmode}=='AccountAdd'">
-					<div class="row">
-						<div class="col-sm-12">
-							<form action="#" th:object="${AccountRej}" method="POST"
-								autocomplete="off" id="AccountRej">
-
-								<div class="card">
-									<div class="card-header">
-										<div class="float-left">
-											<b th:text="${menuname1}"></b> <input type="hidden"
-												th:value="${formmode}" id="formmode1" style="display: none;">
-										</div>
-
-										<div class="btn-group nav-buttons float-right">
-											<!-- <button type="button"
-												class="btn btn-xs btn-primary btns  active"
-												onclick='alert_add(this)' th:attr="frmode=add">Add
-												Parameter</button> -->
-											<button type="button" class="btn btn-xs btn-primary btns"
-												id="btnInq" onclick="Account(this)">List</button>
-										</div>
-
+												<div class="audit-table"
+													style="padding: 12px 20px; background-color: #dbdfe2; border-top: 1px solid #386276; margin: 0;">
+													<div class="row formline">
+														<label class="col-sm-2">Entry User</label>
+														<div class="col-sm-2">
+															<input type="text" th:value="${session.USERID}" id="entry_user"
+																name="entry_user" class="form-control form-control-sm" autocomplete="off" readonly />
+														</div>
+														<label class="col-sm-2">Modify User</label>
+														<div class="col-sm-2">
+															<input type="text" id="modify_user" name="modify_user" class="form-control form-control-sm" autocomplete="off" readonly />
+														</div>
+														<label class="col-sm-2">Verify User</label>
+														<div class="col-sm-2">
+															<input type="text" id="verify_user" name="verify_user" class="form-control form-control-sm" autocomplete="off" readonly />
+														</div>
+													</div>
+													<div class="row formline" style="margin-top: 4px;">
+														<label class="col-sm-2">Entry Time</label>
+														<div class="col-sm-2">
+															<input type="text" th:value="${#dates.format(#dates.createNow(),'dd-MM-yyyy')}"
+																id="entry_time" name="entry_time" class="form-control form-control-sm" autocomplete="off" readonly />
+														</div>
+														<label class="col-sm-2">Modify Time</label>
+														<div class="col-sm-2">
+															<input type="text" id="modify_time" name="modify_time" class="form-control form-control-sm" autocomplete="off" readonly />
+														</div>
+														<label class="col-sm-2">Verify Time</label>
+														<div class="col-sm-2">
+															<input type="text" id="verify_time" name="verify_time" class="form-control form-control-sm" autocomplete="off" readonly />
+														</div>
+													</div>
+												</div>
+											</div>
+										</form>
 									</div>
-									<div class="card-body">
+								</div>
 
+							<!-- *********************** Account List Tab *************************************** -->
+							<div th:if="${formmode}=='Account'" class="row formline" style="margin-top: 10px;">
+								<div class="col-sm-12" style="padding-left: 0 !important; padding-right: 0 !important; width: 100%;">
+									<div class="card" style="width: 100%; margin: 0;">
+											<div class="card-header " id="modheadtitle" style="height: 50px;">
+												<b th:text="${menuname}">Table 4: New Account Applications Rejected</b>
 
-										<div class="row formline">
-											<div class="col-sm-2">
-												<label for="dataid">Srl No</label>
+												<div class="btn-group nav-buttons float-right">
+													<button type="button" class="btn btn-xs btn-primary btns"
+														onclick="AccountAdd(this)" id="detailsbtn">Add</button>
+
+													<div class="btn-group">
+														<button type="button" class="btn btn-xs btn-primary dropdown-toggle btns"
+															data-toggle="dropdown">
+															Download <span class="caret"></span>
+														</button>
+														<ul class="dropdown-menu" role="menu">
+															<li><a class="underline" id="pdf"
+																onclick="pdfAccountdown(this);"
+																th:attr="data-filetype='pdf'">Pdf</a></li>
+															<li><a class="underline" id="xcel"
+																onclick="xcelAccountdown(this);"
+																th:attr="data-filetype='excel'">Excel</a></li>
+														</ul>
+													</div>
+												</div>
+											</div>
+											<div style="max-height: 300px; overflow-y: auto; overflow-x: auto; display: block; margin-bottom: 0; padding-bottom: 0;">
+												<table class="table table-bordered table-hover table-sm" id="usertable" style="width: 100%; margin-bottom: 0;">
+													<thead class="thead-light">
+														<tr>
+															<th style="width: 10%; position: sticky; top: 0;">SRL No</th>
+															<th style="width: 18%; position: sticky; top: 0;">Account Name</th>
+															<th style="width: 14%; position: sticky; top: 0;">Account Type</th>
+															<th style="width: 12%; position: sticky; top: 0;">Date Of Application</th>
+															<th style="width: 18%; position: sticky; top: 0;">Reason For Rejection</th>
+															<th style="width: 12%; position: sticky; top: 0;">Date Of Rejection</th>
+															<th style="width: 16%; position: sticky; top: 0;">Remarks</th>
+														</tr>
+													</thead>
+													<tbody>
+														<tr th:each="report : ${reportsummary.content}" th:if="${report != null}">
+															<td th:text="${report?.srl_no}">CHENNAI</td>
+															<td th:text="${report?.acct_name}">CHENNAI</td>
+															<td th:text="${report?.acct_type}">CHENNAI</td>
+															<td th:text="${report?.date_of_appl != null ? #dates.format(report?.date_of_appl,'dd/MM/yyyy') : ''}">CHENNAI</td>
+															<td th:text="${report?.reason_reject}">CHENNAI</td>
+															<td th:text="${report?.date_of_rej != null ? #dates.format(report?.date_of_rej,'dd/MM/yyyy') : ''}">CHENNAI</td>
+															<td th:text="${report?.remarks}">CHENNAI</td>
+														</tr>
+														<tr th:if="${reportsummary == null or reportsummary.content.empty}">
+															<td colspan="7" style="text-align: center;">No records found</td>
+														</tr>
+													</tbody>
+												</table>
+											</div>
+											<!------------------------------ Pagination -------------------------------------------------->
+											<div class="float-right" style="padding: 3px 10px; clear: both;" th:if="${reportsummary != null and reportsummary.totalPages gt 1}">
+												<a href="#"><i class="fas fa-caret-left fa-2x"
+													th:onclick="|getUserlist('prevpage',${reportsummary.number},${reportsummary.totalPages});|"></i></a>
+												<input type="text" id="pageno" style="width: 30px"
+													th:value="${reportsummary.number+1}"
+													th:onchange="|getUserlist('givenpage',${reportsummary.number},${reportsummary.totalPages});|"></input>
+												of <font th:text="${reportsummary.totalPages}"></font>
+												<a href="#"><i class="fas fa-caret-right fa-2x"
+													th:onclick="|getUserlist('nextpage',${reportsummary.number},${reportsummary.totalPages});|"></i></a>
 											</div>
 
-											<div class="col-sm-3">
-												<input type="text" id="srl_no" th:value="${ACCREJ}"
-													class="form-control form-control-sm" name="srl_no"
-													autocomplete="off" required />
+											<div class="text-center"
+												 style="background-color: #386276;
+														padding: 5px;
+														width: 100%;
+														box-sizing: border-box;
+														margin: 0;
+														border-radius: 0 0 5px 5px;
+														clear: both;">
+												<div class="btn-group nav-buttons">
+													<button type="button" class="btn btn-xs btn-primary" id="btnHome" onclick="home()" style="margin-right: 10px;">Home</button>
+													<button type="button" class="btn btn-xs btn-primary" id="btnBack" onclick="back()">Back</button>
+												</div>
 											</div>
-											<div class="col-sm-1"></div>
-											<label class="col-sm-2">Account Name</label>
-
-
-											<div class="col-sm-3">
-												<input type="text" id="acct_name" name="acct_name"
-													class="form-control form-control-sm" autocomplete="false" />
-											</div>
-
-										</div>
-
-										<label></label>
-
-										<div class="form-group">
-											<div class="row formline">
-												<div class="col-sm-2">
-													<label for="first_name">Account Type</label>
-												</div>
-
-												<div class="col-sm-3">
-													<input type="text" id="acct_type"
-														class="form-control form-control-sm" name="acct_type"
-														autocomplete="off" required>
-												</div>
-												<div class="col-sm-1"></div>
-												<label class="col-sm-2">Date Of Applications</label>
-
-
-												<div class="col-sm-3">
-													<input type="text" id="date_of_appl2" name="date_of_appl"
-														class="form-control form-control-sm" autocomplete="false"
-														required />
-												</div>
-
-											</div>
-
-											<label></label>
-											<div class="row formline">
-
-												<label class="col-sm-2">Reason For Rejecton</label>
-												<div class="col-sm-3">
-													<input type="text" id="reason_reject" name="reason_reject"
-														value="" class="form-control form-control-sm"
-														autocomplete="false" required />
-												</div>
-
-												<div class="col-sm-1"></div>
-
-
-												<label class="col-sm-2">Date Of Rejection</label>
-												<div class="col-sm-3">
-													<input type="text" id="date_of_rej2" name="date_of_rej"
-														value="" class="form-control form-control-sm txtalign"
-														autocomplete="false" />
-												</div>
-												<div class="col-sm-1"></div>
-											</div>
-
-
-											<label></label>
-											<div class="row formline">
-
-												<label class="col-sm-2">Remarks</label>
-												<div class="col-sm-3">
-													<input type="text" id="remarks" name="remarks" value=""
-														class="form-control form-control-sm" autocomplete="off" />
-												</div>
-												<div class="col-sm-1"></div>
-											</div>
-
-
 										</div>
 									</div>
 								</div>
 
+							<!-- *********************** Account Add Form *************************************** -->
+							<div th:if="${formmode}=='AccountAdd'" class="row formline" style="margin-top: 10px;">
+								<div class="col-sm-12" style="padding-left: 0 !important; padding-right: 0 !important; width: 100%;">
+										<form action="#" th:object="${AccountRej}" method="POST" autocomplete="off" id="AccountRej">
+											<div class="card">
+												<div class="card-header" style="background-color: #386276; min-height: 40px;">
+													<div class="float-left">
+														<b th:text="${menuname1}">Table 4: New Account Applications Rejected - Add</b>
+														<input type="hidden" th:value="${formmode}" id="formmode1" style="display: none;">
+													</div>
+													<div class="btn-group nav-buttons float-right">
+														<button type="button" class="btn btn-xs btn-primary btns" id="btnInq" onclick="Account(this)">List</button>
+													</div>
+												</div>
+												<div class="card-body">
+													<div class="form-group">
+														<div class="row formline">
+															<div class="col-sm-2">
+																<label for="dataid">Srl No</label>
+															</div>
+															<div class="col-sm-3">
+																<input type="text" id="srl_no" th:value="${ACCREJ}"
+																	class="form-control form-control-sm" name="srl_no"
+																	autocomplete="off" readonly required />
+															</div>
+															<div class="col-sm-1"></div>
+															<label class="col-sm-2">Account Name</label>
+															<div class="col-sm-3">
+																<input type="text" id="acct_name" name="acct_name"
+																	class="form-control form-control-sm" autocomplete="off" required />
+															</div>
+															<div class="col-sm-1"></div>
+														</div>
+														<label></label>
+														<div class="row formline">
+															<div class="col-sm-2">
+																<label for="first_name">Account Type</label>
+															</div>
+															<div class="col-sm-3">
+																<input type="text" id="acct_type"
+																	class="form-control form-control-sm" name="acct_type"
+																	autocomplete="off" required>
+															</div>
+															<div class="col-sm-1"></div>
+															<label class="col-sm-2">Date Of Application</label>
+															<div class="col-sm-3">
+																<input type="text" id="date_of_appl2" name="date_of_appl"
+																	class="form-control form-control-sm" autocomplete="off" required />
+															</div>
+															<div class="col-sm-1"></div>
+														</div>
+														<label></label>
+														<div class="row formline">
+															<label class="col-sm-2">Reason For Rejection</label>
+															<div class="col-sm-3">
+																<input type="text" id="reason_reject" name="reason_reject"
+																	value="" class="form-control form-control-sm"
+																	autocomplete="off" required />
+															</div>
+															<div class="col-sm-1"></div>
+															<label class="col-sm-2">Date Of Rejection</label>
+															<div class="col-sm-3">
+																<input type="text" id="date_of_rej2" name="date_of_rej"
+																	value="" class="form-control form-control-sm"
+																	autocomplete="off" required />
+															</div>
+															<div class="col-sm-1"></div>
+														</div>
+														<label></label>
+														<div class="row formline">
+															<label class="col-sm-2">Remarks</label>
+															<div class="col-sm-3">
+																<input type="text" id="remarks" name="remarks" value=""
+																	class="form-control form-control-sm" autocomplete="off" />
+															</div>
+															<div class="col-sm-1"></div>
+														</div>
+													</div>
+												</div>
+												<div class="card-footer text-center">
+													<button type="button" class="btn btn-xs btn-primary" id="btnHome" onclick="home();">Home</button>
+													<button th:if="${formmode}=='AccountAdd'" type="button" class="btn btn-xs btn-primary"
+														onclick="AccountSubmit(this);" form="AccountRej" id="btnSubmit" th:attr="data-formmode=${formmode}">Submit</button>
+													<button type="button" class="btn btn-xs btn-primary" id="btnBack" onclick="Account(this);">Back</button>
+												</div>
 
-
-								<div class="card-footer text-center" style="height: 38px;">
-
-
-									<button type="button" class="btn btn-xs btn-primary"
-										id="btnHome" style="margin-top: -12px;" onclick="home();">Home</button>
-									<button th:if="${formmode}=='AccountAdd'" type="button"
-										style="margin-top: -12px;" class="btn btn-xs btn-primary"
-										onclick="AccountSubmit(this);" form="AccountRej"
-										id="btnSubmit" th:attr="data-formmode=${formmode}">Submit</button>
-									<button type="button" class="btn btn-xs btn-primary"
-										id="btnBack" style="margin-top: -12px;" onclick="Account(this);">Back</button>
-
-								</div>
-							</form>
-						</div>
-					</div>
-				</div>
-				<!-- ------------------Account-List -->
-				<div th:if="${formmode}=='Transaction'" class="container content">
-					<div class="row">
-						<div class="col-sm-12">
-							<div class="card-header " id="modheadtitle" style="height: 50px;">
-								<b th:text="${menuname}"></b>
-
-								<div class="btn-group nav-buttons float-right">
-									<button type="button" class="btn btn-xs btn-primary "
-										onclick='TranAdd(this)' id="btnUpload">Add</button>
-
-									<button type="button" class="btn btn-xs btn-primary "
-										style="background-color: #26729f;" onclick='Transaction(this)'>Detail</button>
-
-									<!-- <button type="button" class="btn btn-xs btn-primary "
-										onclick='TransactionSummary(this)'>Summary</button> -->
-
-								</div>
-							</div>
-							<label></label>
-							<div class="form-group">
-								<div class="row formline">
-									<button type="button" class="btn btn-primary"
-										style="border: 2px solid black; margin-left: 15px; width: 10%;"
-										id="btnHome" onclick="Customer();">Customer</button>
-									<button type="button" class="btn btn-primary"
-										style="border: 2px solid black; width: 12%;" id="btnBack"
-										onclick="Account();">Account</button>
-									<button type="button" class="btn btn-primary"
-										style="border: 2px solid black; background-color: #26729f; width: 12%;"
-										id="btnBack" onclick="Transaction();">Transaction</button>
-
-
-								</div>
-								<label></label>
-
-								<table th:if="${searchmsg} == null"
-									class="table table-bordered table-sm" id="detailtb">
-									<thead class="thead-light">
-
-
-										<tr>
-											<th>Customer Id</th>
-											<th>Customer Name</th>
-											<th>Customer Type</th>
-											<th>Customer Rating</th>
-											<th>Account No</th>
-											<th>Account Name</th>
-											<th>Tran Type</th>
-											<th>Tran Sub Type</th>
-											<th>Tran date</th>
-											<th>Tran Id</th>
-											<th>Part Tran Id</th>
-											<th>Part Tran Type</th>
-											<th>Tran Currency</th>
-											<th>Tran Amount</th>
-											<th>Tran Category</th>
-											<th>Quarter Flag</th>
-
-										</tr>
-
-									</thead>
-									<tbody>
-
-										<!-- <td class="first_left"><a data-toggle="tooltip"
-										class="editrec" title="Click to Edit this Record"><i
-											th:classappend="${session.PERMISSIONS == 'W'} AND ${dtltype == 'report'} ? addedit "
-											class="fas fa-edit" onclick="editRecord(this)"></i></a></td>
-									<td class="second_left"><a data-toggle="tooltip"
-										class="editrec" title="Click to delete this Record"><i
-											th:classappend="${session.PERMISSIONS == 'W'} AND ${dtltype == 'report'} ? addedit "
-											class="fas fa-minus-circle" onclick="deleteRecord(this)"></i></a></td> -->
-										<tr th:each="repdetail : ${reportdetails.content}">
-											<td th:text="${repdetail.cust_id	}">CHENNAI</td>
-											<td th:text="${repdetail.cust_name	}">CHENNAI</td>
-											<td th:text="${repdetail.cust_type}">CHENNAI</td>
-											<td th:text="${repdetail.cust_rating	}">CHENNAI</td>
-											<td th:text="${repdetail.acct_no	}">CHENNAI</td>
-											<td th:text="${repdetail.acct_name	}">CHENNAI</td>
-											<td th:text="${repdetail.tran_type	}">CHENNAI</td>
-											<td th:text="${repdetail.tran_sub_type	}">CHENNAI</td>
-											<td
-												th:text="${#dates.format(repdetail.tran_date	,'dd/MM/yyyy')}">CHENNAI</td>
-											<td th:text="${repdetail.tran_id	}">CHENNAI</td>
-											<td th:text="${repdetail.part_tran_id	}">CHENNAI</td>
-											<td th:text="${repdetail.part_tran_type	}">CHENNAI</td>
-											<td th:text="${repdetail.tran_crncy	}">CHENNAI</td>
-											<td
-												th:text="${#numbers.formatDecimal(repdetail.tran_amt	,1,'COMMA',2,'POINT')}"
-												align="right">CHENNAI</td>
-											<td th:text="${repdetail.tran_category	}">CHENNAI</td>
-											<td th:text="${repdetail.qtr_flg	}">CHENNAI</td>
-
-
-										</tr>
-										<tr th:if="${reportdetails.content.empty}">
-											<td colspan="16" style="text-align: center;">No records found</td>
-										</tr>
-									</tbody>
-								</table>
-								<table th:if="${searchmsg} != null"
-									class="table table-bordered table-sm" style="width: 1500px"
-									id="detailtb">
-									<thead class="thead-light">
-										<tr>
-
-											<th>Customer Id</th>
-											<th>Customer Name</th>
-											<th>Customer Type</th>
-											<th>Customer Rating</th>
-											<th>Account No</th>
-											<th>Account Name</th>
-											<th>Tran Type</th>
-											<th>Tran Sub Type</th>
-											<th>Tran date</th>
-											<th>Tran Id</th>
-											<th>Part Tran Id</th>
-											<th>Part Tran Type</th>
-											<th>Tran Currency</th>
-											<th>Tran Amount</th>
-											<th>Tran Category</th>
-											<th>Quarter Flag</th>
-
-										</tr>
-									</thead>
-									<tbody>
-										<tr>
-											<td colspan="16" style="text-align: center;">No Data Available</td>
-										</tr>
-									</tbody>
-								</table>
-
-
-								<!------------------------------ Report Details pagination - shown if paginated -------------------------------------------------->
-								<div class="float-right"
-									th:if="${reportdetails.totalPages} gt 1">
-									<a href="#"><i class="fas fa-caret-left fa-2x"
-										th:onclick="|getUserlist('prevpage',${reportdetails.number},${reportdetails.totalPages});|"></i></a>
-									<input type="text" id="pageno" style="width: 30px"
-										th:value="${reportdetails.number+1}"
-										th:onchange="|getUserlist('givenpage',${reportdetails.number},${reportdetails.totalPages});|"></input>
-									of <font th:text="${reportdetails.totalPages}"></font> <a
-										href="#"><i class="fas fa-caret-right fa-2x"
-										th:onclick="|getUserlist('nextpage',${reportdetails.number},${reportdetails.totalPages});|"></i></a>
-								</div>
-
-
-							</div>
-						</div>
-						<div class="text-center"
-							style="background-color: #386276; padding: 5px; width: 100%;">
-
-							<div class="btn-group nav-buttons " style="align: center;">
-								<button type="button" class="btn btn-xs btn-primary"
-									id="btnHome" onclick="home();" style="margin-right: 10px;">Home</button>
-								<button type="button" class="btn btn-xs btn-primary"
-									id="btnBack" onclick="window.history.back();">Back</button>
-							</div>
-						</div>
-
-					</div>
-
-				</div>
-				<!--------------------------entityview--------------------- -->
-
-				<div th:if="${formmode}=='TransactionAdd'">
-					<div class="row">
-						<div class="col-sm-12">
-							<form action="#" th:object="${TransactionRej}" method="POST"
-								autocomplete="off" id="TransactionRej">
-
-								<div class="card">
-									<div class="card-header">
-										<div class="float-left">
-											<b th:text="${menuname1}"></b> <input type="hidden"
-												th:value="${formmode}" id="formmode1" style="display: none;">
-										</div>
-
-										<div class="btn-group nav-buttons float-right">
-											<!-- <button type="button"
-												class="btn btn-xs btn-primary btns  active"
-												onclick='alert_add(this)' th:attr="frmode=add">Add
-												Parameter</button> -->
-											<button type="button" class="btn btn-xs btn-primary btns"
-												id="btnInq" onclick="Transaction(this)">List</button>
-										</div>
-
+												<div class="audit-table"
+													style="padding: 12px 20px; background-color: #dbdfe2; border-top: 1px solid #386276; margin: 0;">
+													<div class="row formline">
+														<label class="col-sm-2">Entry User</label>
+														<div class="col-sm-2">
+															<input type="text" th:value="${session.USERID}" id="entry_user"
+																name="entry_user" class="form-control form-control-sm" autocomplete="off" readonly />
+														</div>
+														<label class="col-sm-2">Modify User</label>
+														<div class="col-sm-2">
+															<input type="text" id="modify_user" name="modify_user" class="form-control form-control-sm" autocomplete="off" readonly />
+														</div>
+														<label class="col-sm-2">Verify User</label>
+														<div class="col-sm-2">
+															<input type="text" id="verify_user" name="verify_user" class="form-control form-control-sm" autocomplete="off" readonly />
+														</div>
+													</div>
+													<div class="row formline" style="margin-top: 4px;">
+														<label class="col-sm-2">Entry Time</label>
+														<div class="col-sm-2">
+															<input type="text" th:value="${#dates.format(#dates.createNow(), 'dd-MM-yyyy')}"
+																id="entry_time" name="entry_time" class="form-control form-control-sm" autocomplete="off" readonly />
+														</div>
+														<label class="col-sm-2">Modify Time</label>
+														<div class="col-sm-2">
+															<input type="text" id="modify_time" name="modify_time" class="form-control form-control-sm" autocomplete="off" readonly />
+														</div>
+														<label class="col-sm-2">Verify Time</label>
+														<div class="col-sm-2">
+															<input type="text" id="verify_time" name="verify_time" class="form-control form-control-sm" autocomplete="off" readonly />
+														</div>
+													</div>
+												</div>
+											</div>
+										</form>
 									</div>
-									<div class="card-body">
+								</div>
 
+							<!-- *********************** Transaction List Tab *************************************** -->
+							<div th:if="${formmode}=='Transaction'" class="row formline" style="margin-top: 10px;">
+								<div class="col-sm-12" style="padding-left: 0 !important; padding-right: 0 !important; width: 100%;">
+									<div class="card" style="width: 100%; margin: 0;">
+											<div class="card-header " id="modheadtitle" style="height: 50px;">
+												<b th:text="${menuname}">Table- 11 : Transactions terminated or not processed due to concerns about CDD</b>
 
-										<div class="row formline">
-											<div class="col-sm-2">
-												<label for="customerId">Customer Id</label>
+												<div class="btn-group nav-buttons float-right">
+													<button type="button" class="btn btn-xs btn-primary btns"
+														onclick='TranAdd(this)' id="detailsbtn">Add</button>
+
+													<div class="btn-group">
+														<button type="button" class="btn btn-xs btn-primary dropdown-toggle btns"
+															data-toggle="dropdown">
+															Download <span class="caret"></span>
+														</button>
+														<ul class="dropdown-menu" role="menu">
+															<li><a class="underline" id="pdf"
+																onclick="pdfTransactiondown(this);"
+																th:attr="data-filetype='pdf'">Pdf</a></li>
+															<li><a class="underline" id="xcel"
+																onclick="xcelTransactiondown(this);"
+																th:attr="data-filetype='excel'">Excel</a></li>
+														</ul>
+													</div>
+												</div>
 											</div>
-											<div class="col-sm-3">
-												<input type="text" id="cust_id12345" name="cust_id" onblur="cust123(this)"
-													class="form-control form-control-sm" autocomplete="off"
-													required />
-													<input type="hidden" id="srl_no" th:value="${TRANREJ}" name="srl_no"
-													class="form-control form-control-sm" autocomplete="off"
-													required />
+											<div style="max-height: 300px; overflow-y: auto; overflow-x: auto; display: block; margin-bottom: 0; padding-bottom: 0;">
+												<table th:if="${searchmsg} == null"
+													class="table table-bordered table-hover table-sm" id="usertable" style="width: 100%; margin-bottom: 0;">
+													<thead class="thead-light">
+														<tr>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Customer Id</th>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Customer Name</th>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Customer Type</th>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Customer Rating</th>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Account No</th>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Account Name</th>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Tran Type</th>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Tran Sub Type</th>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Tran Date</th>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Tran Id</th>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Part Tran Id</th>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Part Tran Type</th>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Tran Currency</th>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Tran Amount</th>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Tran Category</th>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Quarter Flag</th>
+														</tr>
+													</thead>
+													<tbody>
+														<tr th:each="repdetail : ${reportdetails.content}" th:if="${repdetail != null}">
+															<td th:text="${repdetail?.cust_id}">CHENNAI</td>
+															<td th:text="${repdetail?.cust_name}">CHENNAI</td>
+															<td th:text="${repdetail?.cust_type}">CHENNAI</td>
+															<td th:text="${repdetail?.cust_rating}">CHENNAI</td>
+															<td th:text="${repdetail?.acct_no}">CHENNAI</td>
+															<td th:text="${repdetail?.acct_name}">CHENNAI</td>
+															<td th:text="${repdetail?.tran_type}">CHENNAI</td>
+															<td th:text="${repdetail?.tran_sub_type}">CHENNAI</td>
+															<td th:text="${repdetail?.tran_date != null ? #dates.format(repdetail?.tran_date,'dd/MM/yyyy') : ''}">CHENNAI</td>
+															<td th:text="${repdetail?.tran_id}">CHENNAI</td>
+															<td th:text="${repdetail?.part_tran_id}">CHENNAI</td>
+															<td th:text="${repdetail?.part_tran_type}">CHENNAI</td>
+															<td th:text="${repdetail?.tran_crncy}">CHENNAI</td>
+															<td th:text="${repdetail?.tran_amt != null ? #numbers.formatDecimal(repdetail?.tran_amt,1,'COMMA',2,'POINT') : ''}" align="right">CHENNAI</td>
+															<td th:text="${repdetail?.tran_category}">CHENNAI</td>
+															<td th:text="${repdetail?.qtr_flg}">CHENNAI</td>
+														</tr>
+														<tr th:if="${reportdetails == null or reportdetails.content.empty}">
+															<td colspan="16" style="text-align: center;">No records found</td>
+														</tr>
+													</tbody>
+												</table>
+												<table th:if="${searchmsg} != null"
+													class="table table-bordered table-hover table-sm" id="usertable" style="width: 100%; margin-bottom: 0;">
+													<thead class="thead-light">
+														<tr>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Customer Id</th>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Customer Name</th>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Customer Type</th>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Customer Rating</th>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Account No</th>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Account Name</th>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Tran Type</th>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Tran Sub Type</th>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Tran Date</th>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Tran Id</th>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Part Tran Id</th>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Part Tran Type</th>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Tran Currency</th>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Tran Amount</th>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Tran Category</th>
+															<th style="white-space: nowrap; position: sticky; top: 0;">Quarter Flag</th>
+														</tr>
+													</thead>
+													<tbody>
+														<tr>
+															<td colspan="16" style="text-align: center;">No Data Available</td>
+														</tr>
+													</tbody>
+												</table>
 											</div>
-											<div class="col-sm-1">
-												<!-- <a href="#"><i class="fas fa-search searchico"
-													data-toggle="modal" data-target="#finusers" id="iconacc"></i></a> -->
+											<!------------------------------ Pagination -------------------------------------------------->
+											<div class="float-right" style="padding: 3px 10px; clear: both;" th:if="${reportdetails != null and reportdetails.totalPages gt 1}">
+												<a href="#"><i class="fas fa-caret-left fa-2x"
+													th:onclick="|getUserlist('prevpage',${reportdetails.number},${reportdetails.totalPages});|"></i></a>
+												<input type="text" id="pageno" style="width: 30px"
+													th:value="${reportdetails.number+1}"
+													th:onchange="|getUserlist('givenpage',${reportdetails.number},${reportdetails.totalPages});|"></input>
+												of <font th:text="${reportdetails.totalPages}"></font>
+												<a href="#"><i class="fas fa-caret-right fa-2x"
+													th:onclick="|getUserlist('nextpage',${reportdetails.number},${reportdetails.totalPages});|"></i></a>
 											</div>
-
-											<div class="col-sm-2">
-												<label for="customerName">Customer Name</label>
+											<div class="text-center"
+												 style="background-color: #386276;
+														padding: 5px;
+														width: 100%;
+														box-sizing: border-box;
+														margin: 0;
+														border-radius: 0 0 5px 5px;
+														clear: both;">
+												<div class="btn-group nav-buttons">
+													<button type="button" class="btn btn-xs btn-primary" id="btnHome" onclick="home()" style="margin-right: 10px;">Home</button>
+													<button type="button" class="btn btn-xs btn-primary" id="btnBack" onclick="back()">Back</button>
+												</div>
 											</div>
-											<div class="col-sm-3">
-												<input type="text" id="cust_name" name="cust_name"
-													class="form-control form-control-sm" autocomplete="false" />
-											</div>
-										</div>
-
-										<div class="row formline">
-											<label style="height: 2px;"></label>
-
-										</div>
-										<div class="row formline">
-
-											<label class="col-sm-2">Customer Type</label>
-											<div class="col-sm-3">
-												<input name="cust_type" id="cust_type"
-													class="form-control form-control-sm">
-
-
-											</div>
-
-
-											<div class="col-sm-1"></div>
-
-
-											<label class="col-sm-2">Customer Rating</label>
-
-											<div class="col-sm-3">
-												<input name="cust_rating" id="cust_rating"
-													class="form-control form-control-sm">
-
-
-
-											</div>
-
-
-											<div class="col-sm-1"></div>
-										</div>
-
-
-										<div class="row formline">
-											<label style="height: 2px;"></label>
-
-										</div>
-										<div class="row formline">
-
-											<label class="col-sm-2">Account No</label>
-											<div class="col-sm-3">
-												<input name="acct_no" id="acct_no"
-													class="form-control form-control-sm">
-
-
-
-											</div>
-											<div class="col-sm-1"></div>
-
-
-											<label class="col-sm-2">Account Name</label>
-											<div class="col-sm-3">
-												<input type="text" id="acct_name" name="acct_name" value=""
-													class="form-control form-control-sm" autocomplete="off" />
-											</div>
-											<div class="col-sm-1"></div>
-										</div>
-										<div class="row formline">
-											<label style="height: 2px;"></label>
-
-										</div>
-										<div class="row formline">
-
-
-
-											<div class="col-sm-2">
-												<label for="userId">Transaction Type</label>
-											</div>
-											<div class="col-sm-3">
-											
-												<select class="form-control form-control-sm" id="tran_type"
-													name="tran_type" style="float: left; font-size: 13px;">
-													<option value="">SELECT</option>
-													<option id="Transfer">Transfer</option>
-													<option id="Cash">Cash</option>
-													<option id="Clearing">Clearing</option>
-												</select>
-											</div>
-
-
-
-
-
-
-											<div class="col-sm-1"></div>
-
-											<label class="col-sm-2">Transaction Sub Type</label>
-											<div class="col-sm-3">
-												<select class="form-control form-control-sm"
-													id="tran_sub_type" name="tran_sub_type"
-													style="float: left; font-size: 13px;">
-													<option value="">Select</option>
-													<option th:each="monitoringparam : ${tranCat}"
-														th:text="${monitoringparam}"></option>
-												</select>
-											</div>
-											<div class="col-sm-1"></div>
-										</div>
-
-										<div class="row formline">
-											<label style="height: 2px;"></label>
-
-										</div>
-										<div class="row formline">
-
-											<label class="col-sm-2">Transaction Date</label>
-											<div class="col-sm-3">
-												<input type="text" id="date_tran3" name="tran_date"
-													class="form-control form-control-sm" autocomplete="off" />
-											</div>
-											<div class="col-sm-1"></div>
-
-
-											<label class="col-sm-2">Transaction Id</label>
-											<div class="col-sm-3">
-												<input type="text" class="form-control form-control-sm"
-													name="tran_id" id="tran_id" autocomplete="off" />
-											</div>
-											<div class="col-sm-1"></div>
-										</div>
-
-										<div class="row formline">
-											<label style="height: 2px;"></label>
-
-										</div>
-										<div class="row formline">
-											<label class="col-sm-2">Part Tran Serial No</label>
-											<div class="col-sm-3">
-												<input id="part_tran_id" name="part_tran_id"
-													class="form-control form-control-sm" readonly>
-
-
-											</div>
-
-
-											<div class="col-sm-1"></div>
-
-											<label class="col-sm-2">Part Tran Type</label>
-											<div class="col-sm-3">
-												<select class="form-control form-control-sm"
-													id="part_tran_type" name="part_tran_type"
-													style="float: left; font-size: 13px;">
-													<option value="">SELECT</option>
-													<option value="D">Debit</option>
-													<option value="C">Credit</option>
-
-												</select>
-
-											</div>
-											<div class="col-sm-1"></div>
-										</div>
-										<div class="row formline">
-											<label style="height: 2px;"></label>
-
-										</div>
-										<div class="row formline">
-
-
-											<label class="col-sm-2">Tran Currency Code</label>
-											<div class="col-sm-3">
-												<input type="text" id="tran_crncy" value=""
-													name="tran_crncy" class="form-control form-control-sm"
-													autocomplete="off" />
-											</div>
-
-											<div class="col-sm-1"></div>
-
-											<label class="col-sm-2">Tran Amount</label>
-											<div class="col-sm-3">
-												<input type="text" id="tran_amt" name="tran_amt" value=""
-													class="form-control form-control-sm" autocomplete="off" />
-											</div>
-											<div class="col-sm-1"></div>
-										</div>
-										<div class="row formline">
-											<label style="height: 2px;"></label>
-
-										</div>
-										<div class="row formline">
-
-
-											<label class="col-sm-2">Tran Category</label>
-											<div class="col-sm-3">
-												<input type="text" style="background-color: #d2dae0;"
-													id="tran_category" value="" name="tran_category"
-													class="form-control form-control-sm" autocomplete="off"
-													 />
-											</div>
-
-											<div class="col-sm-1"></div>
-
-											<label class="col-sm-2">Tran Particulars</label>
-											<div class="col-sm-3">
-												<input type="text" style="background-color: #d2dae0;"
-													id="tran_category" value="" name="tran_reason"
-													class="form-control form-control-sm" autocomplete="off"
-													readonly />
-											</div>
-											<div class="col-sm-1"></div>
-										</div>
-										<div class="row formline">
-											<label style="height: 2px;"></label>
-
-										</div>
-										<div class="row formline">
-
-
-											<label class="col-sm-2">Reject Reason</label>
-											<div class="col-sm-3">
-												<input type="text" style="background-color: #d2dae0;"
-													id="cft" value="" name="cft"
-													class="form-control form-control-sm" autocomplete="off" />
-
-												<!-- 	<input type="hidden" style="background-color: #d2dae0;"
-													id="qtr_flg" value="" name="qtr_flg"
-													class="form-control form-control-sm" autocomplete="off" /> -->
-											</div>
-
-											<div class="col-sm-1"></div>
-											<label class="col-sm-2">CDD or CFT</label>
-											<div class="col-sm-3">
-												<select class="form-control form-control-sm" id="cdd"
-													name="cdd" style="float: left; font-size: 13px;" required>
-													<option value="">SELECT</option>
-													<option value="Y">CDD</option>
-													<option value="N">CFT</option>
-												</select>
-											</div>
-										</div>
-
-
-										<div class="row formline">
-
-
-											<!-- <label class="col-sm-2">Report Date</label> -->
-											<div class="col-sm-3">
-												<input type="hidden" style="background-color: #d2dae0;"
-													id="report_date" th:value="${CURDATE}" name="report_date"
-													class="form-control form-control-sm" autocomplete="off" />
-
-
-												<!-- 	<input type="hidden" style="background-color: #d2dae0;"
-													id="qtr_flg" value="" name="qtr_flg"
-													class="form-control form-control-sm" autocomplete="off" /> -->
-											</div>
-
-											<div class="col-sm-1"></div>
-											<!-- <label class="col-sm-2">CDD or CFT</label>
-											<div class="col-sm-3">
-												<select class="form-control form-control-sm" id="tran_crncy"
-													name="cdd" style="float: left; font-size: 13px;">
-													<option value="">SELECT</option>
-													<option value="Y">CDD</option>
-													<option value="N">CFT</option>
-												</select>
-											</div> -->
 										</div>
 									</div>
 								</div>
-							</form>
-						</div>
-					</div>
 
+							<!-- *********************** Transaction Add Form (Step 1) *************************************** -->
+							<div th:if="${formmode}=='TransactionAdd'" class="row formline" style="margin-top: 10px;">
+								<div class="col-sm-12" style="padding-left: 0 !important; padding-right: 0 !important; width: 100%;">
+										<form action="#" th:object="${TransactionRej}" method="POST" autocomplete="off" id="TransactionRej">
+											<div class="card">
+												<div class="card-header" style="background-color: #386276; min-height: 40px;">
+													<div class="float-left">
+														<b th:text="${menuname1}">Transactions terminated or not processed due to concerns about CDD - Add</b>
+														<input type="hidden" th:value="${formmode}" id="formmode1" style="display: none;">
+													</div>
+													<div class="btn-group nav-buttons float-right">
+														<button type="button" class="btn btn-xs btn-primary btns" id="btnInq" onclick="Transaction(this)">List</button>
+													</div>
+												</div>
+												<div class="card-body">
+													<div class="form-group">
+														<div class="row formline">
+															<div class="col-sm-2">
+																<label for="cust_id12345">Customer Id</label>
+															</div>
+															<div class="col-sm-3">
+																<input type="text" id="cust_id12345" name="cust_id" onblur="cust123(this)"
+																	class="form-control form-control-sm" autocomplete="off" required />
+																<input type="hidden" id="srl_no" th:value="${TRANREJ}" name="srl_no"
+																	class="form-control form-control-sm" autocomplete="off" required />
+															</div>
+															<div class="col-sm-1">
+																<a href="#" data-toggle="modal" data-target="#finusers" id="iconacc"><i class="fas fa-search searchico"></i></a>
+															</div>
 
+															<label class="col-sm-2">Customer Name</label>
+															<div class="col-sm-3">
+																<input type="text" id="cust_name" name="cust_name"
+																	class="form-control form-control-sm" autocomplete="off" required />
+															</div>
+															<div class="col-sm-1"></div>
+														</div>
+														<label></label>
+														<div class="row formline">
+															<label class="col-sm-2">Customer Type</label>
+															<div class="col-sm-3">
+																<input name="cust_type" id="cust_type" class="form-control form-control-sm">
+															</div>
+															<div class="col-sm-1"></div>
+															<label class="col-sm-2">Customer Rating</label>
+															<div class="col-sm-3">
+																<input name="cust_rating" id="cust_rating" class="form-control form-control-sm">
+															</div>
+															<div class="col-sm-1"></div>
+														</div>
+														<label></label>
+														<div class="row formline">
+															<label class="col-sm-2">Account No</label>
+															<div class="col-sm-3">
+																<input name="acct_no" id="acct_no" class="form-control form-control-sm">
+															</div>
+															<div class="col-sm-1"></div>
+															<label class="col-sm-2">Account Name</label>
+															<div class="col-sm-3">
+																<input type="text" id="acct_name" name="acct_name" value=""
+																	class="form-control form-control-sm" autocomplete="off" />
+															</div>
+															<div class="col-sm-1"></div>
+														</div>
+														<label></label>
+														<div class="row formline">
+															<div class="col-sm-2">
+																<label for="tran_type">Transaction Type</label>
+															</div>
+															<div class="col-sm-3">
+																<select class="form-control form-control-sm" id="tran_type"
+																	name="tran_type" style="float: left; font-size: 13px;">
+																	<option value="">SELECT</option>
+																	<option id="Transfer">Transfer</option>
+																	<option id="Cash">Cash</option>
+																	<option id="Clearing">Clearing</option>
+																</select>
+															</div>
+															<div class="col-sm-1"></div>
+															<label class="col-sm-2">Transaction Sub Type</label>
+															<div class="col-sm-3">
+																<select class="form-control form-control-sm"
+																	id="tran_sub_type" name="tran_sub_type"
+																	style="float: left; font-size: 13px;">
+																	<option value="">Select</option>
+																	<option th:each="monitoringparam : ${tranCat}"
+																		th:text="${monitoringparam}"></option>
+																</select>
+															</div>
+															<div class="col-sm-1"></div>
+														</div>
+														<label></label>
+														<div class="row formline">
+															<label class="col-sm-2">Transaction Date</label>
+															<div class="col-sm-3">
+																<input type="text" id="date_tran3" name="tran_date"
+																	class="form-control form-control-sm" autocomplete="off" required />
+															</div>
+															<div class="col-sm-1"></div>
+															<label class="col-sm-2">Transaction Id</label>
+															<div class="col-sm-3">
+																<input type="text" class="form-control form-control-sm"
+																	name="tran_id" id="tran_id" autocomplete="off" />
+															</div>
+															<div class="col-sm-1"></div>
+														</div>
+														<label></label>
+														<div class="row formline">
+															<label class="col-sm-2">Part Tran Serial No</label>
+															<div class="col-sm-3">
+																<input id="part_tran_id" name="part_tran_id" value="1"
+																	class="form-control form-control-sm" readonly>
+															</div>
+															<div class="col-sm-1"></div>
+															<label class="col-sm-2">Part Tran Type</label>
+															<div class="col-sm-3">
+																<select class="form-control form-control-sm"
+																	id="part_tran_type" name="part_tran_type"
+																	style="float: left; font-size: 13px;">
+																	<option value="">SELECT</option>
+																	<option value="D">Debit</option>
+																	<option value="C">Credit</option>
+																</select>
+															</div>
+															<div class="col-sm-1"></div>
+														</div>
+														<label></label>
+														<div class="row formline">
+															<label class="col-sm-2">Tran Currency Code</label>
+															<div class="col-sm-3">
+																<input type="text" id="tran_crncy" value="MUR"
+																	name="tran_crncy" class="form-control form-control-sm"
+																	autocomplete="off" />
+															</div>
+															<div class="col-sm-1"></div>
+															<label class="col-sm-2">Tran Amount</label>
+															<div class="col-sm-3">
+																<input type="number" step="0.01" id="tran_amt" name="tran_amt" value=""
+																	class="form-control form-control-sm" autocomplete="off" />
+															</div>
+															<div class="col-sm-1"></div>
+														</div>
+														<label></label>
+														<div class="row formline">
+															<label class="col-sm-2">Tran Category</label>
+															<div class="col-sm-3">
+																<input type="text" id="tran_category" value="" name="tran_category"
+																	class="form-control form-control-sm" autocomplete="off" />
+															</div>
+															<div class="col-sm-1"></div>
+															<label class="col-sm-2">Tran Particulars</label>
+															<div class="col-sm-3">
+																<input type="text" id="tran_reason" value="" name="tran_reason"
+																	class="form-control form-control-sm" autocomplete="off" />
+															</div>
+															<div class="col-sm-1"></div>
+														</div>
+														<label></label>
+														<div class="row formline">
+															<label class="col-sm-2">Reject Reason</label>
+															<div class="col-sm-3">
+																<input type="text" id="cft" value="" name="cft"
+																	class="form-control form-control-sm" autocomplete="off" />
+															</div>
+															<div class="col-sm-1"></div>
+															<label class="col-sm-2">CDD or CFT</label>
+															<div class="col-sm-3">
+																<select class="form-control form-control-sm" id="cdd"
+																	name="cdd" style="float: left; font-size: 13px;" required>
+																	<option value="">SELECT</option>
+																	<option value="Y">CDD</option>
+																	<option value="N">CFT</option>
+																</select>
+															</div>
+															<div class="col-sm-1"></div>
+														</div>
+														<div class="row formline">
+															<input type="hidden" id="report_date" th:value="${CURDATE}" name="report_date" />
+														</div>
+													</div>
+												</div>
+												<div class="card-footer text-center">
+													<button type="button" class="btn btn-xs btn-primary" id="btnHome" onclick="home();">Home</button>
+													<button th:if="${formmode}=='TransactionAdd'" type="button" class="btn btn-xs btn-primary"
+														onclick="TransactionSubmit(this);" form="TransactionRej" id="btnSubmit" th:attr="data-formmode=${formmode}">Submit</button>
+													<button type="button" class="btn btn-xs btn-primary" id="btnBack" onclick="Transaction(this);">Back</button>
+												</div>
 
-					<div class="card-footer text-center" style="height: 38px;">
-
-
-						<button type="button" class="btn btn-xs btn-primary" id="btnHome"
-							style="margin-top: -12px;" onclick="home();">Home</button>
-						<button th:if="${formmode}=='TransactionAdd'" type="button"
-							style="margin-top: -12px;" class="btn btn-xs btn-primary"
-							onclick="TransactionSubmit(this);" form="TransactionRej"
-							id="btnSubmit" th:attr="data-formmode=${formmode}">Submit</button>
-						<button type="button" class="btn btn-xs btn-primary" id="btnBack"
-							style="margin-top: -12px;" onclick="Transaction(this);">Back</button>
-
-					</div>
-					</form>
-				</div>
-
-
-				<!-- ---------------------------------------------------------- -->
-
-
-<div th:if="${formmode}=='TransactionAdd1'">
-					<div class="row">
-						<div class="col-sm-12">
-							<form action="#" th:object="${TransactionRej}" method="POST"
-								autocomplete="off" id="TransactionRej">
-
-								<div class="card">
-									<div class="card-header">
-										<div class="float-left">
-											<b th:text="${menuname1}"></b> <input type="hidden"
-												th:value="${formmode}" id="formmode1" style="display: none;">
-										</div>
-
-										<div class="btn-group nav-buttons float-right">
-											<!-- <button type="button"
-												class="btn btn-xs btn-primary btns  active"
-												onclick='alert_add(this)' th:attr="frmode=add">Add
-												Parameter</button> -->
-											<button type="button" class="btn btn-xs btn-primary btns"
-												id="btnInq" onclick="Transaction(this)">List</button>
-										</div>
-
-									</div>
-									<div class="card-body">
-
-
-										<div class="row formline">
-											<div class="col-sm-2">
-												<label for="customerId">Customer ID</label>
+												<div class="audit-table"
+													style="padding: 12px 20px; background-color: #dbdfe2; border-top: 1px solid #386276; margin: 0;">
+													<div class="row formline">
+														<label class="col-sm-2">Entry User</label>
+														<div class="col-sm-2">
+															<input type="text" th:value="${session.USERID}" id="entry_user"
+																name="entry_user" class="form-control form-control-sm" autocomplete="off" readonly />
+														</div>
+														<label class="col-sm-2">Modify User</label>
+														<div class="col-sm-2">
+															<input type="text" id="modify_user" name="modify_user" class="form-control form-control-sm" autocomplete="off" readonly />
+														</div>
+														<label class="col-sm-2">Verify User</label>
+														<div class="col-sm-2">
+															<input type="text" id="verify_user" name="verify_user" class="form-control form-control-sm" autocomplete="off" readonly />
+														</div>
+													</div>
+													<div class="row formline" style="margin-top: 4px;">
+														<label class="col-sm-2">Entry Time</label>
+														<div class="col-sm-2">
+															<input type="text" th:value="${#dates.format(#dates.createNow(), 'dd-MM-yyyy')}"
+																id="entry_time" name="entry_time" class="form-control form-control-sm" autocomplete="off" readonly />
+														</div>
+														<label class="col-sm-2">Modify Time</label>
+														<div class="col-sm-2">
+															<input type="text" id="modify_time" name="modify_time" class="form-control form-control-sm" autocomplete="off" readonly />
+														</div>
+														<label class="col-sm-2">Verify Time</label>
+														<div class="col-sm-2">
+															<input type="text" id="verify_time" name="verify_time" class="form-control form-control-sm" autocomplete="off" readonly />
+														</div>
+													</div>
+												</div>
 											</div>
-											<div class="col-sm-3">
-												<input type="text" id="cust_id" name="cust_id"  th:value="${CustName?.cif_id}"
-													class="form-control form-control-sm" autocomplete="off"
-													required />
-													<input type="hidden" id="srl_no" th:value="${TRANREJ}" name="srl_no"
-													class="form-control form-control-sm" autocomplete="off"
-													required />
-											</div>
-											<div class="col-sm-1">
-												<!-- <a href="#"><i class="fas fa-search searchico"
-													data-toggle="modal" data-target="#finusers" id="iconacc"></i></a> -->
-											</div>
-
-											<div class="col-sm-2">
-												<label for="customerName">Customer Name</label>
-											</div>
-											<div class="col-sm-3">
-												<input type="text" id="cust_name" name="cust_name"  th:value="${CustName?.cust_name}"
-													class="form-control form-control-sm" autocomplete="false" />
-											</div>
-										</div>
-
-										<div class="row formline">
-											<label style="height: 2px;"></label>
-
-										</div>
-										<div class="row formline">
-
-											<label class="col-sm-2">Customer Type</label>
-											<div class="col-sm-3">
-												<input name="cust_type" id="cust_type"  th:value="${CustType}"
-													class="form-control form-control-sm">
-
-
-											</div>
-
-
-											<div class="col-sm-1"></div>
-
-
-											<label class="col-sm-2">Customer Rating</label>
-
-											<div class="col-sm-3">
-												<input name="cust_rating" id="cust_rating"  th:value="${CustName?.localetext}"
-													class="form-control form-control-sm">
-
-
-
-											</div>
-
-
-											<div class="col-sm-1"></div>
-										</div>
-
-
-										<div class="row formline">
-											<label style="height: 2px;"></label>
-
-										</div>
-										<div class="row formline">
-
-											<label class="col-sm-2">Account No</label>
-											<div class="col-sm-3">
-												<input name="acct_no" id="acct_no"
-													class="form-control form-control-sm">
-
-
-
-											</div>
-											<div class="col-sm-1"></div>
-
-
-											<label class="col-sm-2">Account Name</label>
-											<div class="col-sm-3">
-												<input type="text" id="acct_name" name="acct_name" value=""
-													class="form-control form-control-sm" autocomplete="off" />
-											</div>
-											<div class="col-sm-1"></div>
-										</div>
-										<div class="row formline">
-											<label style="height: 2px;"></label>
-
-										</div>
-										<div class="row formline">
-
-
-
-											<div class="col-sm-2">
-												<label for="userId">Transaction Type</label>
-											</div>
-											<div class="col-sm-3">
-											
-												<select class="form-control form-control-sm" id="tran_type"
-													name="tran_type" style="float: left; font-size: 13px;">
-													<option value="">SELECT</option>
-													<option id="Transfer">Transfer</option>
-													<option id="Cash">Cash</option>
-													<option id="Clearing">Clearing</option>
-												</select>
-											</div>
-
-
-
-
-
-
-											<div class="col-sm-1"></div>
-
-											<label class="col-sm-2">Transaction Sub Type</label>
-											<div class="col-sm-3">
-												<select class="form-control form-control-sm"
-													id="tran_sub_type" name="tran_sub_type"
-													style="float: left; font-size: 13px;">
-													<option value="">Select</option>
-													<option th:each="monitoringparam : ${tranCat}"
-														th:text="${monitoringparam}"></option>
-												</select>
-											</div>
-											<div class="col-sm-1"></div>
-										</div>
-
-										<div class="row formline">
-											<label style="height: 2px;"></label>
-
-										</div>
-										<div class="row formline">
-
-											<label class="col-sm-2">Transaction Date</label>
-											<div class="col-sm-3">
-												<input type="text" id="date_tran3" name="tran_date"
-													class="form-control form-control-sm" autocomplete="off" />
-											</div>
-											<div class="col-sm-1"></div>
-
-
-											<label class="col-sm-2">Transaction Id</label>
-											<div class="col-sm-3">
-												<input type="text" class="form-control form-control-sm"
-													name="tran_id" id="tran_id" autocomplete="off" />
-											</div>
-											<div class="col-sm-1"></div>
-										</div>
-
-										<div class="row formline">
-											<label style="height: 2px;"></label>
-
-										</div>
-										<div class="row formline">
-											<label class="col-sm-2">Part Tran Serial No</label>
-											<div class="col-sm-3">
-												<input id="part_tran_id" name="part_tran_id"
-													class="form-control form-control-sm" readonly>
-
-
-											</div>
-
-
-											<div class="col-sm-1"></div>
-
-											<label class="col-sm-2">Part Tran Type</label>
-											<div class="col-sm-3">
-												<select class="form-control form-control-sm"
-													id="part_tran_type" name="part_tran_type"
-													style="float: left; font-size: 13px;">
-													<option value="">SELECT</option>
-													<option value="D">Debit</option>
-													<option value="C">Credit</option>
-
-												</select>
-
-											</div>
-											<div class="col-sm-1"></div>
-										</div>
-										<div class="row formline">
-											<label style="height: 2px;"></label>
-
-										</div>
-										<div class="row formline">
-
-
-											<label class="col-sm-2">Tran Currency Code</label>
-											<div class="col-sm-3">
-												<input type="text" id="tran_crncy" value=""
-													name="tran_crncy" class="form-control form-control-sm"
-													autocomplete="off" />
-											</div>
-
-											<div class="col-sm-1"></div>
-
-											<label class="col-sm-2">Tran Amount</label>
-											<div class="col-sm-3">
-												<input type="text" id="tran_amt" name="tran_amt" value=""
-													class="form-control form-control-sm" autocomplete="off" />
-											</div>
-											<div class="col-sm-1"></div>
-										</div>
-										<div class="row formline">
-											<label style="height: 2px;"></label>
-
-										</div>
-										<div class="row formline">
-
-
-											<label class="col-sm-2">Tran Category</label>
-											<div class="col-sm-3">
-												<input type="text" style="background-color: #d2dae0;"
-													id="tran_category" value="" name="tran_category"
-													class="form-control form-control-sm" autocomplete="off"
-													 />
-											</div>
-
-											<div class="col-sm-1"></div>
-
-											<label class="col-sm-2">Tran Particulars</label>
-											<div class="col-sm-3">
-												<input type="text" style="background-color: #d2dae0;"
-													id="tran_category" value="" name="tran_reason"
-													class="form-control form-control-sm" autocomplete="off"
-													readonly />
-											</div>
-											<div class="col-sm-1"></div>
-										</div>
-										<div class="row formline">
-											<label style="height: 2px;"></label>
-
-										</div>
-										<div class="row formline">
-
-
-											<label class="col-sm-2">Reject Reason</label>
-											<div class="col-sm-3">
-												<input type="text" style="background-color: #d2dae0;"
-													id="cft" value="" name="cft"
-													class="form-control form-control-sm" autocomplete="off" />
-
-												<!-- 	<input type="hidden" style="background-color: #d2dae0;"
-													id="qtr_flg" value="" name="qtr_flg"
-													class="form-control form-control-sm" autocomplete="off" /> -->
-											</div>
-
-											<div class="col-sm-1"></div>
-											<label class="col-sm-2">CDD or CFT</label>
-											<div class="col-sm-3">
-												<select class="form-control form-control-sm" id="cdd"
-													name="cdd" style="float: left; font-size: 13px;" required>
-													<option value="">SELECT</option>
-													<option value="Y">CDD</option>
-													<option value="N">CFT</option>
-												</select>
-											</div>
-										</div>
-
-
-										<div class="row formline">
-
-
-											<!-- <label class="col-sm-2">Report Date</label> -->
-											<div class="col-sm-3">
-												<input type="hidden" style="background-color: #d2dae0;"
-													id="report_date" th:value="${CURDATE}" name="report_date"
-													class="form-control form-control-sm" autocomplete="off" />
-
-
-												<!-- 	<input type="hidden" style="background-color: #d2dae0;"
-													id="qtr_flg" value="" name="qtr_flg"
-													class="form-control form-control-sm" autocomplete="off" /> -->
-											</div>
-
-											<div class="col-sm-1"></div>
-											<!-- <label class="col-sm-2">CDD or CFT</label>
-											<div class="col-sm-3">
-												<select class="form-control form-control-sm" id="tran_crncy"
-													name="cdd" style="float: left; font-size: 13px;">
-													<option value="">SELECT</option>
-													<option value="Y">CDD</option>
-													<option value="N">CFT</option>
-												</select>
-											</div> -->
-										</div>
+										</form>
 									</div>
 								</div>
-							</form>
-						</div>
-					</div>
 
+							<!-- *********************** Transaction Add Form (Step 2) *************************************** -->
+							<div th:if="${formmode}=='TransactionAdd1'" class="row formline" style="margin-top: 10px;">
+								<div class="col-sm-12" style="padding-left: 0 !important; padding-right: 0 !important; width: 100%;">
+										<form action="#" th:object="${TransactionRej}" method="POST" autocomplete="off" id="TransactionRej">
+											<div class="card">
+												<div class="card-header" style="background-color: #386276; min-height: 40px;">
+													<div class="float-left">
+														<b th:text="${menuname1}">Transactions terminated or not processed due to concerns about CDD - Add</b>
+														<input type="hidden" th:value="${formmode}" id="formmode1" style="display: none;">
+													</div>
+													<div class="btn-group nav-buttons float-right">
+														<button type="button" class="btn btn-xs btn-primary btns" id="btnInq" onclick="Transaction(this)">List</button>
+													</div>
+												</div>
+												<div class="card-body">
+													<div class="form-group">
+														<div class="row formline">
+															<div class="col-sm-2">
+																<label for="cust_id">Customer ID</label>
+															</div>
+															<div class="col-sm-3">
+																<input type="text" id="cust_id" name="cust_id" th:value="${CustName?.cif_id}"
+																	class="form-control form-control-sm" autocomplete="off" required />
+																<input type="hidden" id="srl_no" th:value="${TRANREJ}" name="srl_no"
+																	class="form-control form-control-sm" autocomplete="off" required />
+															</div>
+															<div class="col-sm-1">
+																<a href="#" data-toggle="modal" data-target="#finusers" id="iconacc"><i class="fas fa-search searchico"></i></a>
+															</div>
 
+															<label class="col-sm-2">Customer Name</label>
+															<div class="col-sm-3">
+																<input type="text" id="cust_name" name="cust_name" th:value="${CustName?.cust_name}"
+																	class="form-control form-control-sm" autocomplete="off" required />
+															</div>
+															<div class="col-sm-1"></div>
+														</div>
+														<label></label>
+														<div class="row formline">
+															<label class="col-sm-2">Customer Type</label>
+															<div class="col-sm-3">
+																<input name="cust_type" id="cust_type" th:value="${CustType}" class="form-control form-control-sm">
+															</div>
+															<div class="col-sm-1"></div>
+															<label class="col-sm-2">Customer Rating</label>
+															<div class="col-sm-3">
+																<input name="cust_rating" id="cust_rating" th:value="${CustName?.localetext}" class="form-control form-control-sm">
+															</div>
+															<div class="col-sm-1"></div>
+														</div>
+														<label></label>
+														<div class="row formline">
+															<label class="col-sm-2">Account No</label>
+															<div class="col-sm-3">
+																<input name="acct_no" id="acct_no" class="form-control form-control-sm">
+															</div>
+															<div class="col-sm-1"></div>
+															<label class="col-sm-2">Account Name</label>
+															<div class="col-sm-3">
+																<input type="text" id="acct_name" name="acct_name" value="" class="form-control form-control-sm" autocomplete="off" />
+															</div>
+															<div class="col-sm-1"></div>
+														</div>
+														<label></label>
+														<div class="row formline">
+															<div class="col-sm-2">
+																<label for="tran_type">Transaction Type</label>
+															</div>
+															<div class="col-sm-3">
+																<select class="form-control form-control-sm" id="tran_type"
+																	name="tran_type" style="float: left; font-size: 13px;">
+																	<option value="">SELECT</option>
+																	<option id="Transfer">Transfer</option>
+																	<option id="Cash">Cash</option>
+																	<option id="Clearing">Clearing</option>
+																</select>
+															</div>
+															<div class="col-sm-1"></div>
+															<label class="col-sm-2">Transaction Sub Type</label>
+															<div class="col-sm-3">
+																<select class="form-control form-control-sm"
+																	id="tran_sub_type" name="tran_sub_type"
+																	style="float: left; font-size: 13px;">
+																	<option value="">Select</option>
+																	<option th:each="monitoringparam : ${tranCat}"
+																		th:text="${monitoringparam}"></option>
+																</select>
+															</div>
+															<div class="col-sm-1"></div>
+														</div>
+														<label></label>
+														<div class="row formline">
+															<label class="col-sm-2">Transaction Date</label>
+															<div class="col-sm-3">
+																<input type="text" id="date_tran3" name="tran_date"
+																	class="form-control form-control-sm" autocomplete="off" required />
+															</div>
+															<div class="col-sm-1"></div>
+															<label class="col-sm-2">Transaction Id</label>
+															<div class="col-sm-3">
+																<input type="text" class="form-control form-control-sm"
+																	name="tran_id" id="tran_id" autocomplete="off" />
+															</div>
+															<div class="col-sm-1"></div>
+														</div>
+														<label></label>
+														<div class="row formline">
+															<label class="col-sm-2">Part Tran Serial No</label>
+															<div class="col-sm-3">
+																<input id="part_tran_id" name="part_tran_id" value="1"
+																	class="form-control form-control-sm" readonly>
+															</div>
+															<div class="col-sm-1"></div>
+															<label class="col-sm-2">Part Tran Type</label>
+															<div class="col-sm-3">
+																<select class="form-control form-control-sm"
+																	id="part_tran_type" name="part_tran_type"
+																	style="float: left; font-size: 13px;">
+																	<option value="">SELECT</option>
+																	<option value="D">Debit</option>
+																	<option value="C">Credit</option>
+																</select>
+															</div>
+															<div class="col-sm-1"></div>
+														</div>
+														<label></label>
+														<div class="row formline">
+															<label class="col-sm-2">Tran Currency Code</label>
+															<div class="col-sm-3">
+																<input type="text" id="tran_crncy" value="MUR"
+																	name="tran_crncy" class="form-control form-control-sm"
+																	autocomplete="off" />
+															</div>
+															<div class="col-sm-1"></div>
+															<label class="col-sm-2">Tran Amount</label>
+															<div class="col-sm-3">
+																<input type="number" step="0.01" id="tran_amt" name="tran_amt" value=""
+																	class="form-control form-control-sm" autocomplete="off" />
+															</div>
+															<div class="col-sm-1"></div>
+														</div>
+														<label></label>
+														<div class="row formline">
+															<label class="col-sm-2">Tran Category</label>
+															<div class="col-sm-3">
+																<input type="text" id="tran_category" value="" name="tran_category"
+																	class="form-control form-control-sm" autocomplete="off" />
+															</div>
+															<div class="col-sm-1"></div>
+															<label class="col-sm-2">Tran Particulars</label>
+															<div class="col-sm-3">
+																<input type="text" id="tran_reason" value="" name="tran_reason"
+																	class="form-control form-control-sm" autocomplete="off" />
+															</div>
+															<div class="col-sm-1"></div>
+														</div>
+														<label></label>
+														<div class="row formline">
+															<label class="col-sm-2">Reject Reason</label>
+															<div class="col-sm-3">
+																<input type="text" id="cft" value="" name="cft"
+																	class="form-control form-control-sm" autocomplete="off" />
+															</div>
+															<div class="col-sm-1"></div>
+															<label class="col-sm-2">CDD or CFT</label>
+															<div class="col-sm-3">
+																<select class="form-control form-control-sm" id="cdd"
+																	name="cdd" style="float: left; font-size: 13px;" required>
+																	<option value="">SELECT</option>
+																	<option value="Y">CDD</option>
+																	<option value="N">CFT</option>
+																</select>
+															</div>
+															<div class="col-sm-1"></div>
+														</div>
+														<div class="row formline">
+															<input type="hidden" id="report_date" th:value="${CURDATE}" name="report_date" />
+														</div>
+													</div>
+												</div>
+												<div class="card-footer text-center">
+													<button type="button" class="btn btn-xs btn-primary" id="btnHome" onclick="home();">Home</button>
+													<button th:if="${formmode}=='TransactionAdd1'" type="button" class="btn btn-xs btn-primary"
+														onclick="TransactionSubmit(this);" form="TransactionRej" id="btnSubmit" th:attr="data-formmode=${formmode}">Submit</button>
+													<button type="button" class="btn btn-xs btn-primary" id="btnBack" onclick="Transaction(this);">Back</button>
+												</div>
 
-					<div class="card-footer text-center" style="height: 38px;">
+												<div class="audit-table"
+													style="padding: 12px 20px; background-color: #dbdfe2; border-top: 1px solid #386276; margin: 0;">
+													<div class="row formline">
+														<label class="col-sm-2">Entry User</label>
+														<div class="col-sm-2">
+															<input type="text" th:value="${session.USERID}" id="entry_user"
+																name="entry_user" class="form-control form-control-sm" autocomplete="off" readonly />
+														</div>
+														<label class="col-sm-2">Modify User</label>
+														<div class="col-sm-2">
+															<input type="text" id="modify_user" name="modify_user" class="form-control form-control-sm" autocomplete="off" readonly />
+														</div>
+														<label class="col-sm-2">Verify User</label>
+														<div class="col-sm-2">
+															<input type="text" id="verify_user" name="verify_user" class="form-control form-control-sm" autocomplete="off" readonly />
+														</div>
+													</div>
+													<div class="row formline" style="margin-top: 4px;">
+														<label class="col-sm-2">Entry Time</label>
+														<div class="col-sm-2">
+															<input type="text" th:value="${#dates.format(#dates.createNow(), 'dd-MM-yyyy')}"
+																id="entry_time" name="entry_time" class="form-control form-control-sm" autocomplete="off" readonly />
+														</div>
+														<label class="col-sm-2">Modify Time</label>
+														<div class="col-sm-2">
+															<input type="text" id="modify_time" name="modify_time" class="form-control form-control-sm" autocomplete="off" readonly />
+														</div>
+														<label class="col-sm-2">Verify Time</label>
+														<div class="col-sm-2">
+															<input type="text" id="verify_time" name="verify_time" class="form-control form-control-sm" autocomplete="off" readonly />
+														</div>
+													</div>
+												</div>
+											</div>
+										</form>
+									</div>
+								</div>
 
+						</div> <!-- /form-group -->
+					</div> <!-- /card-body -->
+				</div> <!-- /card -->
 
-						<button type="button" class="btn btn-xs btn-primary" id="btnHome"
-							style="margin-top: -12px;" onclick="home();">Home</button>
-						<button th:if="${formmode}=='TransactionAdd1'" type="button"
-							style="margin-top: -12px;" class="btn btn-xs btn-primary"
-							onclick="TransactionSubmit(this);" form="TransactionRej"
-							id="btnSubmit" th:attr="data-formmode=${formmode}">Submit</button>
-						<button type="button" class="btn btn-xs btn-primary" id="btnBack"
-							style="margin-top: -12px;" onclick="Transaction(this);">Back</button>
+			</div> <!-- /container-fluid -->
+		</div> <!-- /content -->
+	</div> <!-- /content-page -->
 
-					</div>
-					</form>
-				</div>
-
-			</div>
-		</div>
-	</div>
-
-
-
-
-	<!-- -----------------------------------Details edit modal form----------------------------------------------------->
+	<!-- Modal for Customer Search in TransactionAdd -->
 	<div class="modal fade" id="finusers">
 		<div class="modal-dialog modal-lg" style="margin-top: 135px;">
 			<div class="modal-content">
 				<div class="card">
-					<div class="card-header" id="modheadtitle">
-						<b>Transactions terminated or not processed due to concerns
-							about CDD - Search</b>
+					<div class="card-header" id="modheadtitle" style="background-color: #386276; color: white;">
+						<b>Transactions terminated or not processed due to concerns about CDD - Search</b>
 					</div>
 					<div class="modal-body" style="text-align: center">
-						<input autocomplete="false" name="hidden" type="text"
-							style="display: none;">
+						<input autocomplete="false" name="hidden" type="text" style="display: none;">
 						<div class="form-group">
 							<div class="row formline">
 								<div class="col-sm-2">
-									<label for="customerId">Customer Id</label>
+									<label for="cust_id32423">Customer Id</label>
 								</div>
-								<div class="col-sm-3">
+								<div class="col-sm-4">
 									<input type="text" id="cust_id32423" name="cust_id"
-										placeholder="Enter the Customer Id" onblur="cust123(this)"
+										placeholder="Enter Customer Id (e.g. 010147933)"
 										class="form-control form-control-sm" autocomplete="off"
-										required />
-								</div>
-								<div class="col-sm-1"></div>
-								<div class="col-sm-2">
-									<label for="customerName">Customer Name</label>
+										onkeydown="if(event.keyCode==13){cust123(this);return false;}" />
 								</div>
 								<div class="col-sm-3">
-									<input type="text" id="cust_name" name="cust_name"
-										class="form-control form-control-sm" autocomplete="false"
-										readonly />
+									<button type="button" class="btn btn-sm btn-primary"
+										onclick="cust123(document.getElementById('cust_id32423'))">Select</button>
+									<button type="button" class="btn btn-sm btn-secondary"
+										data-dismiss="modal">Close</button>
 								</div>
-							</div>
-
-							<div class="row formline">
-								<label style="height: 2px;"></label>
-
-							</div>
-
-
-
-
-
-							<div class="row formline">
-								<label style="height: 2px;"></label>
-
 							</div>
 						</div>
 					</div>
@@ -1920,50 +1651,16 @@ PURPOSE		:
 		</div>
 	</div>
 
-
-	<!-------------------------------------Details delete modal dialog----------------------------------------------------->
-	<!--------------------------------------------------------------- Modal for alert messages-------------------------------->
+	<!-- Modal for alert messages -->
 	<div class="modal fade" id="alert">
-		<div
-			class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+		<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
 			<div class="modal-content">
 				<div class="modal-body" style="text-align: center">
 					<p id="alertmsg"></p>
-					<button type="button" class="btn btn-primary"
-						onclick="closeAlertModal();">Close</button>
+					<button type="button" class="btn btn-primary" onclick="closeAlertModal();">Close</button>
 				</div>
 			</div>
 		</div>
 	</div>
-	<div class="modal fade" id="alert1">
-		<div
-			class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-			<div class="modal-content">
-				<div class="modal-body" style="text-align: center">
-					<p id="alertmsg1"></p>
-					<button type="button" class="btn btn-primary" data-dismiss="modal"
-						onclick="list1();">Close</button>
-				</div>
-			</div>
-		</div>
-	</div>
-	<div class="modal fade" id="verifybox">
-		<div
-			class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-			<div class="modal-content">
-				<div class="modal-body" style="text-align: center">
-					<p id="verifyboxmsg"></p>
-					<button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
-				</div>
-			</div>
-		</div>
-	</div>
-
-
-
-
-
-
-
 </body>
 </html>

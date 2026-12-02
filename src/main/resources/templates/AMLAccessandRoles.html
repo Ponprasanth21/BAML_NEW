@@ -1055,6 +1055,183 @@
     background-color: #eaf1f6 !important;
 }
 
+/* ==========================================
+   ACCESS AND ROLES - USER PROFILE FORM STYLE
+   ========================================== */
+
+/* Main content width - use full available space */
+.container.content:has(#AMLAccessRole),
+.container.content {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-bottom: 0 !important;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+    padding-bottom: 0 !important;
+}
+
+#AMLAccessRole {
+    width: 100%;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+#AMLAccessRole .card {
+    width: 100%;
+    margin: 0 !important;
+    box-sizing: border-box;
+    border: 1px solid #386276;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 95px);
+}
+
+#AMLAccessRole .card-header {
+    background-color: #386276;
+    min-height: 40px;
+    padding: 8px 15px;
+    color: white;
+    z-index: 2;
+    position: relative;
+    font-size: 14px;
+    font-weight: 200;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    flex-shrink: 0;
+}
+
+/* Card Body scrollable when form is large; header, footer & flag stay fixed */
+#AMLAccessRole .card-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 8px 15px !important;
+    margin-bottom: 0 !important;
+    position: relative;
+    z-index: 1;
+}
+
+#AMLAccessRole .card-body::-webkit-scrollbar {
+    width: 6px;
+}
+#AMLAccessRole .card-body::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+#AMLAccessRole .card-body::-webkit-scrollbar-thumb {
+    background: #a4b7c1;
+    border-radius: 3px;
+}
+#AMLAccessRole .card-body::-webkit-scrollbar-thumb:hover {
+    background: #386276;
+}
+
+/* User Profile compact form spacing */
+#AMLAccessRole .form-group {
+    margin-bottom: 0 !important;
+    line-height: normal !important;
+}
+
+#AMLAccessRole .formline {
+    margin-bottom: 3px !important;
+    margin-top: 0 !important;
+    min-height: 0 !important;
+    align-items: center;
+}
+
+#AMLAccessRole .formline > label[style*="height: 2px"] {
+    display: none !important;
+}
+
+#AMLAccessRole .form-control {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+#AMLAccessRole h4 {
+    font-size: 14px;
+    font-weight: 200;
+    margin: 0 !important;
+    line-height: 20px !important;
+}
+
+/* Audit details (flag) - fixed at bottom, full width & same theme as form */
+#AMLAccessRole .audit-table {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 10px 20px !important;
+    background-color: #dbdfe2 !important;
+    border: none !important;
+    border-top: 1px solid #386276 !important;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+#AMLAccessRole .audit-table .formline {
+    align-items: center;
+    margin-bottom: 3px !important;
+}
+
+#AMLAccessRole .audit-table .formline:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* ==========================================
+   FOOTER SIZE AND ALIGNMENT
+   ========================================== */
+
+#AMLAccessRole .card-footer {
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 4px 10px !important;
+    margin-bottom: 0 !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    background-color: #386276;
+    border-top: 1px solid #386276;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+/* ==========================================
+   BUTTON SIZE STANDARDIZATION
+   ========================================== */
+
+#AMLAccessRole .card-footer .btn,
+#AMLAccessRole .card-footer button {
+    height: 30px !important;
+    min-height: 30px !important;
+    line-height: 18px !important;
+    padding: 4px 12px !important;
+    margin: 0 4px !important;
+    font-size: 13px !important;
+    font-weight: 500;
+    border-radius: 3px;
+    box-sizing: border-box;
+    vertical-align: middle;
+}
+
+/* Header List button */
+#AMLAccessRole .card-header .btn {
+    height: 29px !important;
+    min-height: 29px !important;
+    line-height: 17px !important;
+    padding: 4px 12px !important;
+    margin: 0 !important;
+    font-size: 13px !important;
+}
+
+#AMLAccessRole .btn {
+    line-height: 18px !important;
+}
 </style>
 
 
@@ -1242,8 +1419,28 @@
 							</table>
 						</div>
 
-							<div class="float-right"
+							<div class="text-center role-list-footer"
+							    style="background-color: #386276;
+							           padding: 5px;
+							           width: 100%;
+							           margin-top: 0;
+							           border-radius: 0 0 5px 5px;">
 
+								<div class="btn-group nav-buttons " style="align: center;">
+
+									<button type="button" class="btn btn-xs btn-primary"
+
+										id="btnHome" onclick="home();" style="margin-right: 10px;">Home</button>
+
+									<button type="button" class="btn btn-xs btn-primary"
+
+										id="btnBack" onclick="back();">Back</button>
+
+								</div>
+
+							</div>
+
+							<div class="float-right"
 								th:if="${AccessandRoles.totalPages} gt 1">
 
 								<a href="#"><i class="fas fa-caret-left fa-2x"
@@ -1261,30 +1458,6 @@
 									href="#"><i class="fas fa-caret-right fa-2x"
 
 									th:onclick="|getUserlist('nextpage',${AccessandRoles.number},${AccessandRoles.totalPages});|"></i></a>
-
-							</div>
-
-
-
-							<div class="text-center role-list-footer"
-							    style="background-color: #386276;
-							           padding: 5px;
-							           width: 100%;
-							           margin-top: 0;
-							           border-radius: 0 0 5px 5px;">
-
-
-								<div class="btn-group nav-buttons " style="align: center;">
-
-									<button type="button" class="btn btn-xs btn-primary"
-
-										id="btnHome" onclick="home();" style="margin-right: 10px;">Home</button>
-
-									<button type="button" class="btn btn-xs btn-primary"
-
-										id="btnBack" onclick="back();">Back</button>
-
-								</div>
 
 							</div>
 
@@ -1310,25 +1483,28 @@
 
 					<div class="col-sm-12 finuserapply">
 
-						<div class="card">
+						<form action="#" th:object="${AMLAccessRole}" method="post"
+							autocomplete="off" id="AMLAccessRole"
+							th:fragment="finuserapply">
 
-							<div class="card-header">
+							<div class="card">
 
-								<div class="float-left">
+								<div class="card-header" style="background-color: #386276; min-height: 40px;">
 
-									<b th:text="${menuname}"></b>
+									<div class="float-left">
+
+										<b th:text="${menuname}"></b>
+
+									</div>
+
+									<div class="btn-group nav-buttons float-right">
+										<button type="button" class="btn btn-xs btn-primary btns"
+											id="btnInq" onclick="list()">List</button>
+									</div>
 
 								</div>
 
-							</div>
-
-							<div class="card-body" style="margin-top: -48px;">
-
-								<form action="#" th:object="${AMLAccessRole}" method="post"
-
-									style="margin: 52px;" autocomplete="off" id="AMLAccessRole"
-
-									th:fragment="finuserapply">
+								<div class="card-body">
 
 									<input type="hidden" th:field="*{entry_user}" th:value="${AMLAccessRole.entry_user}" id="entry_user" />
 
@@ -1972,47 +2148,103 @@
 
 
 
-								</form>
+								</div>
 
+								<div class="card-footer text-center" style="height: 40px;">
 
+									<button type="button" class="btn btn-xs btn-primary"
+										id="btnHome" onclick="home();">Home</button>
+
+									<button th:if="${formmode}=='edit' OR ${formmode}=='add'"
+										type="button" class="btn btn-xs btn-primary"
+										form="AMLAccessRole" th:attr="data-formmode=${formmode}"
+										id="btnSubmit" onclick="submitform(this);">Submit</button>
+
+									<button th:if="${formmode}=='verify'" type="button"
+										class="btn btn-xs btn-primary" form="AMLAccessRole"
+										th:attr="data-formmode=${formmode},data-entry_user=${AMLAccessRole.entry_user},data-modify_user=${AMLAccessRole.modify_user}" id="btnSubmit"
+										onclick="submitform(this);">Verify</button>
+
+									<button type="button" class="btn btn-xs btn-primary"
+										id="btnBack" onclick="back();">Back</button>
+
+								</div>
+
+								<div class="audit-table"
+									th:if="${formmode}=='edit' OR ${formmode}=='verify' OR ${formmode}=='view'"
+									style="padding: 12px 20px; background-color: #dbdfe2; border-top: 1px solid #386276; margin: 0;">
+
+									<div class="row formline">
+										<label class="col-sm-2">Entry User</label>
+										<div class="col-sm-2">
+											<input type="text"
+												th:value="${AMLAccessRole?.entry_user}" id="entry_user_audit"
+												class="form-control form-control-sm" autocomplete="off" readonly />
+										</div>
+
+										<label class="col-sm-2">Modify User</label>
+										<div class="col-sm-2">
+											<input type="text" th:if="${formmode}=='verify' OR ${formmode}=='view'"
+												th:value="${AMLAccessRole?.modify_user}" id="modify_user_audit"
+												class="form-control form-control-sm" autocomplete="off" readonly />
+											<input type="text" th:if="${formmode}=='edit'"
+												th:value="${session.USERID}" id="modify_user_audit"
+												class="form-control form-control-sm" autocomplete="off" readonly />
+										</div>
+
+										<label class="col-sm-2">Verify User</label>
+										<div class="col-sm-2">
+											<input type="text" th:if="${formmode}=='edit' OR ${formmode}=='view'"
+												th:value="${AMLAccessRole?.auth_user}" id="verify_user_audit"
+												class="form-control form-control-sm" autocomplete="off" readonly />
+											<input type="text" th:if="${formmode}=='verify'"
+												th:value="${session.USERID}" id="verify_user_audit"
+												class="form-control form-control-sm" autocomplete="off" readonly />
+										</div>
+									</div>
+
+									<div class="row formline">
+										<label style="height: 2px;"></label>
+									</div>
+
+									<div class="row formline">
+										<label class="col-sm-2">Entry Time</label>
+										<div class="col-sm-2">
+											<input type="text"
+												th:value="${#dates.format(AMLAccessRole?.entry_time,'dd-MM-yyyy')}"
+												id="entry_date_audit" class="form-control form-control-sm" autocomplete="off"
+												readonly />
+										</div>
+
+										<label class="col-sm-2">Modify Time</label>
+										<div class="col-sm-2">
+											<input type="text" th:if="${formmode}=='verify' OR ${formmode}=='view'"
+												th:value="${#dates.format(AMLAccessRole?.modify_time,'dd-MM-yyyy')}"
+												id="modify_date_audit" class="form-control form-control-sm" autocomplete="off"
+												readonly />
+										<input type="text" th:if="${formmode}=='edit'"
+											th:value="${#dates.format(new java.util.Date(),'dd-MM-yyyy')}"
+											id="modify_date_audit" class="form-control form-control-sm" autocomplete="off"
+											readonly />
+									</div>
+
+									<label class="col-sm-2">Verify Time</label>
+									<div class="col-sm-2">
+										<input type="text" th:if="${formmode}=='edit' OR ${formmode}=='view'"
+											th:value="${#dates.format(AMLAccessRole?.auth_time,'dd-MM-yyyy')}"
+											id="verify_date_audit" class="form-control form-control-sm" autocomplete="off"
+											readonly />
+										<input type="text" th:if="${formmode}=='verify'"
+											th:value="${#dates.format(new java.util.Date(),'dd-MM-yyyy')}"
+											id="verify_date_audit" class="form-control form-control-sm" autocomplete="off"
+											readonly />
+									</div>
+								</div>
+							</div>
 
 							</div>
 
-							<div class="card-footer text-center"
-
-								style="height: 38px; margin-top: -59px;">
-
-								<button type="button" class="btn btn-xs btn-primary"
-
-									id="btnHome" style="margin-top: -12px; margin-right: 10px;" onclick="home();">Home</button>
-
-								<button th:if="${formmode}=='edit' OR ${formmode}=='add'"
-
-									type="button" class="btn btn-xs btn-primary"
-
-									form="AMLAccessRole" th:attr="data-formmode=${formmode}"
-
-									id="btnSubmit" style="margin-top: -12px; margin-right: 10px;"
-
-									onclick="submitform(this);">Submit</button>
-
-								<button th:if="${formmode}=='verify'" type="button"
-
-									class="btn btn-xs btn-primary" form="AMLAccessRole"
-
-									th:attr="data-formmode=${formmode},data-entry_user=${AMLAccessRole.entry_user},data-modify_user=${AMLAccessRole.modify_user}" id="btnSubmit"
-
-									style="margin-top: -12px; margin-right: 10px;" onclick="submitform(this);">Verify</button>
-
-								<button type="button" class="btn btn-xs btn-primary"
-
-									id="btnBack" style="margin-top: -12px;" onclick="back();">Back</button>
-
-
-
-							</div>
-
-						</div>
+						</form>
 
 					</div>
 

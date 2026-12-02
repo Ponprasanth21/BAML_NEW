@@ -7,7 +7,7 @@ CREATED ON	: 21-may-2020
 MODIFY ON   :
 PURPOSE		: 
  -->
-<html lang="en" >
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,21 +26,16 @@ PURPOSE		:
 <link rel="shortcut icon" th:href="@{/favicon.ico}" type="image/x-icon">
 <link rel="icon" th:href="@{/favicon.ico}" type="image/x-icon">
 
-
 <script src="/webjars/popper.js/1.14.7/umd/popper.min.js"
 	th:src="@{/webjars/popper.js/1.14.7/umd/popper.min.js}"></script>
 <script src="/webjars/jquery/3.4.1/jquery.min.js"
 	th:src="@{/webjars/jquery/3.4.1/jquery.min.js}"></script>
 <script src="/webjars/jquery-ui/1.12.1/jquery-ui.min.js"
 	th:src="@{/webjars/jquery-ui/1.12.1/jquery-ui.min.js}"></script>
-
 <script src="/webjars/jquery-form/4.2.2/jquery.form.min.js"
 	th:src="@{/webjars/jquery-form/4.2.2/jquery.form.min.js}"></script>
-
 <script src="/webjars/jquery-validation/1.19.0/jquery.validate.min.js"
 	th:src="@{/webjars/jquery-validation/1.19.0/jquery.validate.min.js}"></script>
-
-
 <script src="js/bootstrap411.js"></script>
 
 <style type="text/css">
@@ -48,170 +43,225 @@ PURPOSE		:
 	line-height: 0.5rem;
 }
 
-.dropdown-menu a:hover {
-	background-color: black;
+#iconacc1,
+#iconacc2 {
+	display: none;
 }
-.underline {
-	text-decoration: underline;
-	color: #08a6f1;
-	cursor: pointer;
+
+/* ==========================================
+   REFERENCE CODE MASTER THEME - CONTAINER & TABLE
+   ========================================== */
+
+.content-page {
+	margin-top: 5px;
 }
+
+.customcol {
+	padding-left: 0px !important;
+	padding-right: 0px !important;
+}
+
+/* Header styling */
+#modheadtitle {
+	background-color: #386276;
+	color: #ffffff;
+	min-height: 40px;
+	height: 50px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0.65rem 1.3rem !important;
+	border-radius: 5px 5px 0 0;
+	margin: 0 !important;
+	box-sizing: border-box;
+	border: 1px solid #386276;
+	border-bottom: none;
+}
+
+#modheadtitle b {
+	font-size: 15px;
+	font-weight: 600;
+	color: #ffffff;
+}
+
+.header-search-box {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.header-search-box label {
+	color: #ffffff;
+	font-size: 13px;
+	font-weight: 500;
+	margin: 0;
+	white-space: nowrap;
+}
+
+#rbsSearchInput {
+	width: 200px;
+	height: 28px;
+	padding: 2px 8px;
+	font-size: 12px;
+	background-color: #ffffff;
+	color: #333333;
+	border: 1px solid #ced4da;
+	border-radius: 3px;
+}
+
+/* Table container styling - zero gap to header and footer */
+.table-scroll-container {
+	max-height: calc(100vh - 200px);
+	min-height: 300px;
+	overflow-y: auto;
+	overflow-x: auto;
+	display: block;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 1px solid #386276;
+	border-top: none;
+	border-bottom: none;
+	background-color: #ffffff;
+}
+
+.table-scroll-container::-webkit-scrollbar {
+	width: 6px;
+	height: 6px;
+}
+.table-scroll-container::-webkit-scrollbar-track {
+	background: #f1f1f1;
+}
+.table-scroll-container::-webkit-scrollbar-thumb {
+	background: #a4b7c1;
+	border-radius: 3px;
+}
+.table-scroll-container::-webkit-scrollbar-thumb:hover {
+	background: #386276;
+}
+
+/* Table styling */
+#usertable {
+	width: 100%;
+	margin-bottom: 0 !important;
+	border-collapse: collapse;
+}
+
 #usertable thead th {
-    font-weight: 600 !important;
+	font-weight: 600 !important;
 	padding: 8px 9px;
 	font-size: 12px;
+	position: sticky !important;
+	top: 0 !important;
+	z-index: 10;
+	background-color: #e9ecef !important;
+	border-top: none;
 }
 
 /* White table background */
 #usertable,
 #usertable tbody td {
-    background-color: #ffffff !important;
+	background-color: #ffffff !important;
+	font-size: 12px;
+	padding: 6px 9px;
+	vertical-align: middle;
 }
 
 /* Keep hover effect subtle */
 #usertable tbody tr:hover td {
-    background-color: #f8f9fa !important;
+	background-color: #dce5ed !important;
 }
 
-/* Table row hover color */
-#usertable tbody tr:hover td {
-    background-color: #dce5ed !important;
+/* Report Code link styling */
+.underline {
+	text-decoration: underline;
+	color: #08a6f1;
+	cursor: pointer;
+	font-weight: 500;
 }
 
-.btn {
-	line-height: 0.5rem;
+.underline:hover {
+	color: #056b9c;
+	font-weight: 600;
+}
+
+/* Footer styling - zero gap to table */
+.footer-panel {
+	background-color: #386276;
+	padding: 5px;
+	width: 100%;
+	box-sizing: border-box;
+	margin: 0 !important;
+	border-radius: 0 0 5px 5px;
+	border: 1px solid #386276;
+	border-top: none;
+	clear: both;
+}
+
+.nav-buttons .btn {
+	height: 30px !important;
+	min-height: 30px !important;
+	line-height: 18px !important;
+	padding: 4px 12px !important;
+	font-size: 13px !important;
+	font-weight: 500;
+	border-radius: 3px;
+	box-sizing: border-box;
+	vertical-align: middle;
 }
 </style>
 
-<link rel="stylesheet"
-	href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
 <script th:inline="javascript">
 	/*<![CDATA[*/
-		
 		var reportlist = /*[[${reportlist}]]*/null;
 		var fromdate = /*[[${fromDate}]]*/null;
 		var todate = /*[[${toDate}]]*/null;
-	
-		function showReportName() {
-			
-			var fun = $('#function :selected').val();
-			var selectedIndex = $("#reportlist option:selected").index();
-			
-			var report = reportlist[selectedIndex - 1];
-			var reportname = report.reportid;
-			
-			$("#repname").val(report.reportname);
-			$("#repname").text(report.reportname);
 
-		};
-		
-		
-		
-		$(function(){
-			
-			$.validator.addMethod("valueNotEquals", function(value, element, arg){
-				  return arg !== value;
-				 }, "Please Select");
-			
-			 $("#reportform").validate({
-				 rules: {
-					 reportid: { valueNotEquals: "Select" }
-				 },
-				  messages: {
-					  reportid : { valueNotEquals: "Please Select a Report Id" }
-				  },
-				  submitHandler: function(form){
-					  var selectedIndex = $("#reportlist option:selected").index();
-					  var report = reportlist[selectedIndex - 1];
-					  
-					  var Callurl;
-					 
-						
-						var reportid=report.reportid;
-						
-						$("#reportform").attr('action', 'Reports/' + reportid +'?dtltype=report' +'&fromdate=' + fromdate + '&todate=' + todate);
-					  
-						Callurl =  './Reports/' + report.reportid + '/Precheck?fromdate=' + fromdate + '&todate=' + todate;
-						
-						$.ajax({
-							type : 'get',
-							url : Callurl,
-							success : function(data) {
-								if (data == 'success') {
-									form.submit();
-								} else {
-									$("#alertmsg").text(data);
-									$("#alert").modal("toggle");
-								}
-
-							}
-						});
-					  
-					  
-					  
-					  
-				  }
-				 
-			 })
-			 
-			
-		});
-		
-		function getReport(a){
-		
-			var fromdate =a.getAttribute("data-fromdate");
-			var todate =a.getAttribute("data-todate");
-		
-			var reportid = a.getAttribute("data-rptcode");
-			  var selectedIndex = $("#reportlist option:selected").index();
-			  var report = reportlist[selectedIndex - 1];
-			  
-			  var Callurl;
-			 
-			  var form = $('#reportform')[0];
-
-			    
-
-				
-				
-				$("#reportform").attr('action', 'Reports/' + reportid +'?dtltype=report' +'&fromdate=' + fromdate + '&todate=' + todate);
-			  
-				Callurl =  './Reports/' + reportid + '/Precheck?fromdate=' + fromdate + '&todate=' + todate;
-				
-				$.ajax({
-					type : 'get',
-					url : Callurl,
-					success : function(data) {
-						if (data == 'success') {
-							var type='RBS'
-							$("#reportform").attr('action', 'Reports/' + reportid +'?dtltype=report' +'&fromdate=' + fromdate + '&todate=' + todate + '&type=' +type);
-
-							form.submit();
-						} else {
-							$("#alertmsg").text(data);
-							$("#alert").modal("toggle");
-						}
-
-					}
+		$(document).ready(function() {
+			// Real-time table filter
+			$("#rbsSearchInput").on("keyup", function() {
+				var value = $(this).val().toLowerCase();
+				$("#CustomerInq tr").filter(function() {
+					$(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
 				});
-			  
-			  
-			  
-			  
-		  }
-		  function home() {
-		  		location.href = 'Dashboard';
-		  	}
-		  	function back() {
-		  		var formmode = $("#formmode1").val() || new URLSearchParams(window.location.search).get('formmode');
-		  		if (formmode && formmode !== "list") {
-		  			location.href = 'ReferenceCodeMaster?formmode=list';
-		  		} else {
-		  			location.href = 'Dashboard';
-		  		}
-		  	}
-	
+			});
+		});
 
+		function getReport(a) {
+			var rptFromDate = a.getAttribute("data-fromdate") || fromdate;
+			var rptToDate = a.getAttribute("data-todate") || todate;
+			var reportid = a.getAttribute("data-rptcode");
+			var form = $('#reportform')[0];
+
+			var Callurl = './Reports/' + reportid + '/Precheck?fromdate=' + rptFromDate + '&todate=' + rptToDate;
+
+			$.ajax({
+				type : 'get',
+				url : Callurl,
+				success : function(data) {
+					if (data == 'success') {
+						var type = 'RBS';
+						$("#reportform").attr('action', 'Reports/' + reportid + '?dtltype=report&fromdate=' + rptFromDate + '&todate=' + rptToDate + '&type=' + type);
+						form.submit();
+					} else {
+						$("#alertmsg").text(data);
+						$("#alert").modal("toggle");
+					}
+				},
+				error : function(xhr, status, error) {
+					var type = 'RBS';
+					$("#reportform").attr('action', 'Reports/' + reportid + '?dtltype=report&fromdate=' + rptFromDate + '&todate=' + rptToDate + '&type=' + type);
+					form.submit();
+				}
+			});
+		}
+
+		function home() {
+			location.href = 'Dashboard';
+		}
+
+		function back() {
+			window.history.back();
+		}
 	/*]]>*/
 </script>
 
@@ -220,99 +270,87 @@ PURPOSE		:
 <body>
 	<div th:insert="AStartheader :: header"></div>
 
-		<div class="content-page" style="margin-top: 5px;">
+	<div class="content-page">
 		<div class="content">
 			<div class="container-fluid">
-			<form class="form-horizontal" method="post" name="CriteriaForm"
-					id="reportform">
-				<div class="content">
-					<div class="row">
-						<div class="col-sm-12">
-							<div class="card-header " id="modheadtitle">
-								<b>RBS REPORTS</b>
-							</div>					
-							<div class="card-body" s>
-								<div style="height:200px; overflow-y: scroll; overflow-x: auto; display: block;">
-						<table class="table table-bordered  table-hover table-sm"
-								style="width: 100%" id="usertable">
-								<thead class="thead-light">
+				<form class="form-horizontal" method="post" name="CriteriaForm" id="reportform">
+					<div class="content">
+						<div class="row">
+							<div class="col-sm-12 customcol">
+								<!-- Header with Search Box matching Reference Code Master theme -->
+								<div class="card-header" id="modheadtitle">
+									<b>RBS REPORTS</b>
+									<div class="header-search-box">
+										<label for="rbsSearchInput">Search:</label>
+										<input type="text" id="rbsSearchInput" class="form-control form-control-sm"
+											placeholder="Search..." autocomplete="off" />
+									</div>
+								</div>
 
-									<tr>
-										<!-- <th></th> -->
-										<th style="width: 7%;">Report Code</th>
-										<th style="width: 47%;">Report Name</th>
-										<th style="width: 9%;">Start Date</th>
-										<th style="width: 9%;">End Date</th>
-										<th style="width: 10%;">Report Type</th>
-										<th style="width: 8%;">Detail Flag</th>
-										<th style="width: 10%;">Status</th>
+								<!-- Table Container directly attached to header (no card-body padding) -->
+								<div class="table-scroll-container">
+									<table class="table table-bordered table-hover table-sm" id="usertable">
+										<thead class="thead-light">
+											<tr>
+												<th style="width: 10%;">Report Code</th>
+												<th style="width: 44%;">Report Name</th>
+												<th style="width: 10%;">Start Date</th>
+												<th style="width: 10%;">End Date</th>
+												<th style="width: 10%;">Report Type</th>
+												<th style="width: 8%;">Detail Flag</th>
+												<th style="width: 8%;">Status</th>
+											</tr>
+										</thead>
+										<tbody id="CustomerInq">
+											<tr th:if="${reportlist == null or #lists.isEmpty(reportlist)}">
+												<td colspan="7" style="text-align: center; color: red">No Data Found</td>
+											</tr>
+											<tr th:each="userProfile : ${reportlist}"
+												th:attr="data-cust_id=${userProfile.srl_no}"
+												th:id="${userProfile.srl_no}" class="userlist">
 
+												<td class="underline" onclick="getReport(this);"
+													th:attr="data-rptcode=${userProfile.rpt_code},data-fromdate=${#dates.format(userProfile.cur_qtr_start_date, 'dd/MM/yyyy')},data-todate=${#dates.format(userProfile.cur_qtr_end_date, 'dd/MM/yyyy')}"
+													th:text="${userProfile.rpt_code}"></td>
 
-									</tr>
-								</thead>
-								<tbody id="CustomerInq">
-									<tr th:if="${COUNT} == '0'">
-										<td colspan="9" style="text-align: center; color: red">No
-											Data Found</td>
-									</tr>
-									<tr th:each="userProfile : ${reportlist}"
-										th:attr="data-cust_id=${userProfile.srl_no}"
-										th:id="${userProfile.srl_no}" class="userlist">
+												<td th:text="${userProfile.rpt_description}"></td>
+												<td th:text="${#dates.format(userProfile.cur_qtr_start_date, 'dd/MM/yyyy')}"></td>
+												<td th:text="${#dates.format(userProfile.cur_qtr_end_date, 'dd/MM/yyyy')}"></td>
+												<td th:text="${userProfile.rpt_type}"></td>
+												<td th:text="${userProfile.det_flg}"></td>
+												<td th:text="${userProfile.rpt_status}"></td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
 
+								<!-- Footer Panel directly attached to table (zero gap) -->
+								<div class="text-center footer-panel">
+									<div class="btn-group nav-buttons">
+										<button type="button"
+												class="btn btn-xs btn-primary"
+												id="btnHome"
+												onclick="home()"
+												style="margin-right: 10px;">Home</button>
 
+										<button type="button"
+												class="btn btn-xs btn-primary"
+												id="btnBack"
+												onclick="back()">Back</button>
+									</div>
+								</div>
 
-										<td class="underline" onclick="getReport(this);"
-											th:attr="data-rptcode=${userProfile.rpt_code},data-fromdate=${#dates.format(userProfile.cur_qtr_start_date, 'dd/MM/yyyy')},data-todate=${#dates.format(userProfile.cur_qtr_end_date, 'dd/MM/yyyy')}"
-											th:text="${userProfile.rpt_code}"></td>
-
-										<td th:text="${userProfile.rpt_description}"></td>
-										<td th:text="${#dates.format(userProfile.cur_qtr_start_date, 'dd/MM/yyyy')}"></td>
-										<td th:text="${#dates.format(userProfile.cur_qtr_end_date, 'dd/MM/yyyy')}"></td>
-										<td th:text="${userProfile.rpt_type}"></td>
-										<td th:text="${userProfile.det_flg}"></td>
-										<td th:text="${userProfile.rpt_status}"></td>
-
-									</tr>
-								</tbody>
-							</table>
 							</div>
-
-						
-
-						</div>
-
-						<div class="col-sm-12 ">
-						<div class="text-center"
-						     style="background-color: #386276;
-						            padding: 5px;
-						            width: 100%;
-						            box-sizing: border-box;
-						            margin: 0;">
-						    <div class="btn-group nav-buttons">
-						        <button type="button"
-						                class="btn btn-xs btn-primary"
-						                id="btnHome"
-						                onclick="home()"
-						                style="margin-right: 10px;">Home</button>
-
-						        <button type="button"
-						                class="btn btn-xs btn-primary"
-						                id="btnBack"
-						                onclick="back()">Back</button>
-						    </div>
-						</div>
 						</div>
 					</div>
+				</form>
 			</div>
-		</div></form>
+		</div>
 	</div>
-</div>
-</div>
 
 	<!--------------------------------------------------------------- Modal for alert messages-------------------------------->
 	<div class="modal fade" id="alert">
-		<div
-			class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+		<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
 			<div class="modal-content">
 				<div class="modal-body" style="text-align: center">
 					<p id="alertmsg"></p>
@@ -321,7 +359,5 @@ PURPOSE		:
 			</div>
 		</div>
 	</div>
-	<!--------------------------------------------------------------- Modal for alert messages-------------------------------->
-	<!--------------------------------------------------------------- Modal for alert messages-------------------------------->
 </body>
 </html>

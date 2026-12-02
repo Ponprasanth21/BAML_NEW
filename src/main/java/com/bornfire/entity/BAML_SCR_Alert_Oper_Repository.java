@@ -32,14 +32,14 @@ public interface BAML_SCR_Alert_Oper_Repository extends JpaRepository<BAML_SCR_A
 	List<BAML_SCR_Alert_Oper_Entity> findAllAlerts();
 	
 	@Query(value = "select c.\"CIF_ID\",c.\"CUST_ID\",a.\"ACID\",a.\"FORACID\",a.\"ACCT_NAME\",a.\"ACCT_OPN_DATE\",a.\"SANCT_LIM\" from \"AML\".\"BAML_CUST_MAST_TABLE\" c, \"AML\".\"BAML_ACCT_MAST_TABLE\" a " + 
-			"where c.\"CUST_ID\"=a.\"CUST_ID\" and trim(a.\"ACCT_CLS_FLG\")='N' and (?1 is null or ?1 = '' or a.\"SCHM_CODE\"=?1) and (?2 is null or ?2 = '' or a.\"GL_SUB_HEAD_CODE\"=?2) and (?3 is null or a.\"ACCT_OPN_DATE\"=?3)", nativeQuery = true)
+			"where c.\"CUST_ID\"=a.\"CUST_ID\" and trim(a.\"ACCT_CLS_FLG\")='N' and (cast(?1 as varchar) is null or cast(?1 as varchar) = '' or a.\"SCHM_CODE\"=cast(?1 as varchar)) and (cast(?2 as varchar) is null or cast(?2 as varchar) = '' or a.\"GL_SUB_HEAD_CODE\"=cast(?2 as varchar)) and (cast(?3 as date) is null or a.\"ACCT_OPN_DATE\"=cast(?3 as date))", nativeQuery = true)
 	List<Object[]> findAllCustIdforLoans(String schm_code,String glsubheadcode,Date endDate);
 	
-	@Query(value = "select sum(a.\"SANCT_LIM\"), a.\"FORACID\" from \"AML\".\"BAML_ACCT_MAST_TABLE\" a where trim(a.\"ACCT_CLS_FLG\")='N' and a.\"CUST_ID\"=?1 group by a.\"FORACID\" having (?2 is null or sum(a.\"SANCT_LIM\") >= ?2)", nativeQuery = true)
+	@Query(value = "select sum(a.\"SANCT_LIM\"), a.\"FORACID\" from \"AML\".\"BAML_ACCT_MAST_TABLE\" a where trim(a.\"ACCT_CLS_FLG\")='N' and a.\"CUST_ID\"=cast(?1 as varchar) group by a.\"FORACID\" having (cast(?2 as numeric) is null or sum(a.\"SANCT_LIM\") >= cast(?2 as numeric))", nativeQuery = true)
 	List<Object[]> findAllCustIdforLoansLimit(String custid,BigDecimal ceiling );
 	
 	@Query(value = "select c.\"CIF_ID\",c.\"CUST_ID\",a.\"ACID\",a.\"FORACID\",a.\"ACCT_NAME\",a.\"ACCT_OPN_DATE\",a.\"SANCT_LIM\" from \"AML\".\"BAML_CUST_MAST_TABLE\" c, \"AML\".\"BAML_ACCT_MAST_TABLE\" a " + 
-			"where c.\"CUST_ID\"=a.\"CUST_ID\" and trim(a.\"ACCT_CLS_FLG\")='N' and (?1 is null or ?1 = '' or a.\"SCHM_CODE\"=?1) and (?2 is null or ?2 = '' or a.\"GL_SUB_HEAD_CODE\"=?2) and (?3 is null or a.\"ACCT_OPN_DATE\"=?3) and (?4 is null or ?4 = '' or c.\"OCCUPATION\" =?4)", nativeQuery = true)
+			"where c.\"CUST_ID\"=a.\"CUST_ID\" and trim(a.\"ACCT_CLS_FLG\")='N' and (cast(?1 as varchar) is null or cast(?1 as varchar) = '' or a.\"SCHM_CODE\"=cast(?1 as varchar)) and (cast(?2 as varchar) is null or cast(?2 as varchar) = '' or a.\"GL_SUB_HEAD_CODE\"=cast(?2 as varchar)) and (cast(?3 as date) is null or a.\"ACCT_OPN_DATE\"=cast(?3 as date)) and (cast(?4 as varchar) is null or cast(?4 as varchar) = '' or c.\"OCCUPATION\" = cast(?4 as varchar))", nativeQuery = true)
 	List<Object[]> findAllCustIdforLoansCustType(String schm_code,String glsubheadcode,Date endDate,String occupation);
 
 	@Query(value = "select c.\"CIF_ID\",c.\"CUST_ID\",a.\"ACID\",a.\"FORACID\",a.\"ACCT_NAME\",a.\"ACCT_OPN_DATE\",a.\"SANCT_LIM\",a.\"ACCT_CLS_FLG\" " + 

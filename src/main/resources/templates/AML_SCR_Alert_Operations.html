@@ -96,31 +96,74 @@ PURPOSE		:
 		border-radius: 0;
 		transition: background 0.20s linear;
 	}
-	#usertable thead th {
-	    font-weight: 600 !important;
+	#usertable thead th,
+	#usertable12 thead th {
+		font-weight: 600 !important;
 		padding: 8px 9px;
 		font-size: 12px;
 	}
 
-	/* White table background */
-	#usertable,
-	#usertable tbody td {
-	    background-color: #ffffff !important;
+	.table .thead-light th {
+		position: sticky !important;
+		top: 0 !important;
+		z-index: 10 !important;
 	}
 
-	/* Keep hover effect subtle */
-	#usertable tbody tr:hover td {
-	    background-color: #f8f9fa !important;
+	/* White table background */
+	#usertable,
+	#usertable tbody td,
+	#usertable12,
+	#usertable12 tbody td {
+		background-color: #ffffff !important;
 	}
 
 	/* Table row hover color */
-	#usertable tbody tr:hover td {
-	    background-color: #dce5ed !important;
+	#usertable tbody tr:hover td,
+	#usertable12 tbody tr:hover td {
+		background-color: #dce5ed !important;
 	}
 
 	.btn {
 		line-height: 0.5rem;
 	}
+	
+	
+	
+	
+	
+	
+	
+	/*
+
+	
+	 Reduce unnecessary bottom page space 
+	html, body {
+	    margin-bottom: 0 !important;
+	    padding-bottom: 0 !important;
+	}
+
+	.content-page {
+	    padding-bottom: 0 !important;
+	    margin-bottom: 0 !important;
+	}
+
+	.content-page .content {
+	    padding-bottom: 0 !important;
+	    margin-bottom: 0 !important;
+	}
+
+	.content-page .container-fluid {
+	    padding-bottom: 0 !important;
+	    margin-bottom: 0 !important;
+	}
+
+	.content-page .card {
+	    margin-bottom: 0 !important;
+	}
+
+	.content-page .card-body {
+	    padding-bottom: 5px !important;
+	}*/
 </style>
 <script type="text/javascript">
 
@@ -655,21 +698,21 @@ PURPOSE		:
 							<div class="row formline">
 								<button
 									th:if="${formmode}=='Cust_list' OR ${formmode}=='Loan_list' OR ${formmode}=='Opr_list' "
-									type="button" class="btn btn-primary" style="border: 2px solid black; width: 33%;"
+									type="button" class="btn btn-primary" style="border: 2px solid black; width: 33.333%;"
 									id="btnCustType" onclick="CustType();"
 									th:disabled="${formmode}=='Cust_list'">Customer
 									Type And Limits</button>
 
 								<button
 									th:if="${formmode}=='Cust_list' OR ${formmode}=='Loan_list' OR ${formmode}=='Opr_list' "
-									type="button" class="btn btn-primary " style="border: 2px solid black; width: 33%;"
+									type="button" class="btn btn-primary " style="border: 2px solid black; width: 33.333%;"
 									id="btnSchemeType" onclick="SchemeType();"
 									th:disabled="${formmode}=='Loan_list'">Loan
 									Schemes And Limits</button>
 
 								<button
 									th:if="${formmode}=='Cust_list' OR ${formmode}=='Loan_list' OR ${formmode}=='Opr_list' "
-									type="button" class="btn btn-primary " style="border: 2px solid black; width: 33%;"
+									type="button" class="btn btn-primary " style="border: 2px solid black; width: 33.333%;"
 									id="btnOperation" onclick="Operation();"
 									th:disabled="${formmode}=='Opr_list'">Operations
 									Parameter</button>
@@ -680,250 +723,203 @@ PURPOSE		:
 							<!-- ***********************Individual Tab*************************************** -->
 							<div th:if="${formmode}=='Cust_list' OR ${formmode}=='datefilterCust'"
 								class="container content">
-								<div class="row" style="width: 100%;">
-									<div class="col-sm-12" style="width: 100%;">
-										<div class="card" style="width: 100%;">
-											<div class="card-header " id="modheadtitle"
-												style="height: 50px; width: 100%;">
+								<div class="row">
+									<div class="col-sm-12">
+										<div class="card">
+											<div class="card-header" id="modheadtitle"
+												style="height: 50px;">
 												<b th:text="${menuname}"></b>
-
-
 											</div>
 
-											<div class="container content">
-												<div class="row">
-													<div class="col-sm-12 ">
-														<form action="#" th:object="${TransMonitoring}" method="POST"
-															autocomplete="off" id="TransMonitoring">
-															<div class="card">
-																<div class="card-body">
-																	<div class="row formline">
-
-																		<div class="col-sm-2">
-																			<label for="srl_no">From Date</label>
-																		</div>
-																		<div class="col-sm-3"
-																			th:if="${formmode}=='Cust_list'">
-																			<input type="text" id="FromdateCust"
-																				th:value="${FromdateCust}"
-																				class="form-control form-control-sm"
-																				name="cust_id" autocomplete="off" />
-																		</div>
-
-
-
-																		<label class="col-sm-2">To Date</label>
-																		<div class="col-sm-3">
-																			<input type="text" id="TodateCust"
-																				name="cust_name"
-																				th:value="${TodateCust}"
-																				class="form-control form-control-sm"
-																				autocomplete="false" required />
-																		</div>
-																		<i class="fa fa-arrow-circle-right"
-																			style="font-size: 38px; color: #080876; float: right;"
-																			onclick="getcust();"></i>
-																		<label></label>
-																		<div class="col-sm-1"></div>
-
-																	</div>
-
-																	<label></label>
-
-																</div>
-																<label></label>
-
-															</div>
-														</form>
-													</div>
-												</div>
-											</div>
-
-
-											<div class="container content">
-												<div class="row">
-													<div class="col-sm-12">
-
-														<div class="table-responsive">
-															<!-- <table class="table table-bordered  table-hover table-sm"
-																style="overflow-x: scroll; overflow-y: hidden; width: 180%"
-																id="usertable"> -->
-																<div style="height: 350px; overflow-y: scroll; overflow-x: auto; display: block;">
-															<table class="table table-bordered  table-hover table-sm"
-																style="overflow-x: scroll; overflow-y: hidden; width: 140%"
-																id="usertable">
-																<thead class="thead-light">
-																	<thead class="thead-light">
-
-																		<tr>
-																			<th>Tran Date</th>
-																			<th>Tran ID</th>
-																			<th>Tran Type</th>
-																			<th style=" width: 7%;">Sub Type</th>
-																			<th>Part Tran Type</th>
-																			<th>Currency</th>
-																			<th>Amount</th>
-																			<th>Customer ID</th>
-																			<th>Account No</th>
-																			<th style=" width: 10%;">Account Name</th>
-																			<th style=" width: 12%;">Tran Particular
-																			</th>
-																			<th>Rule</th>
-
-																			<th>Verification</th>
-																			<th>Select</th>
-
-
-
-																		</tr>
-																	</thead>
-																<tbody id="CustomerInq">
-																	<tr
-																		th:if="${MonitoringParameterList.totalPages} == '0'">
-																		<td colspan="15"
-																			style="text-align: left; color: red">No
-																			record available for this Account</td>
-																	</tr>
-																	<tr th:each="alert: ${MonitoringParameterList.content}"
-																		th:attr="data-tran_id=${alert.AML_TRAN_REF_NO}"
-																		th:id="${alert.AML_TRAN_REF_NO}"
-																		class="userlist">
-
-																		<td
-																			th:text="${#dates.format(alert.TRAN_DATE,'dd-MM-yyyy')}">
-																			CHENNAI</td>
-
-
-																		<td th:text="${alert.TRAN_ID}"></td>
-																		<th:block th:switch="${alert.TRAN_TYPE}">
-																			<td th:case="'C'">Cash</td>
-																			<td th:case="'T'">Transfer</td>
-																		</th:block>
-
-																		<th:block th:switch="${alert.TRAN_SUB_TYPE}">
-																			<td th:case="'NR'">Normal Receipt</td>
-																			<td th:case="'NP'">Normal Payment</td>
-																			<td th:case="'IP'">Interest Paid</td>
-																			<td th:case="'I'">Inward</td>
-																			<td th:case="'CI'">Customer Induced</td>
-																			<td th:case="'BI'">Bank Induced</td>
-																			<td th:case="'IC'">Interest Collected</td>
-																			<td th:case="'BS'">Customer Induced</td>
-																			<td th:case="'SC'">Service Charge</td>
-																		</th:block>
-
-																		<th:block th:switch="${alert.PART_TRAN_TYPE}">
-																			<td th:case="'D'">Debit</td>
-																			<td th:case="'C'">Credit</td>
-																		</th:block>
-
-
-																		<td th:text="${alert.TRAN_CRNCY_CODE}"></td>
-																		<td
-																			th:text="${#numbers.formatDecimal(alert.TRAN_AMT 	,1,'COMMA',2,'POINT')}">
-																		</td>
-																		<td th:text="${alert.CUST_ID}" class="underline"
-																			th:attr="data-uniqueidnumber=${alert.CUST_ID}"
-																			onclick="open_newWind(this);"></td>
-																		<td th:text="${alert.FORACID}"></td>
-																		<td th:text="${alert.ACCT_NAME}"></td>
-																		<td th:text="${alert.TRAN_PARTICULAR}"></td>
-																		<td th:text="${alert.RULE_REF}"></td>
-
-																		<th:block th:switch="${alert.ENTITY_FLAG}">
-																			<td th:case="'Y'" style="color: green;">
-																				Verified</td>
-																			<td th:case="'N'" style="color: red;">
-																				UnVerified</td>
-																		</th:block>
-																		<td>
-																			<div class="dropdown">
-																				<button
-																					class="btn btn-secondary dropdown-toggle"
-																					type="button"
-																					id="dropdownMenuButton"
-																					style="line-height: 0.7; font-size: 11px; color: #3a4550; background: #e3e3e4;"
-																					data-toggle="dropdown"
-																					aria-haspopup="true"
-																					aria-expanded="false">Action</button>
-																				<div class="dropdown-menu"
-																					aria-labelledby="dropdownMenuButton"
-																					style="background-color: #e3e3e4; color: #3a4550;">
-
-																					<a th:attr="data-tran_id=${alert.AML_TRAN_REF_NO}"
-																						class="dropdown-item"
-																						title="Inquiry"
-																						style="cursor: pointer; height: 20px; color: #12161b; background: #e3e3e4; height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
-																						onclick="view_btn_submit_cust(this)"
-																						id="view_btn">Inquiry
-																					</a>
-																					<div class="dropdown-divider"></div>
-																					<a th:attr="data-tran_id=${alert.AML_TRAN_REF_NO}"
-																						class="dropdown-item"
-																						title="Modify"
-																						style="cursor: pointer; height: 20px; color: #12161b; background: #e3e3e4; height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
-																						id="edit_value"
-																						onclick="edit_btn_submit_cust(this)">Modify</a>
-
-																					<!-- <a th:attr="frmode=add"
-														class="dropdown-item" style="cursor: pointer;"
-														id="edit_value" onclick="'alert_add(this)'">Add</a> -->
-
-
-																					<!-- <a th:attr="data-tran_id=${alert.tran_id}"
-														class="dropdown-item" title="Delete"
-														style="cursor: pointer; height: 20px; color: #12161b; background: #e3e3e4;height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
-														onclick="delete_btn_submit(this)" id="delete_value">Delete</a> -->
-																					<div class="dropdown-divider"
-																						th:if="${alert.ENTITY_FLAG}=='N'">
-																					</div>
-																					<a th:if="${alert.ENTITY_FLAG}=='N'"
-																						th:attr="data-tran_id=${alert.AML_TRAN_REF_NO}"
-																						class="dropdown-item"
-																						title="Verify"
-																						style="cursor: pointer; height: 20px; color: #12161b; background: #e3e3e4; height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
-																						id="verify_value"
-																						onclick="alert_verify_cust(this)">Verify</a>
-
-
-
-																				</div>
-																			</div>
-																		</td>
-
-
-																	</tr>
-																</tbody>
-															</table>
-                                                          </div>
-
-
-
+											<div class="card-body">
+												<form action="#" th:object="${TransMonitoring}" method="POST"
+													autocomplete="off" id="TransMonitoring">
+													<div class="row formline">
+														<div class="col-sm-2">
+															<label for="srl_no">From Date</label>
+														</div>
+														<div class="col-sm-3"
+															th:if="${formmode}=='Cust_list'">
+															<input type="text" id="FromdateCust"
+																th:value="${FromdateCust}"
+																class="form-control form-control-sm"
+																name="cust_id" autocomplete="off" />
 														</div>
 
+														<label class="col-sm-2">To Date</label>
+														<div class="col-sm-3">
+															<input type="text" id="TodateCust"
+																name="cust_name"
+																th:value="${TodateCust}"
+																class="form-control form-control-sm"
+																autocomplete="false" required />
+														</div>
+														<i class="fa fa-arrow-circle-right"
+															style="font-size: 38px; color: #080876; float: right; cursor: pointer;"
+															onclick="getcust();"></i>
+														<div class="col-sm-1"></div>
 													</div>
+												</form>
+											</div>
 
-												</div>
-												<div class="float-right"
-													th:if="${MonitoringParameterList.totalPages} gt 1">
-													<a href="#"><i class="fas fa-caret-left fa-2x"
-															th:onclick="|getUserlist('prevpage',${MonitoringParameterList.number},${MonitoringParameterList.totalPages});|"></i></a>
-													<input type="text" id="pageno" style="width: 30px"
-														th:value="${MonitoringParameterList.number+1}"
-														th:onchange="|getUserlist('givenpage',${MonitoringParameterList.number},${MonitoringParameterList.totalPages});|"></input>
-													of <font th:text="${MonitoringParameterList.totalPages}"></font>
-													<a href="#"><i class="fas fa-caret-right fa-2x"
-															th:onclick="|getUserlist('nextpage',${MonitoringParameterList.number},${MonitoringParameterList.totalPages});|"></i></a>
+											<div style="height: 280px; overflow-y: scroll; overflow-x: auto; display: block;">
+												<table class="table  table-bordered  table-hover table-sm"
+																																				id="usertable" style="width: 100%; margin-bottom: 0; ">
+																																				<thead class="thead-light">
+															<tr>
+																<th>Tran Date</th>
+																<th>Tran ID</th>
+																<th>Tran Type</th>
+																<th style=" width: 7%;">Sub Type</th>
+																<th>Part Tran Type</th>
+																<th>Currency</th>
+																<th>Amount</th>
+																<th>Customer ID</th>
+																<th>Account No</th>
+																<th style=" width: 10%;">Account Name</th>
+																<th style=" width: 12%;">Tran Particular</th>
+																<th>Rule</th>
+																<th>Verification</th>
+																<th>Select</th>
+															</tr>
+														</thead>
+														<tbody id="CustomerInq">
+															<tr
+																th:if="${MonitoringParameterList.totalPages} == '0'">
+																<td colspan="15"
+																	style="text-align: left; color: red">No
+																	record available for this Account</td>
+															</tr>
+															<tr th:each="alert: ${MonitoringParameterList.content}"
+																th:attr="data-tran_id=${alert.AML_TRAN_REF_NO}"
+																th:id="${alert.AML_TRAN_REF_NO}"
+																class="userlist">
+
+																<td
+																	th:text="${#dates.format(alert.TRAN_DATE,'dd-MM-yyyy')}">
+																	CHENNAI</td>
+
+																<td th:text="${alert.TRAN_ID}"></td>
+																<th:block th:switch="${alert.TRAN_TYPE}">
+																	<td th:case="'C'">Cash</td>
+																	<td th:case="'T'">Transfer</td>
+																</th:block>
+
+																<th:block th:switch="${alert.TRAN_SUB_TYPE}">
+																	<td th:case="'NR'">Normal Receipt</td>
+																	<td th:case="'NP'">Normal Payment</td>
+																	<td th:case="'IP'">Interest Paid</td>
+																	<td th:case="'I'">Inward</td>
+																	<td th:case="'CI'">Customer Induced</td>
+																	<td th:case="'BI'">Bank Induced</td>
+																	<td th:case="'IC'">Interest Collected</td>
+																	<td th:case="'BS'">Customer Induced</td>
+																	<td th:case="'SC'">Service Charge</td>
+																</th:block>
+
+																<th:block th:switch="${alert.PART_TRAN_TYPE}">
+																	<td th:case="'D'">Debit</td>
+																	<td th:case="'C'">Credit</td>
+																</th:block>
+
+																<td th:text="${alert.TRAN_CRNCY_CODE}"></td>
+																<td
+																	th:text="${#numbers.formatDecimal(alert.TRAN_AMT 	,1,'COMMA',2,'POINT')}">
+																</td>
+																<td th:text="${alert.CUST_ID}" class="underline"
+																	th:attr="data-uniqueidnumber=${alert.CUST_ID}"
+																	onclick="open_newWind(this);"></td>
+																<td th:text="${alert.FORACID}"></td>
+																<td th:text="${alert.ACCT_NAME}"></td>
+																<td th:text="${alert.TRAN_PARTICULAR}"></td>
+																<td th:text="${alert.RULE_REF}"></td>
+
+																<th:block th:switch="${alert.ENTITY_FLAG}">
+																	<td th:case="'Y'" style="color: green;">
+																		Verified</td>
+																	<td th:case="'N'" style="color: red;">
+																		UnVerified</td>
+																</th:block>
+																<td>
+																	<div class="dropdown">
+																		<button
+																			class="btn btn-secondary dropdown-toggle"
+																			type="button"
+																			id="dropdownMenuButton"
+																			style="line-height: 0.7; font-size: 11px; color: #3a4550; background: #e3e3e4;"
+																			data-toggle="dropdown"
+																			aria-haspopup="true"
+																			aria-expanded="false">Action</button>
+																		<div class="dropdown-menu"
+																			aria-labelledby="dropdownMenuButton"
+																			style="background-color: #e3e3e4; color: #3a4550;">
+
+																			<a th:attr="data-tran_id=${alert.AML_TRAN_REF_NO}"
+																				class="dropdown-item"
+																				title="Inquiry"
+																				style="cursor: pointer; height: 20px; color: #12161b; background: #e3e3e4; height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
+																				onclick="view_btn_submit_cust(this)"
+																				id="view_btn">Inquiry
+																			</a>
+																			<div class="dropdown-divider"></div>
+																			<a th:attr="data-tran_id=${alert.AML_TRAN_REF_NO}"
+																				class="dropdown-item"
+																				title="Modify"
+																				style="cursor: pointer; height: 20px; color: #12161b; background: #e3e3e4; height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
+																				id="edit_value"
+																				onclick="edit_btn_submit_cust(this)">Modify</a>
+
+																			<div class="dropdown-divider"
+																				th:if="${alert.ENTITY_FLAG}=='N'">
+																			</div>
+																			<a th:if="${alert.ENTITY_FLAG}=='N'"
+																				th:attr="data-tran_id=${alert.AML_TRAN_REF_NO}"
+																				class="dropdown-item"
+																				title="Verify"
+																				style="cursor: pointer; height: 20px; color: #12161b; background: #e3e3e4; height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
+																				id="verify_value"
+																				onclick="alert_verify_cust(this)">Verify</a>
+
+																		</div>
+																	</div>
+																</td>
+
+															</tr>
+														</tbody>
+													</table>
 												</div>
 											</div>
+										<div class="float-right"
+											th:if="${MonitoringParameterList.totalPages} gt 1" style="margin-top: 5px; margin-bottom: 5px;">
+											<a href="#"><i class="fas fa-caret-left fa-2x"
+													th:onclick="|getUserlist('prevpage',${MonitoringParameterList.number},${MonitoringParameterList.totalPages});|"></i></a>
+											<input type="text" id="pageno" style="width: 30px"
+												th:value="${MonitoringParameterList.number+1}"
+												th:onchange="|getUserlist('givenpage',${MonitoringParameterList.number},${MonitoringParameterList.totalPages});|"></input>
+											of <font th:text="${MonitoringParameterList.totalPages}"></font>
+											<a href="#"><i class="fas fa-caret-right fa-2x"
+													th:onclick="|getUserlist('nextpage',${MonitoringParameterList.number},${MonitoringParameterList.totalPages});|"></i></a>
 										</div>
+										<div class="clearfix"></div>
+										<div class="text-center"
+											style="background-color: #386276;
+													padding: 5px;
+													width: 100%;
+													box-sizing: border-box;
+													margin: 0;">
+											<div class="btn-group nav-buttons">
+												<button type="button"
+														class="btn btn-xs btn-primary"
+														id="btnHome"
+														onclick="home()"
+														style="margin-right: 10px;">Home</button>
 
-
-
-
-
-
-
+												<button type="button"
+														class="btn btn-xs btn-primary"
+														id="btnBack"
+														onclick="back()">Back</button>
+											</div>
+										</div>
 									</div>
 								</div>
 
@@ -1973,242 +1969,193 @@ PURPOSE		:
 
 						<div th:if="${formmode}=='Loan_list' OR ${formmode}=='datefilterLoan'"
 							class="container content">
-							<div class="row" style="width: 100%;">
-								<div class="col-sm-12" style="width: 100%;">
-									<div class="card" style="width: 100%;">
-										<div class="card-header " id="modheadtitle" style="height: 50px; width: 100%;">
+							<div class="row">
+								<div class="col-sm-12">
+									<div class="card">
+										<div class="card-header" id="modheadtitle" style="height: 50px;">
 											<b th:text="${menuname}"></b>
-
-
 										</div>
 
-										<div class="container content">
-											<div class="row">
-												<div class="col-sm-12 ">
-													<form action="#" th:object="${TransMonitoring}" method="POST"
-														autocomplete="off" id="TransMonitoring">
-														<div class="card">
-															<div class="card-body">
-
-
-																<div class="row formline">
-
-																	<div class="col-sm-2">
-																		<label for="srl_no">Start Date</label>
-																	</div>
-																	<div class="col-sm-3">
-																		<input type="text" id="FromdateLoan"
-																			th:value="${FromdateLoan}"
-																			class="form-control form-control-sm"
-																			name="cust_id" autocomplete="off" />
-																	</div>
-
-
-
-																	<label class="col-sm-2">End Date</label>
-																	<div class="col-sm-3">
-																		<input type="text" id="TodateLoan"
-																			name="cust_name" th:value="${TodateLoan}"
-																			class="form-control form-control-sm"
-																			autocomplete="false" required />
-																	</div>
-																	<i class="fa fa-arrow-circle-right"
-																		style="font-size: 38px; color: #080876; float: right;"
-																		onclick="getloan();"></i>
-																	<label></label>
-																	<div class="col-sm-1"></div>
-
-																</div>
-
-															</div>
-															<label></label>
-
-
-														</div>
-													</form>
-												</div>
-											</div>
-										</div>
-
-
-
-
-
-
-
-
-
-
-										<div class="container content">
-											<div class="row">
-												<div class="col-sm-12">
-
-													<div class="table-responsive">
-
-														<div style="height: 350px; overflow-y: scroll; overflow-x: auto; display: block;">
-														<table class="table table-bordered  table-hover table-sm"
-															style="overflow-x: scroll; overflow-y: hidden; width: 140%"
-															id="usertable">
-															<thead class="thead-light">
-																<thead class="thead-light">
-
-																	<tr>
-																		<th>Tran Date</th>
-																		<th>Tran Id</th>
-																		<th>Tran Type</th>
-																		<th style=" width: 7%;">Sub Type</th>
-																		<th>Part Tran</th>
-																		<th>Currency</th>
-																		<th>Amount</th>
-																		<th>Customer ID</th>
-																		<th>Account No</th>
-																		<th style=" width: 10%;">Account Name</th>
-																		<th style=" width: 12%;">Tran Particular</th>
-																		<th>Rule</th>
-
-																		<th>Verification</th>
-																		<th>Select</th>
-
-
-
-																	</tr>
-																</thead>
-															<tbody id="CustomerInq">
-																<tr
-																	th:if="${MonitoringParameterList.totalPages} == '0'">
-																	<td colspan="15"
-																		style="text-align: left; color: red">No
-																		record available for this Account</td>
-																</tr>
-																<tr th:each="alert: ${MonitoringParameterList.content}"
-																	th:attr="data-tran_id=${alert.AML_TRAN_REF_NO}"
-																	th:id="${alert.AML_TRAN_REF_NO}" class="userlist">
-
-																	<td
-																		th:text="${#dates.format(alert.TRAN_DATE,'dd-MM-yyyy')}">
-																		CHENNAI</td>
-
-
-																	<td th:text="${alert.TRAN_ID}"></td>
-																	<th:block th:switch="${alert.TRAN_TYPE}">
-																		<td th:case="'C'">Cash</td>
-																		<td th:case="'T'">Transfer</td>
-																	</th:block>
-																	<th:block th:switch="${alert.TRAN_SUB_TYPE}">
-																		<td th:case="'NR'">Normal Receipt</td>
-																		<td th:case="'NP'">Normal Payment</td>
-																		<td th:case="'IP'">Interest Paid</td>
-																		<td th:case="'I'">Inward</td>
-																		<td th:case="'CI'">Customer Induced</td>
-																		<td th:case="'BI'">Bank Induced</td>
-																		<td th:case="'IC'">Interest Collected</td>
-																		<td th:case="'BS'">Customer Induced</td>
-																		<td th:case="'SC'">Service Charge</td>
-																	</th:block>
-																	<th:block th:switch="${alert.PART_TRAN_TYPE}">
-																		<td th:case="'D'">Debit</td>
-																		<td th:case="'C'">Credit</td>
-																	</th:block>
-
-																	<td th:text="${alert.TRAN_CRNCY_CODE}"></td>
-																	<td
-																		th:text="${#numbers.formatDecimal(alert.TRAN_AMT 	,1,'COMMA',2,'POINT')}">
-																	</td>
-																	<td th:text="${alert.CUST_ID}"></td>
-																	<td th:text="${alert.FORACID}"></td>
-																	<td th:text="${alert.ACCT_NAME}"></td>
-																	<td th:text="${alert.TRAN_PARTICULAR}"></td>
-																	<td th:text="${alert.RULE_REF}"></td>
-
-																	<th:block th:switch="${alert.ENTITY_FLAG}">
-																		<td th:case="'Y'" style="color: green;">Verified
-																		</td>
-																		<td th:case="'N'" style="color: red;">UnVerified
-																		</td>
-																	</th:block>
-																	<td>
-																		<div class="dropdown">
-																			<button
-																				class="btn btn-secondary dropdown-toggle"
-																				type="button" id="dropdownMenuButton"
-																				style="line-height: 0.7; font-size: 11px; color: #3a4550; background: #e3e3e4;"
-																				data-toggle="dropdown"
-																				aria-haspopup="true"
-																				aria-expanded="false">Action</button>
-																			<div class="dropdown-menu"
-																				aria-labelledby="dropdownMenuButton"
-																				style="background-color: #e3e3e4; color: #3a4550;">
-
-																				<a th:attr="data-tran_id=${alert.AML_TRAN_REF_NO}"
-																					class="dropdown-item"
-																					title="Inquiry"
-																					style="cursor: pointer; height: 20px; color: #12161b; background: #e3e3e4; height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
-																					onclick="view_btn_submit_cust(this)"
-																					id="view_btn">Inquiry
-																				</a>
-																				<div class="dropdown-divider"></div>
-																				<a th:attr="data-tran_id=${alert.AML_TRAN_REF_NO}"
-																					class="dropdown-item" title="Modify"
-																					style="cursor: pointer; height: 20px; color: #12161b; background: #e3e3e4; height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
-																					id="edit_value"
-																					onclick="edit_btn_submit_cust(this)">Modify</a>
-
-																				<!-- <a th:attr="frmode=add"
-														class="dropdown-item" style="cursor: pointer;"
-														id="edit_value" onclick="'alert_add(this)'">Add</a> -->
-
-
-																				<!-- <a th:attr="data-tran_id=${alert.tran_id}"
-														class="dropdown-item" title="Delete"
-														style="cursor: pointer; height: 20px; color: #12161b; background: #e3e3e4;height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
-														onclick="delete_btn_submit(this)" id="delete_value">Delete</a> -->
-																				<div class="dropdown-divider"
-																					th:if="${alert.ENTITY_FLAG}=='N'">
-																				</div>
-																				<a th:if="${alert.ENTITY_FLAG}=='N'"
-																					th:attr="data-tran_id=${alert.AML_TRAN_REF_NO}"
-																					class="dropdown-item" title="Verify"
-																					style="cursor: pointer; height: 20px; color: #12161b; background: #e3e3e4; height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
-																					id="verify_value"
-																					onclick="alert_verify_cust(this)">Verify</a>
-
-
-
-																			</div>
-																		</div>
-																	</td>
-
-
-																</tr>
-															</tbody>
-														</table>
-														</div>
-														<div class="float-right"
-															th:if="${MonitoringParameterList.totalPages} gt 1">
-															<a href="#"><i class="fas fa-caret-left fa-2x"
-																	th:onclick="|getUserlistloan('prevpage',${MonitoringParameterList.number},${MonitoringParameterList.totalPages});|"></i></a>
-															<input type="text" id="pageno" style="width: 30px"
-																th:value="${MonitoringParameterList.number+1}"
-																th:onchange="|getUserlistloan('givenpage',${MonitoringParameterList.number},${MonitoringParameterList.totalPages});|"></input>
-															of <font th:text="${MonitoringParameterList.totalPages}">
-															</font>
-															<a href="#"><i class="fas fa-caret-right fa-2x"
-																	th:onclick="|getUserlistloan('nextpage',${MonitoringParameterList.number},${MonitoringParameterList.totalPages});|"></i></a>
-														</div>
-
-
+										<div class="card-body">
+											<form action="#" th:object="${TransMonitoring}" method="POST"
+												autocomplete="off" id="TransMonitoring">
+												<div class="row formline">
+													<div class="col-sm-2">
+														<label for="srl_no">Start Date</label>
+													</div>
+													<div class="col-sm-3">
+														<input type="text" id="FromdateLoan"
+															th:value="${FromdateLoan}"
+															class="form-control form-control-sm"
+															name="cust_id" autocomplete="off" />
 													</div>
 
+													<label class="col-sm-2">End Date</label>
+													<div class="col-sm-3">
+														<input type="text" id="TodateLoan"
+															name="cust_name" th:value="${TodateLoan}"
+															class="form-control form-control-sm"
+															autocomplete="false" required />
+													</div>
+													<i class="fa fa-arrow-circle-right"
+														style="font-size: 38px; color: #080876; float: right; cursor: pointer;"
+														onclick="getloan();"></i>
+													<div class="col-sm-1"></div>
 												</div>
+											</form>
+										</div>
+
+										<div style="height: 280px; overflow-y: scroll; overflow-x: auto; display: block;">
+											<table class="table  table-bordered  table-hover table-sm"
+																																			id="usertable" style="width: 100%; margin-bottom: 0; ">
+																																			<thead class="thead-light">
+														<tr>
+															<th>Tran Date</th>
+															<th>Tran Id</th>
+															<th>Tran Type</th>
+															<th style=" width: 7%;">Sub Type</th>
+															<th>Part Tran</th>
+															<th>Currency</th>
+															<th>Amount</th>
+															<th>Customer ID</th>
+															<th>Account No</th>
+															<th style=" width: 10%;">Account Name</th>
+															<th style=" width: 12%;">Tran Particular</th>
+															<th>Rule</th>
+															<th>Verification</th>
+															<th>Select</th>
+														</tr>
+													</thead>
+													<tbody id="CustomerInq">
+														<tr
+															th:if="${MonitoringParameterList.totalPages} == '0'">
+															<td colspan="15"
+																style="text-align: left; color: red">No
+																record available for this Account</td>
+														</tr>
+														<tr th:each="alert: ${MonitoringParameterList.content}"
+															th:attr="data-tran_id=${alert.AML_TRAN_REF_NO}"
+															th:id="${alert.AML_TRAN_REF_NO}" class="userlist">
+
+															<td
+																th:text="${#dates.format(alert.TRAN_DATE,'dd-MM-yyyy')}">
+																CHENNAI</td>
+
+															<td th:text="${alert.TRAN_ID}"></td>
+															<th:block th:switch="${alert.TRAN_TYPE}">
+																<td th:case="'C'">Cash</td>
+																<td th:case="'T'">Transfer</td>
+															</th:block>
+															<th:block th:switch="${alert.TRAN_SUB_TYPE}">
+																<td th:case="'NR'">Normal Receipt</td>
+																<td th:case="'NP'">Normal Payment</td>
+																<td th:case="'IP'">Interest Paid</td>
+																<td th:case="'I'">Inward</td>
+																<td th:case="'CI'">Customer Induced</td>
+																<td th:case="'BI'">Bank Induced</td>
+																<td th:case="'IC'">Interest Collected</td>
+																<td th:case="'BS'">Customer Induced</td>
+																<td th:case="'SC'">Service Charge</td>
+															</th:block>
+															<th:block th:switch="${alert.PART_TRAN_TYPE}">
+																<td th:case="'D'">Debit</td>
+																<td th:case="'C'">Credit</td>
+															</th:block>
+
+															<td th:text="${alert.TRAN_CRNCY_CODE}"></td>
+															<td
+																th:text="${#numbers.formatDecimal(alert.TRAN_AMT 	,1,'COMMA',2,'POINT')}">
+															</td>
+															<td th:text="${alert.CUST_ID}"></td>
+															<td th:text="${alert.FORACID}"></td>
+															<td th:text="${alert.ACCT_NAME}"></td>
+															<td th:text="${alert.TRAN_PARTICULAR}"></td>
+															<td th:text="${alert.RULE_REF}"></td>
+
+															<th:block th:switch="${alert.ENTITY_FLAG}">
+																<td th:case="'Y'" style="color: green;">Verified
+																</td>
+																<td th:case="'N'" style="color: red;">UnVerified
+																</td>
+															</th:block>
+															<td>
+																<div class="dropdown">
+																	<button
+																		class="btn btn-secondary dropdown-toggle"
+																		type="button" id="dropdownMenuButton"
+																		style="line-height: 0.7; font-size: 11px; color: #3a4550; background: #e3e3e4;"
+																		data-toggle="dropdown"
+																		aria-haspopup="true"
+																		aria-expanded="false">Action</button>
+																	<div class="dropdown-menu"
+																		aria-labelledby="dropdownMenuButton"
+																		style="background-color: #e3e3e4; color: #3a4550;">
+
+																		<a th:attr="data-tran_id=${alert.AML_TRAN_REF_NO}"
+																			class="dropdown-item"
+																			title="Inquiry"
+																			style="cursor: pointer; height: 20px; color: #12161b; background: #e3e3e4; height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
+																			onclick="view_btn_submit_cust(this)"
+																			id="view_btn">Inquiry
+																		</a>
+																		<div class="dropdown-divider"></div>
+																		<a th:attr="data-tran_id=${alert.AML_TRAN_REF_NO}"
+																			class="dropdown-item" title="Modify"
+																			style="cursor: pointer; height: 20px; color: #12161b; background: #e3e3e4; height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
+																			id="edit_value"
+																			onclick="edit_btn_submit_cust(this)">Modify</a>
+
+																		<div class="dropdown-divider"
+																			th:if="${alert.ENTITY_FLAG}=='N'">
+																		</div>
+																		<a th:if="${alert.ENTITY_FLAG}=='N'"
+																			th:attr="data-tran_id=${alert.AML_TRAN_REF_NO}"
+																			class="dropdown-item" title="Verify"
+																			style="cursor: pointer; height: 20px; color: #12161b; background: #e3e3e4; height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
+																			id="verify_value"
+																			onclick="alert_verify_cust(this)">Verify</a>
+
+																	</div>
+																</div>
+															</td>
+
+														</tr>
+													</tbody>
+												</table>
 											</div>
 										</div>
+									<div class="float-right"
+										th:if="${MonitoringParameterList.totalPages} gt 1" style="margin-top: 5px; margin-bottom: 5px;">
+										<a href="#"><i class="fas fa-caret-left fa-2x"
+												th:onclick="|getUserlistloan('prevpage',${MonitoringParameterList.number},${MonitoringParameterList.totalPages});|"></i></a>
+										<input type="text" id="pageno" style="width: 30px"
+											th:value="${MonitoringParameterList.number+1}"
+											th:onchange="|getUserlistloan('givenpage',${MonitoringParameterList.number},${MonitoringParameterList.totalPages});|"></input>
+										of <font th:text="${MonitoringParameterList.totalPages}">
+										</font>
+										<a href="#"><i class="fas fa-caret-right fa-2x"
+												th:onclick="|getUserlistloan('nextpage',${MonitoringParameterList.number},${MonitoringParameterList.totalPages});|"></i></a>
 									</div>
+									<div class="clearfix"></div>
+									<div class="text-center"
+										style="background-color: #386276;
+												padding: 5px;
+												width: 100%;
+												box-sizing: border-box;
+												margin: 0;">
+										<div class="btn-group nav-buttons">
+											<button type="button"
+													class="btn btn-xs btn-primary"
+													id="btnHome"
+													onclick="home()"
+													style="margin-right: 10px;">Home</button>
 
-
-
-
-
-
+											<button type="button"
+													class="btn btn-xs btn-primary"
+													id="btnBack"
+													onclick="back()">Back</button>
+										</div>
+									</div>
 
 								</div>
 							</div>
@@ -2224,286 +2171,205 @@ PURPOSE		:
 
 
 						<div th:if="${formmode}=='Opr_list'" class="container content">
-							<div class="row" style="width: 100%;">
-								<div class="col-sm-12" style="width: 100%;">
-									<div class="card" style="width: 100%;">
-										<div class="card-header " id="modheadtitle" style="height: 50px; width: 100%;">
+							<div class="row">
+								<div class="col-sm-12">
+									<div class="card">
+										<div class="card-header " id="modheadtitle" style="height: 50px;">
 											<b th:text="${menuname}"></b>
-
-
 										</div>
 
-										<div class="container content">
-											<div class="row">
-												<div class="col-sm-12 ">
-													<form action="#" th:object="${TransMonitoring}" method="POST"
-														autocomplete="off" id="TransMonitoring">
-														<div class="card">
-															<div class="card-body">
-																<div class="row formline">
-
-
-																	<div class="col-sm-2"
-																		th:if="${formmode}=='Opr_list'">
-																		<label for="CUSTID">Reference Value </label>
-																	</div>
-
-																	<div class="col-sm-3"
-																		th:if="${formmode}=='Opr_list' and ${schmcode} !='master'">
-																		<select class="form-control form-control-sm"
-																			id="rule_type" name="rule_type"
-																			onchange="reference();"
-																			style="float: left; font-size: 13px;"
-																			required>
-																			<option value="">SELECT</option>
-																			<option
-																				th:each="monitoringparam : ${MonitoringParameter}"
-																				th:value="${monitoringparam.table_field}"
-																				th:text="${monitoringparam.value1}">
-																			</option>
-																		</select>
-																	</div>
-																	<div class="col-sm-3" th:if="${schmcode}=='master'">
-																		<input class="form-control form-control-sm"
-																			id="rule_type" name="rule_type"
-																			th:value="${rulefield}"
-																			style="float: left; font-size: 13px;"
-																			required>
-
-																	</div>
-
-
-																	<div class="col-sm-1"></div>
-																	<div class="col-sm-2"
-																		th:if="${formmode}=='Opr_list'">
-																		<label for="custName">Reference Field</label>
-																	</div>
-
-																	<div class="col-sm-3">
-																		<input class="form-control form-control-sm"
-																			id="rule_type1" name="rule_type"
-																			th:value="${ruletype}"
-																			style="float: left; font-size: 13px;"
-																			required>
-
-
-																	</div>
-
-
-																	<!-- 
-																		 <div class="col-sm-3" th:if="${ruletype} == null">
-																		<select class="form-control form-control-sm"
-																			id="rule_type1" name="rule_type"
-																			style="float: left; font-size: 13px;" required>
-																			<option value="">SELECT</option>
-																			<option
-																				th:each="monitoringparam : ${MonitoringParameter}"
-																				th:value="${monitoringparam.table_field}"
-																				th:text="${monitoringparam.value1}"
-																				id ="rule_type1"></option>
-																		</select>
-																	</div>  -->
-																	<label></label>
-																	<div class="col-sm-1"></div>
-
-
-
-
-																</div>
-
-																<label></label>
-																<div class="row formline">
-
-																	<div class="col-sm-2"
-																		th:if="${formmode}=='Opr_list'">
-																		<label for="CUSTID">Start Date</label>
-																	</div>
-
-
-
-																	<div class="col-sm-3">
-																		<input type="text" id="Fromdate"
-																			th:value="${Fromdate}"
-																			class="form-control form-control-sm"
-																			name="cust_id" autocomplete="off" />
-																	</div>
-																	<div class="col-sm-1"></div>
-																	<div class="col-sm-2"
-																		th:if="${formmode}=='Opr_list'">
-																		<label for="custName">End Date</label>
-																	</div>
-
-																	<div class="col-sm-3">
-																		<input type="text" id="Todate" name="cust_name"
-																			th:value="${Todate}"
-																			class="form-control form-control-sm"
-																			autocomplete="false" required />
-																	</div>
-																	<i class="fa fa-arrow-circle-right"
-																		style="font-size: 38px; color: #080876; float: right;"
-																		onclick="getopr();"></i>
-
-																</div>
-
-															</div>
-															<label></label>
-
-														</div>
-													</form>
-												</div>
-											</div>
-										</div>
-
-
-
-
-
-
-
-
-
-
-										<div th:if="${formmode_opr}=='tranlistopr'" class="container content">
-											<div class="row">
-												<div class="col-sm-12">
-
-													<div class="table-responsive"
-														style="overflow-x: scroll; overflow-y: hidden;">
-														<div style="height: 50px; overflow-y: scroll; overflow-x: auto; display: block;">
-														<table class="table  table-bordered  table-hover table-sm"
-															style="margin-bottom: 0px" id="usertable12">
-															<thead class="thead-light">
-																<tr>
-																	<!-- <th></th> -->
-																	<th>Report Date</th>
-																	<th>Audit Date</th>
-																	<th>Customer ID</th>
-																	<th>Account Number</th>
-																	<th>Field</th>
-																	<th>Old Value</th>
-																	<th>New Value</th>
-																	<th>Entry User</th>
-																	<th>Entry Time</th>
-																	<th>Auth User</th>
-																	<th>Auth Time</th>
-																	<th>Remarks</th>
-
-
-																</tr>
-															</thead>
-															<tbody>
-																<tr th:if="${AuditList.totalPages} == '0'">
-																	<td colspan="10"
-																		style="text-align: left; color: red">No
-																		record available for this Account</td>
-																</tr>
-																<tr th:if="${AuditList.totalPages} != '0'"
-																	th:each="auditdata : ${AuditList}" class="userlist">
-																	<td
-																		th:text="${#dates.format(auditdata?.audit_date, 'dd-MM-yyyy')}">
-																	</td>
-																	<td
-																		th:text="${#dates.format(auditdata?.audit_date, 'dd-MM-yyyy')}">
-																	</td>
-																	<td><span
-																			th:if="${#strings.arraySplit(auditdata?.table_key, '/')[0]} != ''"
-																			th:text="${#strings.arraySplit(auditdata?.table_key, '/')[0]}"></span><br>
-																		<span
-																			th:if="${#strings.arraySplit(auditdata?.table_key, '/')[0]} == ''"
-																			th:text=null></span>
-																	</td>
-																	<td th:text="${auditdata?.foracid}"></td>
-
-																	<td><span
-																			th:if="${#strings.arraySplit(auditdata?.modified_value, ':')[0]} != ''"
-																			th:text="${#strings.arraySplit(auditdata?.modified_value, ':')[0]}"></span>
-																		<br> <span
-																			th:if="${#strings.arraySplit(auditdata?.modified_value, ':')[3]} != ''"
-																			th:text="${#strings.arraySplit(auditdata?.modified_value, ':')[3]}"></span>
-																		<br>
-																	</td>
-																	<td><span
-																			th:if="${#strings.arraySplit(auditdata?.modified_value, ':')[1]} != ''"
-																			th:text="${#strings.arraySplit(auditdata?.modified_value, ':')[1]}"></span>
-																		<br> <span
-																			th:if="${#strings.arraySplit(auditdata?.modified_value, ':').length} > '4'"
-																			th:text="${#strings.arraySplit(auditdata?.modified_value, ':')[4]}"></span>
-																		<span
-																			th:if="${#strings.arraySplit(auditdata?.modified_value, ':').length} < '4'"
-																			th:text=""></span>
-																	</td>
-																	<td><span
-																			th:if="${#strings.arraySplit(auditdata?.modified_value, ':').length} >  '2'"
-																			th:text="${#strings.arraySplit(auditdata?.modified_value, ':')[2]}"></span>
-																		<br> <span
-																			th:if="${#strings.arraySplit(auditdata?.modified_value, ':').length} >'5'"
-																			th:text="${#strings.arraySplit(auditdata?.modified_value, ':')[5]}"></span>
-																	</td>
-																	<td th:text="${auditdata?.enterer_id}"></td>
-																	<td th:text="${auditdata?.remarks}"></td>
-																	<td th:text="${auditdata?.auth_id}"></td>
-																	<td th:text="${auditdata?.auth_id}"></td>
-																	<td th:text="${auditdata?.remarks}"></td>
-																	<!-- <td
-												th:if="${#strings.arraySplit(auditdata?.modified_value, ':')[3]} != ''"
-												th:text="${#strings.arraySplit(auditdata?.modified_value, ':')[0]}+ '' +${#strings.arraySplit(auditdata?.modified_value, ':')[3]}"></td>
-
-											<td
-												th:if="${#strings.arraySplit(auditdata?.modified_value, ':')[4]} == ''"
-												th:text="${#strings.arraySplit(auditdata?.modified_value, ':')[1]}"></td>
-
-											<td
-												th:if="${#strings.arraySplit(auditdata?.modified_value, ':')[4]} != ''"
-												th:text="${#strings.arraySplit(auditdata?.modified_value, ':')[1]}+ ',' +${#strings.arraySplit(auditdata?.modified_value, ':')[4]}"></td>
-
-
-											<td
-												th:if="${#strings.arraySplit(auditdata?.modified_value, ':')[5]} == ''"
-												th:text="${#strings.arraySplit(auditdata?.modified_value, ':')[2]}"></td>
-
-											<td
-												th:if="${#strings.arraySplit(auditdata?.modified_value, ':')[5]} != ''"
-												th:text="${#strings.arraySplit(auditdata?.modified_value, ':')[2]}+ ',' +${#strings.arraySplit(auditdata?.modified_value, ':')[5]}"></td>
-
- -->
-
-
-																</tr>
-															</tbody>
-														</table>
-														</div>
-
-														<!------------------------------ Report Details pagination - shown if paginated -------------------------------------------------->
-														<div>
-															<div class="float-right"
-																th:if="${AuditList.totalPages} gt 1">
-																<a href="#"><i class="fas fa-caret-left fa-2x"
-																		th:onclick="|getUserlistOpr('prevpage',${AuditList.number},${AuditList.totalPages});|"></i></a>
-																<input type="text" id="pageno" style="width: 30px"
-																	th:value="${AuditList.number+1}"
-																	th:onchange="|getUserlistOpr('givenpage',${AuditList.number},${AuditList.totalPages});|"></input>
-																of <font th:text="${AuditList.totalPages}"></font> <a
-																	href="#"><i class="fas fa-caret-right fa-2x"
-																		th:onclick="|getUserlistOpr('nextpage',${AuditList.number},${AuditList.totalPages});|"></i></a>
-															</div>
-														</div>
-
-
-
-
+										<div class="card-body">
+											<form action="#" th:object="${TransMonitoring}" method="POST"
+												autocomplete="off" id="TransMonitoring">
+												<div class="row formline">
+													<div class="col-sm-2"
+														th:if="${formmode}=='Opr_list'">
+														<label for="CUSTID">Reference Value </label>
 													</div>
 
+													<div class="col-sm-3"
+														th:if="${formmode}=='Opr_list' and ${schmcode} !='master'">
+														<select class="form-control form-control-sm"
+															id="rule_type" name="rule_type"
+															onchange="reference();"
+															style="float: left; font-size: 13px;"
+															required>
+															<option value="">SELECT</option>
+															<option
+																th:each="monitoringparam : ${MonitoringParameter}"
+																th:value="${monitoringparam.table_field}"
+																th:text="${monitoringparam.value1}">
+															</option>
+														</select>
+													</div>
+													<div class="col-sm-3" th:if="${schmcode}=='master'">
+														<input class="form-control form-control-sm"
+															id="rule_type" name="rule_type"
+															th:value="${rulefield}"
+															style="float: left; font-size: 13px;"
+															required>
+													</div>
+
+													<div class="col-sm-1"></div>
+													<div class="col-sm-2"
+														th:if="${formmode}=='Opr_list'">
+														<label for="custName">Reference Field</label>
+													</div>
+
+													<div class="col-sm-3">
+														<input class="form-control form-control-sm"
+															id="rule_type1" name="rule_type"
+															th:value="${ruletype}"
+															style="float: left; font-size: 13px;"
+															required>
+													</div>
+													<div class="col-sm-1"></div>
 												</div>
+
+												<div class="row formline">
+													<div class="col-sm-2"
+														th:if="${formmode}=='Opr_list'">
+														<label for="CUSTID">Start Date</label>
+													</div>
+
+													<div class="col-sm-3">
+														<input type="text" id="Fromdate"
+															th:value="${Fromdate}"
+															class="form-control form-control-sm"
+															name="cust_id" autocomplete="off" />
+													</div>
+													<div class="col-sm-1"></div>
+													<div class="col-sm-2"
+														th:if="${formmode}=='Opr_list'">
+														<label for="custName">End Date</label>
+													</div>
+
+													<div class="col-sm-3">
+														<input type="text" id="Todate" name="cust_name"
+															th:value="${Todate}"
+															class="form-control form-control-sm"
+															autocomplete="false" required />
+													</div>
+													<i class="fa fa-arrow-circle-right"
+														style="font-size: 38px; color: #080876; float: right; cursor: pointer;"
+														onclick="getopr();"></i>
+												</div>
+											</form>
+										</div>
+
+										<div th:if="${formmode_opr}=='tranlistopr'"
+											style="height: 350px; overflow-y: scroll; overflow-x: auto; display: block;">
+											<table class="table table-bordered table-hover table-sm"
+												style="margin-bottom: 0px; width: 100%;" id="usertable12">
+													<thead class="thead-light">
+														<tr>
+															<th>Report Date</th>
+															<th>Audit Date</th>
+															<th>Customer ID</th>
+															<th>Account Number</th>
+															<th>Field</th>
+															<th>Old Value</th>
+															<th>New Value</th>
+															<th>Entry User</th>
+															<th>Entry Time</th>
+															<th>Auth User</th>
+															<th>Auth Time</th>
+															<th>Remarks</th>
+														</tr>
+													</thead>
+													<tbody>
+														<tr th:if="${AuditList.totalPages} == '0'">
+															<td colspan="10"
+																style="text-align: left; color: red">No
+																record available for this Account</td>
+														</tr>
+														<tr th:if="${AuditList.totalPages} != '0'"
+															th:each="auditdata : ${AuditList}" class="userlist">
+															<td
+																th:text="${#dates.format(auditdata?.audit_date, 'dd-MM-yyyy')}">
+															</td>
+															<td
+																th:text="${#dates.format(auditdata?.audit_date, 'dd-MM-yyyy')}">
+															</td>
+															<td><span
+																	th:if="${#strings.arraySplit(auditdata?.table_key, '/')[0]} != ''"
+																	th:text="${#strings.arraySplit(auditdata?.table_key, '/')[0]}"></span><br>
+																<span
+																	th:if="${#strings.arraySplit(auditdata?.table_key, '/')[0]} == ''"
+																	th:text=null></span>
+															</td>
+															<td th:text="${auditdata?.foracid}"></td>
+
+															<td><span
+																	th:if="${#strings.arraySplit(auditdata?.modified_value, ':')[0]} != ''"
+																	th:text="${#strings.arraySplit(auditdata?.modified_value, ':')[0]}"></span>
+																<br> <span
+																	th:if="${#strings.arraySplit(auditdata?.modified_value, ':')[3]} != ''"
+																	th:text="${#strings.arraySplit(auditdata?.modified_value, ':')[3]}"></span>
+																<br>
+															</td>
+															<td><span
+																	th:if="${#strings.arraySplit(auditdata?.modified_value, ':')[1]} != ''"
+																	th:text="${#strings.arraySplit(auditdata?.modified_value, ':')[1]}"></span>
+																<br> <span
+																	th:if="${#strings.arraySplit(auditdata?.modified_value, ':').length} > '4'"
+																	th:text="${#strings.arraySplit(auditdata?.modified_value, ':')[4]}"></span>
+																<span
+																	th:if="${#strings.arraySplit(auditdata?.modified_value, ':').length} < '4'"
+																	th:text=""></span>
+															</td>
+															<td><span
+																	th:if="${#strings.arraySplit(auditdata?.modified_value, ':').length} >  '2'"
+																	th:text="${#strings.arraySplit(auditdata?.modified_value, ':')[2]}"></span>
+																<br> <span
+																	th:if="${#strings.arraySplit(auditdata?.modified_value, ':').length} >'5'"
+																	th:text="${#strings.arraySplit(auditdata?.modified_value, ':')[5]}"></span>
+															</td>
+															<td th:text="${auditdata?.enterer_id}"></td>
+															<td th:text="${auditdata?.remarks}"></td>
+															<td th:text="${auditdata?.auth_id}"></td>
+															<td th:text="${auditdata?.auth_id}"></td>
+															<td th:text="${auditdata?.remarks}"></td>
+														</tr>
+													</tbody>
+												</table>
 											</div>
+										</div>
+
+									<div th:if="${formmode_opr}=='tranlistopr'">
+										<div class="float-right"
+											th:if="${AuditList.totalPages} gt 1" style="margin-top: 5px; margin-bottom: 5px;">
+											<a href="#"><i class="fas fa-caret-left fa-2x"
+													th:onclick="|getUserlistOpr('prevpage',${AuditList.number},${AuditList.totalPages});|"></i></a>
+											<input type="text" id="pageno" style="width: 30px"
+												th:value="${AuditList.number+1}"
+												th:onchange="|getUserlistOpr('givenpage',${AuditList.number},${AuditList.totalPages});|"></input>
+											of <font th:text="${AuditList.totalPages}"></font> <a
+												href="#"><i class="fas fa-caret-right fa-2x"
+													th:onclick="|getUserlistOpr('nextpage',${AuditList.number},${AuditList.totalPages});|"></i></a>
+										</div>
+									</div>
+									<div class="clearfix"></div>
+									<div class="text-center"
+										style="background-color: #386276;
+												padding: 5px;
+												width: 100%;
+												box-sizing: border-box;
+												margin: 0;">
+										<div class="btn-group nav-buttons">
+											<button type="button"
+													class="btn btn-xs btn-primary"
+													id="btnHome"
+													onclick="home()"
+													style="margin-right: 10px;">Home</button>
+
+											<button type="button"
+													class="btn btn-xs btn-primary"
+													id="btnBack"
+													onclick="back()">Back</button>
 										</div>
 									</div>
 
-
-
-
-
-
-
 								</div>
 							</div>
 
@@ -2512,94 +2378,6 @@ PURPOSE		:
 
 
 
-
-
-
-
-
-
-						<!------------------------Pop window - Domain  list Ends--------------------------------->
-
-						<!-------------------------------------Details delete modal dialog----------------------------------------------------->
-						<div class="modal fade" id="datadeleteCORP">
-							<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-								<div class="modal-content">
-									<div class="modal-body"
-										style="margin-top: 8px; text-align: center; color: aliceblue;">
-										<button type="button" class="close" data-dismiss="modal">×</button>
-										Are you Sure want to delete?
-									</div>
-									<div class="modal-footer">
-										<button type="button" class="btn btn-primary" onclick="Corp_submitform(this);"
-											th:attr="data-formmode_corp=Corp_delete">Submit</button>
-										<button type="button" class="btn btn-primary"
-											data-dismiss="modal">Cancel</button>
-									</div>
-								</div>
-							</div>
-						</div>
-
-						<div class="modal fade" id="dataCorp_home">
-							<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-								<div class="modal-content">
-									<div class="modal-body"
-										style="margin-top: 8px; text-align: center; color: aliceblue;">
-										<button type="button" class="close" data-dismiss="modal">×</button>
-										Are you Sure want to Leave?
-									</div>
-									<div class="modal-footer">
-										<button type="button" class="btn btn-primary"
-											onclick="Corp_home();">Yes</button>
-										<button type="button" class="btn btn-primary" data-dismiss="modal">No</button>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="modal fade" id="dataCorp_back">
-							<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-								<div class="modal-content">
-									<div class="modal-body"
-										style="margin-top: 8px; text-align: center; color: aliceblue;">
-										<button type="button" class="close" data-dismiss="modal">×</button>
-										Are you Sure want to Leave?
-									</div>
-									<div class="modal-footer">
-										<button type="button" class="btn btn-primary"
-											onclick="Corp_back();">Yes</button>
-										<button type="button" class="btn btn-primary" data-dismiss="modal">No</button>
-									</div>
-								</div>
-							</div>
-						</div>
-
-
-
-
-
-
-						<!-------------------------------------Details delete modal dialog----------------------------------------------------->
-						<!--------------------------------------------------------------- Modal for alert messages-------------------------------->
-						<div class="modal fade" id="corpalert">
-							<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-								<div class="modal-content">
-									<div class="modal-body" style="text-align: center">
-										<p id="corpalertmsg"></p>
-										<button type="button" class="btn btn-primary" data-dismiss="modal"
-											onclick="list_Corp()">Close</button>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="modal fade" id="corpverifybox">
-							<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-								<div class="modal-content">
-									<div class="modal-body" style="text-align: center">
-										<p id="corpverifyboxmsg"></p>
-										<button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
-									</div>
-								</div>
-							</div>
-						</div>
 
 
 
@@ -2608,35 +2386,10 @@ PURPOSE		:
 
 						<!-- ***********************Corporate Black list tab END*************************************** -->
 
-
-
-
 					</div>
 
 				</div>
 			</div>
-		</div>
-
-		<div class="col-sm-12 ">
-		<div class="text-center"
-		     style="background-color: #386276;
-		            padding: 5px;
-		            width: 100%;
-		            box-sizing: border-box;
-		            margin: 0;">
-		    <div class="btn-group nav-buttons">
-		        <button type="button"
-		                class="btn btn-xs btn-primary"
-		                id="btnHome"
-		                onclick="home()"
-		                style="margin-right: 10px;">Home</button>
-
-		        <button type="button"
-		                class="btn btn-xs btn-primary"
-		                id="btnBack"
-		                onclick="back()">Back</button>
-		    </div>
-		</div>
 		</div>
 	</div>
 	</div>

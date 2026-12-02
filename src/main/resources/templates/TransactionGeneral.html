@@ -102,7 +102,130 @@ nav>div a.nav-item.nav-link:hover, nav>div a.nav-item.nav-link:focus {
 	text-decoration: underline;
 	color: #08a6f1;
 	cursor: pointer;
-} 
+}
+
+#usertable thead th {
+    font-weight: 600 !important;
+	padding: 8px 9px;
+	font-size: 12px;
+	position: sticky !important;
+	top: 0 !important;
+	z-index: 10;
+}
+
+/* ==========================================
+   TRANSACTION GENERAL - USER PROFILE FORM STYLE
+   ========================================== */
+
+.content-page .container-fluid > .card {
+    width: 100%;
+    margin: 0 !important;
+    box-sizing: border-box;
+    border: 1px solid #386276;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 95px);
+}
+
+.content-page .container-fluid > .card > .card-header {
+    background-color: #386276;
+    min-height: 40px;
+    padding: 8px 15px;
+    color: white;
+    z-index: 2;
+    position: relative;
+    font-size: 14px;
+    font-weight: 200;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    flex-shrink: 0;
+}
+
+.content-page .container-fluid > .card > .card-header h4 {
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0 !important;
+    line-height: 20px !important;
+    color: white;
+}
+
+.content-page .container-fluid > .card > .card-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 8px 15px !important;
+    margin-bottom: 0 !important;
+    position: relative;
+    z-index: 1;
+}
+
+.content-page .container-fluid > .card > .card-body::-webkit-scrollbar {
+    width: 6px;
+}
+.content-page .container-fluid > .card > .card-body::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+.content-page .container-fluid > .card > .card-body::-webkit-scrollbar-thumb {
+    background: #a4b7c1;
+    border-radius: 3px;
+}
+.content-page .container-fluid > .card > .card-body::-webkit-scrollbar-thumb:hover {
+    background: #386276;
+}
+
+.content-page .container-fluid > .card .form-group {
+    margin-bottom: 0 !important;
+    line-height: normal !important;
+}
+
+.content-page .container-fluid > .card .formline {
+    margin-bottom: 3px !important;
+    margin-top: 0 !important;
+    min-height: 0 !important;
+    align-items: center;
+}
+
+.content-page .container-fluid > .card .formline > label[style*="height: 2px"] {
+    display: none !important;
+}
+
+.content-page .container-fluid > .card .form-control {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+.content-page .container-fluid > .card > .card-footer {
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 4px 10px !important;
+    margin-bottom: 0 !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    background-color: #386276;
+    border-top: 1px solid #386276;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.content-page .container-fluid > .card > .card-footer .btn,
+.content-page .container-fluid > .card > .card-footer button {
+    height: 30px !important;
+    min-height: 30px !important;
+    line-height: 18px !important;
+    padding: 4px 12px !important;
+    margin: 0 4px !important;
+    font-size: 13px !important;
+    font-weight: 500;
+    border-radius: 3px;
+    box-sizing: border-box;
+    vertical-align: middle;
+}
 </style>
 <script type="text/javascript">
 	function back() {
@@ -196,10 +319,10 @@ nav>div a.nav-item.nav-link:hover, nav>div a.nav-item.nav-link:focus {
 
 </script>
 <body>
-	<div th:replace="AStartheader :: header"></div>
+	<div th:insert="AStartheader :: header"></div>
 	<i class="fa fa-question-circle" style="float: right;margin-top: 5%;" aria-hidden="true"
 		onclick="docEmb('Report')" id="ques"></i>
-	<div class="content-page">
+	<div class="content-page" style="margin-top: 5px;">
 		<div class="content">
 
 
@@ -260,7 +383,8 @@ nav>div a.nav-item.nav-link:hover, nav>div a.nav-item.nav-link:focus {
 											<label></label> -->
 
 
-<table class="table  table-bordered  table-hover table-sm"
+								<div style="height: 350px; overflow-y: scroll; overflow-x: auto; display: block;">
+								<table class="table  table-bordered  table-hover table-sm"
 												style="margin-bottom: 0px" id="usertable">
 												<thead class="thead-light">
 													<tr>
@@ -313,6 +437,7 @@ nav>div a.nav-item.nav-link:hover, nav>div a.nav-item.nav-link:focus {
 										</tr>
 									</tbody>
 								</table>
+								</div>
 
 							<!-- <div class="float-right"
 								th:if="${AcctMaster.totalPages} gt 1"
@@ -359,6 +484,7 @@ nav>div a.nav-item.nav-link:hover, nav>div a.nav-item.nav-link:focus {
 								<label></label>
 
 
+								<div style="height: 350px; overflow-y: scroll; overflow-x: auto; display: block;">
 								<table class="table  table-bordered  table-hover table-sm"
 									style="margin-bottom: 0px" id="usertable">
 									<thead class="thead-light">
@@ -404,6 +530,7 @@ nav>div a.nav-item.nav-link:hover, nav>div a.nav-item.nav-link:focus {
 										</tr>
 									</tbody>
 								</table>
+								</div>
 								<div class="float-right"
 								th:if="${transactionInquiry.totalPages} gt 1"
 								id="paginationCust">
@@ -427,28 +554,17 @@ nav>div a.nav-item.nav-link:hover, nav>div a.nav-item.nav-link:focus {
 						</div>
 					</div>
 
+					<div class="card-footer text-center"
+						style="background-color: #386276; height: 40px;">
+						<button type="button" class="btn btn-xs btn-primary" id="btnHome"
+							onclick="home();">Home</button>
+						<button type="button" class="btn btn-xs btn-primary" id="btnBack"
+							onclick="back();">Back</button>
+					</div>
+
 				</div>
 			</div>
 		</div>
-
-		<div class="card-footer text-center"
-			style="background-color: #386276;">
-			<button type="button" class="btn btn-xs btn-primary" id="btnHome"
-				onclick="home();">Home</button>
-			<button type="button" class="btn btn-xs btn-primary" id="btnBack"
-				onclick="back();">Back</button>
-		</div>
-		<div class="modal fade" id="loadermodal" data-backdrop="static"
-					data-keyboard="false">
-					<div
-						class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-						<div class="modal-content" style="background-color: #94b8dd00;">
-							<div class="modal-body" style="text-align: center">
-								<div class="loader">Loading...</div>
-							</div>
-						</div>
-					</div>
-				</div>
 				<div class="modal fade" id="alert">
 					<div
 						class="modal-dialog modal-dialog-centered modal-dialog-scrollable">

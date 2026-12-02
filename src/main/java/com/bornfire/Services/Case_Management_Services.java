@@ -52,6 +52,11 @@ public class Case_Management_Services {
 			up.setDel_flg("N");
 			aml_Case_List_Rep.save(up);
 			msg = "Case Details Verified  Sucessfully";
+		} else if (formmode.equals("delete")) {
+			AML_Cust_Case_Mgmt up = aml_Cust_Case_Mgmt;
+			up.setDel_flg("Y");
+			aml_Case_List_Rep.save(up);
+			msg = "Case Details Deleted Sucessfully";
 		}  else if (formmode.equals("addcomments")) {
 			BAML_Cust_Case_Sheet up = baml_Cust_Case_Sheet;
 			up.setEntity_flg("N");

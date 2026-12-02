@@ -3,9 +3,12 @@ package com.bornfire.entity;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.persistence.Table;
+import javax.persistence.Temporal;
+import javax.persistence.TemporalType;
 
 import org.springframework.format.annotation.DateTimeFormat;
 
@@ -14,40 +17,57 @@ import org.springframework.format.annotation.DateTimeFormat;
 public class T4Report {
 	
 	@Id
+	@Column(name = "\"SRL_NO\"")
 	private String	srl_no;
+	@Column(name = "\"CUST_NAME\"")
 	private String	cust_name;
+	@Column(name = "\"CUST_TYPE\"")
 	private String	cust_type;
 	
 	@DateTimeFormat(pattern = "dd/MM/yyyy")
+	@Column(name = "\"DATE_OF_APPL\"")
 	private Date	date_of_appl;
+	@Column(name = "\"REASON_REJECT\"")
 	private String	reason_reject;
 	
 	@DateTimeFormat(pattern = "dd/MM/yyyy")
+	@Column(name = "\"DATE_OF_REJ\"")
 	private Date	date_of_rej;
+	@Column(name = "\"REMARKS\"")
 	private String	remarks;
+	@Column(name = "\"ENTITY_FLG\"")
 	private Character	entity_flg;
+	@Column(name = "\"DEL_FLG\"")
 	private Character	del_flg;
+	@Column(name = "\"MODIFY_FLG\"")
 	private Character	modify_flg;
+	@Column(name = "\"ENTRY_USER\"")
 	private String	entry_user;
+	@Column(name = "\"MODIFY_USER\"")
 	private String	modify_user;
+	@Column(name = "\"VERIFY_USER\"")
 	private String	verify_user;
-	//@Temporal(TemporalType.DATE)
 	@DateTimeFormat(pattern = "dd/MM/yyyy")
+	@Column(name = "\"ENTRY_TIME\"")
 	private Date	entry_time;
-	//@Temporal(TemporalType.DATE)
 	@DateTimeFormat(pattern = "dd/MM/yyyy")
+	@Column(name = "\"MODIFY_TIME\"")
 	private Date	modify_time;
-	//@Temporal(TemporalType.DATE)
 	@DateTimeFormat(pattern = "dd/MM/yyyy")
+	@Column(name = "\"VERIFY_TIME\"")
 	private Date	verify_time;
 	
-	private String	report_date;
+	@Temporal(TemporalType.DATE)
+	@DateTimeFormat(pattern = "dd/MM/yyyy")
+	@Column(name = "\"REPORT_DATE\"")
+	private Date	report_date;
+	@Column(name = "\"REPORT_CODE\"")
 	private String	report_code;
-	//@Temporal(TemporalType.DATE)
 	@DateTimeFormat(pattern = "dd/MM/yyyy")
+	@Column(name = "\"REP_PERIOD_FROM\"")
 	private Date	rep_period_from;
-	//@Temporal(TemporalType.DATE)
 	@DateTimeFormat(pattern = "dd/MM/yyyy")
+	@Column(name = "\"REP_PERIOD_TO\"")
 	private Date	rep_period_to;
 	
 	
@@ -110,7 +130,7 @@ public class T4Report {
 	public Date getVerify_time() {
 		return verify_time;
 	}
-	public String getReport_date() {
+	public Date getReport_date() {
 		return report_date;
 	}
 	public String getReport_code() {
@@ -170,7 +190,7 @@ public class T4Report {
 	public void setVerify_time(Date verify_time) {
 		this.verify_time = verify_time;
 	}
-	public void setReport_date(String report_date) {
+	public void setReport_date(Date report_date) {
 		this.report_date = report_date;
 	}
 	public void setReport_code(String report_code) {
@@ -185,7 +205,7 @@ public class T4Report {
 	public T4Report(String srl_no, String cust_name, String cust_type, Date date_of_appl, String reason_reject,
 			Date date_of_rej, String remarks, Character entity_flg, Character del_flg, Character modify_flg, String entry_user,
 			String modify_user, String verify_user, Date entry_time, Date modify_time, Date verify_time,
-			String report_date, String report_code, Date rep_period_from, Date rep_period_to) {
+			Date report_date, String report_code, Date rep_period_from, Date rep_period_to) {
 		super();
 		this.srl_no = srl_no;
 		this.cust_name = cust_name;

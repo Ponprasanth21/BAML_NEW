@@ -43,9 +43,9 @@
 	</style>
 	<parameter name="REPORT_DATE" class="java.lang.String"/>
 	<queryString language="SQL">
-		<![CDATA[select * from "T4_CUSTOMER_PROFILING_SUMMARY_TABLE"
-WHERE REPORT_DATE = $P{REPORT_DATE}
-order by instance_code]]>
+		<![CDATA[select * from "AML"."T4_CUSTOMER_PROFILING_SUMMARY_TABLE"
+WHERE "REPORT_DATE" = TO_TIMESTAMP($P{REPORT_DATE}, 'DD-Mon-YYYY')
+order by "INSTANCE_CODE"]]>
 	</queryString>
 	<field name="INSTANCE_CODE" class="java.math.BigDecimal">
 		<property name="com.jaspersoft.studio.field.label" value="INSTANCE_CODE"/>

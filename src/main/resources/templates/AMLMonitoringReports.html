@@ -53,30 +53,198 @@ PURPOSE		:
 			color: #08a6f1;
 			cursor: pointer;
 		}
+
+		.underline:hover {
+			color: #056b9c;
+			font-weight: 600;
+		}
+
+		.customcol {
+			padding-left: 0px !important;
+			padding-right: 0px !important;
+		}
+
+		/* Main content width - use full available space */
+		.container.content {
+			width: 100% !important;
+			max-width: 100% !important;
+			margin: 0 !important;
+			padding: 0 !important;
+		}
+
+		/* Header styling */
+		#modheadtitle {
+			background-color: #386276;
+			color: #ffffff;
+			min-height: 40px;
+			height: 50px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			padding: 0.65rem 1.3rem !important;
+			border-radius: 5px 5px 0 0;
+			margin: 0 !important;
+			box-sizing: border-box;
+			border: 1px solid #386276;
+			border-bottom: none;
+		}
+
+		#modheadtitle b {
+			font-size: 15px;
+			font-weight: 600;
+			color: #ffffff;
+		}
+
+		/* Filter Toolbar */
+		.filter-toolbar {
+			background-color: #fdfdfd;
+			padding: 10px 15px;
+			border-left: 1px solid #386276;
+			border-right: 1px solid #386276;
+			border-bottom: 1px solid #386276;
+			margin: 0;
+		}
+
+		/* Table container styling - zero gap */
+		.table-scroll-container {
+			max-height: calc(100vh - 280px);
+			min-height: 250px;
+			overflow-y: auto;
+			overflow-x: auto;
+			display: block;
+			margin: 0 !important;
+			padding: 0 !important;
+			border: 1px solid #386276;
+			border-top: none;
+			border-bottom: none;
+			background-color: #ffffff;
+		}
+
+		.table-scroll-container::-webkit-scrollbar {
+			width: 6px;
+			height: 6px;
+		}
+		.table-scroll-container::-webkit-scrollbar-track {
+			background: #f1f1f1;
+		}
+		.table-scroll-container::-webkit-scrollbar-thumb {
+			background: #a4b7c1;
+			border-radius: 3px;
+		}
+		.table-scroll-container::-webkit-scrollbar-thumb:hover {
+			background: #386276;
+		}
+
+		#usertable {
+			width: 100%;
+			margin-bottom: 0 !important;
+			border-collapse: collapse;
+		}
+
 		#usertable thead th {
 		    font-weight: 600 !important;
 			padding: 8px 9px;
 			font-size: 12px;
+			position: sticky !important;
+			top: 0 !important;
+			z-index: 10;
+			background-color: #e9ecef !important;
+			border-top: none;
 		}
 
 		/* White table background */
 		#usertable,
 		#usertable tbody td {
 		    background-color: #ffffff !important;
+			font-size: 12px;
+			padding: 6px 9px;
+			vertical-align: middle;
 		}
 
 		/* Keep hover effect subtle */
 		#usertable tbody tr:hover td {
-		    background-color: #f8f9fa !important;
-		}
-
-		/* Table row hover color */
-		#usertable tbody tr:hover td {
 		    background-color: #dce5ed !important;
 		}
 
-		.btn {
-			line-height: 0.5rem;
+		/* Pagination panel */
+		.pagination-panel {
+			background-color: #fdfdfd;
+			padding: 6px 15px;
+			border: 1px solid #386276;
+			border-top: none;
+			border-bottom: none;
+			margin: 0;
+		}
+
+		/* Footer styling - zero gap */
+		.footer-panel {
+			background-color: #386276;
+			padding: 5px;
+			width: 100%;
+			box-sizing: border-box;
+			margin: 0 !important;
+			border-radius: 0 0 5px 5px;
+			border: 1px solid #386276;
+			border-top: none;
+			clear: both;
+		}
+
+		.nav-buttons .btn {
+			height: 30px !important;
+			min-height: 30px !important;
+			line-height: 18px !important;
+			padding: 4px 12px !important;
+			font-size: 13px !important;
+			font-weight: 500;
+			border-radius: 3px;
+			box-sizing: border-box;
+			vertical-align: middle;
+		}
+
+		/* Form view Card */
+		.form-card {
+			border: 1px solid #386276;
+			border-radius: 5px;
+			margin-bottom: 0;
+			overflow: hidden;
+		}
+
+		.form-card .card-header {
+			background-color: #386276;
+			color: #ffffff;
+			min-height: 40px;
+			padding: 8px 15px;
+			border-radius: 4px 4px 0 0;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+		}
+
+		.form-card .card-body {
+			background-color: #fdfdfd;
+			padding: 15px 20px !important;
+			max-height: calc(100vh - 220px);
+			overflow-y: auto;
+		}
+
+		.form-card .card-footer {
+			background-color: #386276;
+			padding: 5px;
+			border-radius: 0 0 4px 4px;
+			border-top: 1px solid #386276;
+			margin: 0;
+		}
+
+		.formline {
+			margin-bottom: 4px !important;
+			align-items: center;
+		}
+
+		.formline label {
+			font-size: 12px;
+			font-weight: 600;
+			margin-bottom: 0;
+			color: #333333;
 		}
 	</style>
 
@@ -501,75 +669,43 @@ PURPOSE		:
 				<div th:if="${formmode}=='list' OR ${formmode}=='datefilter' OR ${formmode}=='Search'"
 					class="content">
 					<div class="row">
-						<div class="col-sm-12">
-							<div class="card-header " id="modheadtitle" style="height: 50px;">
+						<div class="col-sm-12 customcol">
+							<div class="card-header" id="modheadtitle">
 								<b th:text="${menuname}"></b>
-
-								<!-- <div class="btn-group nav-buttons float-right">
-									<button type="button" class="btn btn-xs btn-primary "
-										onclick='alert_add(this)' th:attr="frmode=add">Add
-										Rule</button>
-									<button type="button" class="btn btn-xs btn-primary"
-										id="btnInq" onclick="list()" style="border-color: #66dbe0;">List</button>
-								</div> -->
 							</div>
 
-
-							<div class="row formline">
-								<label style="height: 2px;"></label>
-							</div>
-
-
-
-							<div class="row formline">
-								<div class="col-sm-1"></div>
-								<div class="col-sm-1"></div>
-
-								<div class="col-sm-1">
-									<label for="CUSTID">From Date</label>
-								</div>
-
-								<div class="col-sm-2">
-									<input type="text" id="Fromdate" th:value="${Fromdate}"
-										class="form-control form-control-sm" name="cust_id" autocomplete="off" />
-								</div>
-								<div class="col-sm-1"></div>
-
-								<div class="col-sm-1">
-									<label for="custName">To Date</label>
-								</div>
-
-								<div class="col-sm-2">
-									<input type="text" id="Todate" name="cust_name" th:value="${Todate}"
-										class="form-control form-control-sm" autocomplete="false" required />
+							<!-- Filter Toolbar Section (zero gap to header) -->
+							<div class="filter-toolbar">
+								<div class="form-row align-items-center">
+									<div class="col-auto">
+										<label for="Fromdate" class="col-form-label col-form-label-sm font-weight-bold mr-1">From Date:</label>
+									</div>
+									<div class="col-auto">
+										<input type="text" id="Fromdate" th:value="${Fromdate}"
+											class="form-control form-control-sm" style="width: 130px;" placeholder="dd/mm/yyyy" autocomplete="off" />
+									</div>
+									<div class="col-auto ml-3">
+										<label for="Todate" class="col-form-label col-form-label-sm font-weight-bold mr-1">To Date:</label>
+									</div>
+									<div class="col-auto">
+										<input type="text" id="Todate" name="cust_name" th:value="${Todate}"
+											class="form-control form-control-sm" style="width: 130px;" placeholder="dd/mm/yyyy" autocomplete="off" required />
+									</div>
+									<div class="col-auto ml-auto">
+										<div class="input-group input-group-sm">
+											<input type="text" id="searchbox" th:value="${freeText}" name="searchbox"
+												class="form-control form-control-sm" placeholder="Search..." autocomplete="off" />
+											<div class="input-group-append">
+												<button type="button" class="btn btn-primary" onclick="search();" style="padding: 2px 12px; line-height: 1.5; font-size: 12px;">Search</button>
+											</div>
+										</div>
+									</div>
 								</div>
 							</div>
 
-
-							<!-- search box -->
-
-							<div class="row formline">
-
-								<div class="col-sm-9"></div>
-								<div class="col-sm-2">
-									<input type="text" id="searchbox" th:value="${freeText}" name="searchbox"
-										class="form-control form-control-sm" autocomplete="false" required />
-
-								</div>
-								<div class="col-sm-1">
-									<button type="button" class="btn btn-primary" onclick="search();">search</button>
-
-								</div>
-
-							</div>
-
-
-
-
-							<div style="height: 350px; overflow-y: scroll; overflow-x: auto; display: block;">
-							<table class="table table-bordered  table-hover table-sm" style="width: 100%"
-								id="usertable">
-								<thead class="thead-light">
+							<div class="table-scroll-container">
+								<table class="table table-bordered table-hover table-sm" id="usertable">
+																																<thead class="thead-light">
 
 									<tr>
 										<th style="width: 10%;position: sticky; top: 0;">Tran Date</th>
@@ -697,52 +833,39 @@ PURPOSE		:
 
 
 							<!------------------------------ Report Details pagination - shown if paginated -------------------------------------------------->
-							<div class="float-right" th:if="${MonitoringParameterList.totalPages} gt 1">
-								<a href="javascript:void(0);"><i class="fas fa-caret-left fa-2x"
-										th:onclick="|getUserlist('prevpage',${MonitoringParameterList.number},${MonitoringParameterList.totalPages});|"></i></a>
-								<input type="text" id="pageno" style="width: 30px"
-									th:value="${MonitoringParameterList.number+1}"
-									th:onchange="|getUserlist('givenpage',${MonitoringParameterList.number},${MonitoringParameterList.totalPages});|"></input>
-								of <font th:text="${MonitoringParameterList.totalPages}"></font>
-								<a href="javascript:void(0);"><i class="fas fa-caret-right fa-2x"
-										th:onclick="|getUserlist('nextpage',${MonitoringParameterList.number},${MonitoringParameterList.totalPages});|"></i></a>
+							<div class="pagination-panel clearfix" th:if="${MonitoringParameterList != null and MonitoringParameterList.totalPages gt 1}">
+								<div class="float-right">
+									<a href="javascript:void(0);"><i class="fas fa-caret-left fa-2x"
+											th:onclick="|getUserlist('prevpage',${MonitoringParameterList.number},${MonitoringParameterList.totalPages});|"></i></a>
+									<input type="text" id="pageno" style="width: 30px; text-align: center;"
+										th:value="${MonitoringParameterList.number+1}"
+										th:onchange="|getUserlist('givenpage',${MonitoringParameterList.number},${MonitoringParameterList.totalPages});|"></input>
+									of <font th:text="${MonitoringParameterList.totalPages}"></font>
+									<a href="javascript:void(0);"><i class="fas fa-caret-right fa-2x"
+											th:onclick="|getUserlist('nextpage',${MonitoringParameterList.number},${MonitoringParameterList.totalPages});|"></i></a>
+								</div>
 							</div>
 
-
-						</div>
-
-						<div class="col-sm-12 ">
-						<div class="text-center"
-						     style="background-color: #386276;
-						            padding: 5px;
-						            width: 100%;
-						            box-sizing: border-box;
-						            margin: 0;">
-						    <div class="btn-group nav-buttons">
-						        <button type="button"
-						                class="btn btn-xs btn-primary"
-						                id="btnHome"
-						                onclick="home()"
-						                style="margin-right: 10px;">Home</button>
-
-						        <button type="button"
-						                class="btn btn-xs btn-primary"
-						                id="btnBack"
-						                onclick="back()">Back</button>
-						    </div>
-						</div>
+							<!-- Footer Panel directly attached (zero gap) -->
+							<div class="text-center footer-panel">
+								<div class="btn-group nav-buttons">
+									<button type="button" class="btn btn-xs btn-primary" id="btnHome" onclick="home()" style="margin-right: 10px;">Home</button>
+									<button type="button" class="btn btn-xs btn-primary" id="btnBack" onclick="back()">Back</button>
+								</div>
+							</div>
 						</div>
 					</div>
 				</div>
+
 				<div th:if="${formmode}=='edit' OR ${formmode}=='add' OR ${formmode}=='view' OR ${formmode}=='verify'OR ${formmode}=='delete' OR ${formmode}=='rulefilter'"
-					class="container content">
+					class="content">
 					<div class="row">
-						<div class="col-sm-12 ">
+						<div class="col-sm-12 customcol">
 
 							<form action="#" th:object="${MonitorParameter}" method="POST" autocomplete="off"
 								id="MonitorParameter">
-								<div class="card">
-									<div class="card-header">
+								<div class="card form-card">
+									<div class="card-header" id="modheadtitle">
 										<div class="float-left">
 											<b th:text="${menuname1}"></b> <input type="hidden" th:value="${formmode}"
 												id="formmode1" style="display: none;">
@@ -1586,25 +1709,22 @@ PURPOSE		:
 
 											</div>
 
-											<div class="card-footer text-center" style="height: 38px;">
-
-
+											<div class="card-footer text-center footer-panel">
 												<button th:if="${formmode}=='verify'" type="button"
-													class="btn btn-xs btn-primary" style="margin-top: -12px;"
+													class="btn btn-xs btn-primary"
 													onclick="verifyform(this);" form="MonitorParameter" id="btnVerify"
-													th:attr="data-formmode=${formmode}">Verify</button>
+													th:attr="data-formmode=${formmode}" style="margin-right: 10px;">Verify</button>
 
 												<button th:if="${formmode}=='edit' OR ${formmode}=='add'" type="button"
-													style="margin-top: -12px;" class="btn btn-xs btn-primary"
+													class="btn btn-xs btn-primary"
 													onclick="submitform(this);" form="MonitorParameter" id="btnSubmit"
-													th:attr="data-formmode=${formmode}">Submit</button>
+													th:attr="data-formmode=${formmode}" style="margin-right: 10px;">Submit</button>
 
 												<button type="button" class="btn btn-xs btn-primary" id="btnHome"
-													style="margin-top: -12px;" onclick="home1();">Home</button>
+													onclick="home1();" style="margin-right: 10px;">Home</button>
 
 												<button type="button" class="btn btn-xs btn-primary" id="btnBack"
-													style="margin-top: -12px;" onclick="back1();">Back</button>
-
+													onclick="back1();">Back</button>
 											</div>
 
 										</div>
@@ -1786,6 +1906,8 @@ PURPOSE		:
 
 			</div>
 		</div>
+	</div>
+	</div>
 	</div>
 	<!--------------------------------------------------------------- Modal for alert messages-------------------------------->
 </body>

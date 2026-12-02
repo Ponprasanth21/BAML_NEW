@@ -2,6 +2,7 @@ package com.bornfire.entity;
 
 import java.util.Date;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.persistence.Table;
@@ -14,42 +15,62 @@ import org.springframework.format.annotation.DateTimeFormat;
 public class T4AccReport {
 	
 	@Id
+	@Column(name = "\"SRL_NO\"")
 	private String	srl_no;
+	@Column(name = "\"ACCT_NAME\"")
 	private String	acct_name;
+	@Column(name = "\"ACCT_TYPE\"")
 	private String	acct_type;
 	@Temporal(TemporalType.DATE)
 	@DateTimeFormat(pattern = "dd/MM/yyyy")
+	@Column(name = "\"DATE_OF_APPL\"")
 	private Date	date_of_appl;
+	@Column(name = "\"REASON_REJECT\"")
 	private String	reason_reject;
 	@Temporal(TemporalType.DATE)
 	@DateTimeFormat(pattern = "dd/MM/yyyy")
+	@Column(name = "\"DATE_OF_REJ\"")
 	private Date	date_of_rej;
+	@Column(name = "\"REMARKS\"")
 	private String	remarks;
+	@Column(name = "\"ENTITY_FLG\"")
 	private Character	entity_flg;
+	@Column(name = "\"DEL_FLG\"")
 	private Character	del_flg;
+	@Column(name = "\"MODIFY_FLG\"")
 	private Character	modify_flg;
+	@Column(name = "\"ENTRY_USER\"")
 	private String	entry_user;
+	@Column(name = "\"MODIFY_USER\"")
 	private String	modify_user;
+	@Column(name = "\"VERIFY_USER\"")
 	private String	verify_user;
 	@Temporal(TemporalType.DATE)
 	@DateTimeFormat(pattern = "dd/MM/yyyy")
+	@Column(name = "\"ENTRY_TIME\"")
 	private Date	entry_time;
 	@Temporal(TemporalType.DATE)
 	@DateTimeFormat(pattern = "dd/MM/yyyy")
+	@Column(name = "\"MODIFY_TIME\"")
 	private Date	modify_time;
 	@Temporal(TemporalType.DATE)
 	@DateTimeFormat(pattern = "dd/MM/yyyy")
+	@Column(name = "\"VERIFY_TIME\"")
 	private Date	verify_time;
 	
 	@Temporal(TemporalType.DATE)
 	@DateTimeFormat(pattern = "dd/MM/yyyy")
+	@Column(name = "\"REPORT_DATE\"")
 	private Date	report_date;
+	@Column(name = "\"REPORT_CODE\"")
 	private String	report_code;
 	@Temporal(TemporalType.DATE)
 	@DateTimeFormat(pattern = "dd/MM/yyyy")
+	@Column(name = "\"REP_PERIOD_FROM\"")
 	private Date	rep_period_from;
 	@Temporal(TemporalType.DATE)
 	@DateTimeFormat(pattern = "dd/MM/yyyy")
+	@Column(name = "\"REP_PERIOD_TO\"")
 	private Date	rep_period_to;
 	
 	

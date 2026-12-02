@@ -54,10 +54,6 @@ PURPOSE		:
 	cursor: pointer;
 }
 
-.dropdown-menu a:hover {
-	background-color: black;
-}
-
 #usertable thead th {
     font-weight: 600 !important;
 	padding: 8px 9px;
@@ -70,18 +66,235 @@ PURPOSE		:
     background-color: #ffffff !important;
 }
 
-/* Keep hover effect subtle */
-#usertable tbody tr:hover td {
-    background-color: #f8f9fa !important;
-}
-
 /* Table row hover color */
 #usertable tbody tr:hover td {
     background-color: #dce5ed !important;
 }
 
-.btn {
-	line-height: 0.5rem;
+.customcol {
+    padding-left: 0px;
+    padding-right: 0px;
+}
+
+/* ==========================================
+   CASE MANAGEMENT - USER PROFILE FORM STYLE
+   ========================================== */
+
+/* Main content width - use full available space */
+.container.content:has(#Modi),
+.container.content:has(#casestudy),
+.container.content:has(#comments),
+.container.content:has(#Adddoc),
+.container.content:has(#cmglist),
+.container.content {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-bottom: 0 !important;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+    padding-bottom: 0 !important;
+}
+
+#Modi, #casestudy, #comments, #Adddoc, #cmglist {
+    width: 100%;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+#Modi .card, #casestudy .card, #comments .card, #Adddoc .card, #cmglist .card {
+    width: 100%;
+    margin: 0 !important;
+    box-sizing: border-box;
+    border: 1px solid #386276;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 95px);
+}
+
+#Modi .card-header, #casestudy .card-header, #comments .card-header, #Adddoc .card-header, #cmglist .card-header {
+    background-color: #386276;
+    min-height: 40px;
+    padding: 8px 15px;
+    color: white;
+    z-index: 2;
+    position: relative;
+    font-size: 14px;
+    font-weight: 200;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    flex-shrink: 0;
+}
+
+/* Card Body scrollable when form is large; header, footer & flag stay fixed */
+#Modi .card-body, #casestudy .card-body, #comments .card-body, #Adddoc .card-body, #cmglist .card-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 8px 15px !important;
+    margin-bottom: 0 !important;
+    position: relative;
+    z-index: 1;
+}
+
+#Modi .card-body::-webkit-scrollbar,
+#casestudy .card-body::-webkit-scrollbar,
+#comments .card-body::-webkit-scrollbar,
+#Adddoc .card-body::-webkit-scrollbar,
+#cmglist .card-body::-webkit-scrollbar {
+    width: 6px;
+}
+#Modi .card-body::-webkit-scrollbar-track,
+#casestudy .card-body::-webkit-scrollbar-track,
+#comments .card-body::-webkit-scrollbar-track,
+#Adddoc .card-body::-webkit-scrollbar-track,
+#cmglist .card-body::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+#Modi .card-body::-webkit-scrollbar-thumb,
+#casestudy .card-body::-webkit-scrollbar-thumb,
+#comments .card-body::-webkit-scrollbar-thumb,
+#Adddoc .card-body::-webkit-scrollbar-thumb,
+#cmglist .card-body::-webkit-scrollbar-thumb {
+    background: #a4b7c1;
+    border-radius: 3px;
+}
+#Modi .card-body::-webkit-scrollbar-thumb:hover,
+#casestudy .card-body::-webkit-scrollbar-thumb:hover,
+#comments .card-body::-webkit-scrollbar-thumb:hover,
+#Adddoc .card-body::-webkit-scrollbar-thumb:hover,
+#cmglist .card-body::-webkit-scrollbar-thumb:hover {
+    background: #386276;
+}
+
+/* User Profile compact form spacing */
+#Modi .form-group, #casestudy .form-group, #comments .form-group, #Adddoc .form-group, #cmglist .form-group {
+    margin-bottom: 0 !important;
+    line-height: normal !important;
+}
+
+#Modi .formline, #casestudy .formline, #comments .formline, #Adddoc .formline, #cmglist .formline {
+    margin-bottom: 3px !important;
+    margin-top: 0 !important;
+    min-height: 0 !important;
+    align-items: center;
+}
+
+#Modi .formline > label[style*="height: 2px"],
+#casestudy .formline > label[style*="height: 2px"],
+#comments .formline > label[style*="height: 2px"],
+#Adddoc .formline > label[style*="height: 2px"],
+#cmglist .formline > label[style*="height: 2px"],
+#Modi label:empty,
+#casestudy label:empty,
+#comments label:empty,
+#Adddoc label:empty,
+#cmglist label:empty {
+    display: none !important;
+}
+
+#Modi .form-control, #casestudy .form-control, #comments .form-control, #Adddoc .form-control, #cmglist .form-control {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+#Modi br, #casestudy br, #comments br, #Adddoc br, #cmglist br {
+    display: none !important;
+}
+
+/* Audit details (flag) - fixed at bottom, full width & same theme as form */
+#Modi .audit-table,
+#casestudy .audit-table,
+#comments .audit-table,
+#Adddoc .audit-table,
+#cmglist .audit-table {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 10px 20px !important;
+    background-color: #dbdfe2 !important;
+    border: none !important;
+    border-top: 1px solid #386276 !important;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+#Modi .audit-table .formline,
+#casestudy .audit-table .formline,
+#comments .audit-table .formline,
+#Adddoc .audit-table .formline,
+#cmglist .audit-table .formline {
+    align-items: center;
+    margin-bottom: 3px !important;
+}
+
+#Modi .audit-table .formline:last-child,
+#casestudy .audit-table .formline:last-child,
+#comments .audit-table .formline:last-child,
+#Adddoc .audit-table .formline:last-child,
+#cmglist .audit-table .formline:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* Footer styling - fixed directly above flag */
+#Modi .card-footer, #casestudy .card-footer, #comments .card-footer, #Adddoc .card-footer, #cmglist .card-footer {
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 4px 10px !important;
+    margin-bottom: 0 !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    background-color: #386276;
+    border-top: 1px solid #386276;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+#Modi .card-footer .btn,
+#Modi .card-footer button,
+#casestudy .card-footer .btn,
+#casestudy .card-footer button,
+#comments .card-footer .btn,
+#comments .card-footer button,
+#Adddoc .card-footer .btn,
+#Adddoc .card-footer button,
+#cmglist .card-footer .btn,
+#cmglist .card-footer button {
+    height: 30px !important;
+    min-height: 30px !important;
+    line-height: 18px !important;
+    padding: 4px 12px !important;
+    margin: 0 4px !important;
+    font-size: 13px !important;
+    font-weight: 500;
+    border-radius: 3px;
+    box-sizing: border-box;
+    vertical-align: middle;
+}
+
+/* Header buttons */
+#Modi .card-header .btn,
+#casestudy .card-header .btn,
+#comments .card-header .btn,
+#Adddoc .card-header .btn,
+#cmglist .card-header .btn {
+    height: 29px !important;
+    min-height: 29px !important;
+    line-height: 17px !important;
+    padding: 4px 12px !important;
+    margin: 0 !important;
+    font-size: 13px !important;
+}
+
+#Modi .btn, #casestudy .btn, #comments .btn, #Adddoc .btn, #cmglist .btn {
+    line-height: 18px !important;
 }
 </style>
 
@@ -208,19 +421,17 @@ PURPOSE		:
 		location.href = Callurl;
 	}
 	function home() {
-		location.href = 'Dashboard'
+		location.href = 'Dashboard';
 	}
 	function home1() {
-		$("#dataHome").modal("toggle");
+		location.href = 'Dashboard';
 	}
 
 	function back() {
-
-		window.history.back();
+		location.href = './CaseList?formmode=list';
 	}
 	function back1() {
-		$("#dataBack").modal("toggle");
-
+		location.href = './CaseList?formmode=list';
 	}
 	function submitform1(a) {
 
@@ -250,8 +461,8 @@ PURPOSE		:
 	};
 
 	function fnClick(a) {
-		var srlno = a.getAttribute("data-srl_no")
-		location.href = 'caselist?formmode=verify&srlno=' + srlno;
+		var srlno = a.getAttribute("data-srl_no") || a.getAttribute("data-cust_id");
+		location.href = 'CaseList?formmode=verify&cust_id=' + srlno;
 
 	}
 	function caselist() {
@@ -493,23 +704,19 @@ PURPOSE		:
 	}
 	function delete_btn_submit(a) {
 
-		var srlno = a.getAttribute("data-srl_no");
-		location.href = 'caselist?formmode=delete&cust_id=' + srlno;
-		/* deleteval = srlno;
-		$("#datadelete").modal("toggle"); */
+		var cust_id = a.getAttribute("data-cust_id") || a.getAttribute("data-srl_no");
+		location.href = 'CaseList?formmode=delete&cust_id=' + cust_id;
 
 	}
 	function submitformdelete(a) {
 
-		var srlno = a.getAttribute("data-srl_no");
-
-		location.href = 'caselist?formmode=delete&cust_id=' + deleteval;
+		var cust_id = a.getAttribute("data-cust_id") || a.getAttribute("data-srl_no") || deleteval;
+		location.href = 'CaseList?formmode=delete&cust_id=' + cust_id;
 
 	};
 	function view_btn_submit(a) {
-		var srlno = a.getAttribute("data-srl_no");
-
-		location.href = 'caselist?formmode=view&cust_id=' + srlno;
+		var cust_id = a.getAttribute("data-cust_id") || a.getAttribute("data-srl_no");
+		location.href = 'CaseList?formmode=view&cust_id=' + cust_id;
 
 	}
 
@@ -642,11 +849,10 @@ PURPOSE		:
 							<b>Customer Search Result</b>
 
 						</div>
-						<div style="height: 350px; overflow-y: scroll; overflow-x: auto; display: block;">
-
-						<table class="table table-bordered  table-hover table-sm"
-							style="width: 100%" id="usertable">
-							<thead class="thead-light">
+						<div style="max-height: 300px; overflow-y: auto; overflow-x: auto; display: block; margin-bottom: 0; padding-bottom: 0;">
+																						<table class="table  table-bordered  table-hover table-sm"
+																														id="usertable" style="width: 100%; margin-bottom: 0; ">
+																														<thead class="thead-light">
 
 								<tr>
 									<!-- <th></th> -->
@@ -688,36 +894,34 @@ PURPOSE		:
 				</div>
 				<div th:if="${formmode}=='list'" class="content">
 					<div class="row">
-						<div class="col-sm-12">
+						<div class="col-sm-12 customcol">
 							<div class="card-header " id="modheadtitle" >
 								<b th:text="${menuname}"></b>
 
-								<div class="btn-group nav-buttons float-right">
+								<div class="btn-group nav-buttons float-right" style="margin-top: -5px;">
 									<button type="button" class="btn btn-xs btn-primary "
 										onclick='alert_add(this)'>Add</button>
 									<button type="button" class="btn btn-xs btn-primary"
 										id="btnInq" onclick="list()" style="border-color: #66dbe0;">List</button>
 								</div>
 							</div>
-							<div style="height: 300px; overflow-y: scroll; overflow-x: auto; display: block;">
-							<table class="table table-bordered  table-hover table-sm"
-								style="width: 100%" id="usertable">
-								<thead class="thead-light">
+							<div style="height: 260px; overflow-y: scroll; overflow-x: auto; display: block;">
+								<table class="table  table-bordered  table-hover table-sm"
+																									id="usertable" style="width: 100%; margin-bottom: 0; ">
+																									<thead class="thead-light">
 
 									<tr>
 										<!-- <th></th> -->
-
-
-										<th>Srl No</th>
-										<th>Primary Sol ID</th>
-										<th>Customer ID</th>
-										<th>Customer Name</th>
-										<th>Customer Open Date</th>
-										<th>Reference Date</th>
-										<th>Referred By</th>
-										<th>Status</th>
-										<th>Remarks</th>
-										<th>Action</th>
+										<th style="width: 8%; position: sticky; top: 0;">Srl No</th>
+										<th style="width: 10%; position: sticky; top: 0;">Primary Sol ID</th>
+										<th style="width: 10%; position: sticky; top: 0;">Customer ID</th>
+										<th style="width: 18%; position: sticky; top: 0;">Customer Name</th>
+										<th style="width: 10%; position: sticky; top: 0;">Customer Open Date</th>
+										<th style="width: 10%; position: sticky; top: 0;">Reference Date</th>
+										<th style="width: 10%; position: sticky; top: 0;">Referred By</th>
+										<th style="width: 8%; position: sticky; top: 0;">Status</th>
+										<th style="width: 10%; position: sticky; top: 0;">Remarks</th>
+										<th style="width: 6%; position: sticky; top: 0; z-index: 2;">Action</th>
 
 									</tr>
 								</thead>
@@ -738,7 +942,7 @@ PURPOSE		:
 
 										<td th:text="${alert?.case_remarks}"></td>
 										<td>
-											 <div class="dropdown">
+											<div class="dropdown">
 												<button class="btn btn-secondary dropdown-toggle"
 													type="button" id="dropdownMenuButton"
 													style="line-height: 0.7; font-size: 11px; color: #3a4550; background: #e3e3e4;"
@@ -747,66 +951,39 @@ PURPOSE		:
 												<div class="dropdown-menu"
 													aria-labelledby="dropdownMenuButton"
 													style="background-color: #e3e3e4; color: #3a4550;">
+													<a th:attr="data-cust_id=${alert.cust_id}"
+														onclick="view_btn_submit(this);" class="dropdown-item"
+														style="cursor: pointer; background-color: #e3e3e4; color: #3a4550; height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
+														title="View" id="view_btn">View</a>
+													<div class="dropdown-divider"></div>
 													<a th:attr="data-custId=${alert?.cif_id}"
 														onclick="fnClick1(this);" class="dropdown-item"
-														title="Inquiry"
-														style="cursor: pointer; height: 20px; color: #12161b; background: #e3e3e4; height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
-														id="view_btn">Inquiry</a>
-
-
+														style="cursor: pointer; height: 16px; color: #12161b; background: #e3e3e4; border-radius: .20rem; padding: 2px 10px; top: 10px;"
+														title="Customer Inquiry" id="cust_inq_btn">Customer Inquiry</a>
 													<div class="dropdown-divider"></div>
 													<a th:attr="data-cust_id=${alert.cust_id}"
 														class="dropdown-item" title="Modify"
-														style="cursor: pointer; height: 20px; color: #12161b; background: #e3e3e4; height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
+														style="cursor: pointer; height: 16px; color: #12161b; background: #e3e3e4; border-radius: .20rem; padding: 2px 10px; top: 10px;"
 														id="edit_value" onclick="edit_btn_submit(this)">Modify</a>
 													<div class="dropdown-divider"></div>
 													<a th:attr="data-cust_id=${alert.cust_id}"
 														class="dropdown-item" title="Case Study"
-														style="cursor: pointer; height: 20px; color: #12161b; background: #e3e3e4; height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
-														id="edit_value" onclick="open_case_study(this)">Case
-														Study</a>
-
+														style="cursor: pointer; height: 16px; color: #12161b; background: #e3e3e4; border-radius: .20rem; padding: 2px 10px; top: 10px;"
+														id="case_study_value" onclick="open_case_study(this)">Case Study</a>
 													<div class="dropdown-divider"
 														th:if="${alert.entity_flg}=='N'"></div>
 													<a th:if="${alert.entity_flg}=='N'"
 														th:attr="data-cust_id=${alert.cust_id}"
 														class="dropdown-item" title="Verify"
-														style="cursor: pointer; height: 20px; color: #12161b; background: #e3e3e4; height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
-														id="verify_value" onclick="alert_verify(this)">verify</a>
-
-
-
+														style="cursor: pointer; height: 16px; color: #12161b; background: #e3e3e4; border-radius: .20rem; padding: 2px 10px; top: 10px;"
+														id="verify_value" onclick="alert_verify(this)">Verify</a>
+													<div class="dropdown-divider"></div>
+													<a th:attr="data-cust_id=${alert.cust_id}"
+														class="dropdown-item" title="Delete"
+														style="cursor: pointer; height: 16px; color: #12161b; background: #e3e3e4; border-radius: .20rem; padding: 2px 10px; top: 10px;"
+														id="delete_value" onclick="delete_btn_submit(this)">Delete</a>
 												</div>
-											</div> 
-											
-											<!-- <div class="dropdown">
-													<button class="btn btn-secondary dropdown-toggle"
-														type="button" id="dropdownMenuButton"
-														style="line-height: 0.7; font-size: 11px; color: #3a4550; background: #e3e3e4;"
-														data-toggle="dropdown" aria-haspopup="true"
-														aria-expanded="false">Action</button>
-													<div class="dropdown-menu"
-														aria-labelledby="dropdownMenuButton"
-														style="background-color: #e3e3e4; color: #3a4550;">
-
-														<a th:attr="data-dataid=${alert.dataid}"
-															class="dropdown-item" title="Modify"
-															style="cursor: pointer; height: 20px; color: #12161b; background: #e3e3e4; height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
-															id="edit_value" onclick="edit_btn_submitEnt(this)">Modify</a>
-
-
-														<div class="dropdown-divider"
-															th:if="${alert.entity_flg}=='N'"></div>
-														<a th:if="${alert.entity_flg}=='N'"
-															th:attr="data-dataid=${alert.dataid}"
-															class="dropdown-item" title="Verify"
-															style="cursor: pointer; height: 20px; color: #12161b; background: #e3e3e4; height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
-															id="verify_value" onclick="verify_btn_submitEnt(this)">verify</a>
-
-
-
-													</div>
-												</div> -->
+											</div>
 										</td>
 										<!-- <td th:text="${#numbers.formatDecimal(account.clr_bal_amt,1,'COMMA',2,'POINT')}"  align="right" >CHENNAI</td> -->
 
@@ -952,8 +1129,8 @@ PURPOSE		:
 					</div>
 				</div>
 
-				<!-- ------------------------------Modify&Verify------------------- -->
-				<div th:if="${formmode}=='edit' OR ${formmode}=='verify' "
+				<!-- ------------------------------Modify&Verify&View&Delete------------------- -->
+				<div th:if="${formmode}=='edit' OR ${formmode}=='verify' OR ${formmode}=='view' OR ${formmode}=='delete'"
 					class="container content">
 					<div class="row">
 						<div class="col-sm-12 ">
@@ -1070,7 +1247,7 @@ PURPOSE		:
 														id="ref_date" name="ref_date" value=""
 														class="form-control form-control-sm" autocomplete="off" />
 												</div>
-												<div th:if="${formmode}=='verify'" class="col-sm-3">
+												<div th:if="${formmode}=='verify' OR ${formmode}=='view' OR ${formmode}=='delete'" class="col-sm-3">
 													<input type="text"
 														th:value="${#dates.format(Modi?.ref_date,'dd/MM/yyyy')}"
 														id="ref_date" name="ref_date" value=""
@@ -1094,7 +1271,7 @@ PURPOSE		:
 														id="ref_person" class="form-control form-control-sm"
 														name="ref_person" autocomplete="off" required />
 												</div>
-												<div th:if="${formmode}=='verify'" class="col-sm-3">
+												<div th:if="${formmode}=='verify' OR ${formmode}=='view' OR ${formmode}=='delete'" class="col-sm-3">
 													<input type="text" th:value="${Modi?.ref_person}"
 														id="ref_person" class="form-control form-control-sm"
 														name="ref_person" autocomplete="off" readonly />
@@ -1121,7 +1298,7 @@ PURPOSE		:
 														<option value="Closed">Closed</option>
 													</select>
 												</div>
-												<div th:if="${formmode}=='verify'" class="col-sm-3">
+												<div th:if="${formmode}=='verify' OR ${formmode}=='view' OR ${formmode}=='delete'" class="col-sm-3">
 													<input type="text" th:value="${Modi?.case_status}"
 														id="case_status" name="case_status" value=""
 														class="form-control form-control-sm" autocomplete="off"
@@ -1142,7 +1319,7 @@ PURPOSE		:
 														id="case_remarks" name="case_remarks" value=""
 														class="form-control form-control-sm" autocomplete="off" />
 												</div>
-												<div th:if="${formmode}=='verify'" class="col-sm-3">
+												<div th:if="${formmode}=='verify' OR ${formmode}=='view' OR ${formmode}=='delete'" class="col-sm-3">
 													<input type="text" th:value="${Modi?.case_remarks}"
 														id="case_remarks" name="case_remarks" value=""
 														class="form-control form-control-sm" autocomplete="off"
@@ -1161,116 +1338,115 @@ PURPOSE		:
 											</div>
 
 
-											<div class="card-footer text-center" style="height: 38px;">
-												<button th:if="${formmode}=='delete'" type="button"
-													class="btn btn-xs btn-primary" style="margin-top: -12px;"
-													onclick="submitform(this);" form="MonitorParameter"
-													id="btnDelete" th:attr="data-formmode=${formmode}">Delete</button>
-
-												<button th:if="${formmode}=='verify'" type="button"
-													class="btn btn-xs btn-primary" style="margin-top: -12px;"
-													onclick="verifyform(this);" form="Modi" id="btnVerify"
-													th:attr="data-formmode=${formmode}">Verify</button>
-
-												<button th:if="${formmode}=='edit'" type="button"
-													style="margin-top: -12px;" class="btn btn-xs btn-primary"
-													onclick="submitform(this);" form="Modi" id="btnSubmit"
-													th:attr="data-formmode=${formmode}">Submit</button>
-
-												<button type="button" class="btn btn-xs btn-primary"
-													id="btnHome" style="margin-top: -12px;" onclick="home1();">Home</button>
-
-												<button type="button" class="btn btn-xs btn-primary"
-													id="btnBack" style="margin-top: -12px;" onclick="back1();">Back</button>
-
-											</div>
 										</div>
 									</div>
 
-									<div class="container content"
-										style="border: 1px solid #36404a; padding: 15px;">
-										<div class="row formline">
+									<div class="card-footer text-center" style="height: 40px;">
+										<button type="button" class="btn btn-xs btn-primary"
+											id="btnHome" onclick="home();">Home</button>
 
-											<label class="col-sm-2">Entry User</label>
-											<div class="col-sm-2">
-												<input type="text" th:value="${session.USERID}"
-													id="entry_user" name="entry_user"
-													class="form-control form-control-sm" autocomplete="off"
-													readonly />
+										<button th:if="${formmode}=='delete'" type="button"
+											class="btn btn-xs btn-primary"
+											onclick="submitform(this);" form="Modi"
+											id="btnDelete" th:attr="data-formmode=${formmode}">Delete</button>
 
-											</div>
-											<label class="col-sm-2">Modify User</label>
-											<div class="col-sm-2">
-												<input type="text" th:if="${formmode}=='edit' "
-													th:value="${session.USERID}" id="modify_user"
-													name="modify_user" class="form-control form-control-sm"
-													autocomplete="off" readonly /> <input type="text"
-													th:if="${formmode}=='verify'"
-													th:value="${Modi?.modify_user}" id="modify_user"
-													name="modify_user" class="form-control form-control-sm"
-													autocomplete="off" readonly />
-											</div>
+										<button th:if="${formmode}=='verify'" type="button"
+											class="btn btn-xs btn-primary"
+											onclick="verifyform(this);" form="Modi" id="btnVerify"
+											th:attr="data-formmode=${formmode}">Verify</button>
 
-											<label class="col-sm-2">Verify User</label>
-											<div class="col-sm-2">
-												<input th:if="${formmode}=='edit' " type="text"
-													th:value="${Modi?.verify_user}" id="verify_user"
-													name="verify_user" class="form-control form-control-sm"
-													autocomplete="off" readonly /> <input type="text"
-													th:if="${formmode}=='verify' " th:value="${session.USERID}"
-													id="verify_user" name="verify_user"
-													class="form-control form-control-sm" autocomplete="off"
-													readonly />
-											</div>
-										</div>
-										<div class="row formline">
-											<label style="height: 2px;"></label>
+										<button th:if="${formmode}=='edit'" type="button"
+											class="btn btn-xs btn-primary"
+											onclick="submitform(this);" form="Modi" id="btnSubmit"
+											th:attr="data-formmode=${formmode}">Submit</button>
 
-										</div>
-										<div class="row formline">
-
-											<label class="col-sm-2">Entry Time</label>
-											<div class="col-sm-2">
-												<input type="text" id="entry_time1" name="entry_date"
-													class="form-control form-control-sm" autocomplete="off"
-													readonly />
-											</div>
-
-											<label class="col-sm-2">Modify Time</label>
-											<div class="col-sm-2">
-												<input type="text" th:if="${formmode}=='edit'"
-													id="verify_time1" name="modify_date"
-													class="form-control form-control-sm" autocomplete="off"
-													readonly /> <input type="text"
-													th:if="${formmode}=='verify'"
-													th:value="${#dates.format(Modi?.modify_date,'dd/MM/yyyy')}"
-													id="" name="modify_date"
-													class="form-control form-control-sm" autocomplete="off"
-													readonly />
-
-											</div>
-
-
-
-											<label class="col-sm-2">Verify Time</label>
-											<div class="col-sm-2">
-												<input type="text" th:if="${formmode}=='edit'"
-													id="verify_time" name="verify_date"
-													class="form-control form-control-sm" autocomplete="off"
-													readonly /> <input type="text"
-													th:if="${formmode}=='verify'" id="verify_time1"
-													name="verify_date" class="form-control form-control-sm"
-													autocomplete="off" readonly />
-
-											</div>
-
-											<label></label>
-										</div>
-
-
-
-
+										<button type="button" class="btn btn-xs btn-primary"
+											id="btnBack" onclick="back();">Back</button>
 									</div>
+
+									<div class="audit-table"
+										th:if="${formmode}=='edit' OR ${formmode}=='verify' OR ${formmode}=='delete' OR ${formmode}=='view'"
+										style="padding: 10px 20px; background-color: #dbdfe2; border-top: 1px solid #386276; margin: 0;">
+									<div class="row formline">
+										<label class="col-sm-2">Entry User</label>
+										<div class="col-sm-2">
+											<input type="text" th:value="${Modi?.entry_user != null ? Modi.entry_user : session.USERID}"
+												id="entry_user" name="entry_user"
+												class="form-control form-control-sm" autocomplete="off"
+												readonly />
+										</div>
+
+										<label class="col-sm-2">Modify User</label>
+										<div class="col-sm-2">
+											<input type="text" th:if="${formmode}=='edit' "
+												th:value="${session.USERID}" id="modify_user"
+												name="modify_user" class="form-control form-control-sm"
+												autocomplete="off" readonly />
+											<input type="text"
+												th:if="${formmode}=='verify' OR ${formmode}=='view' OR ${formmode}=='delete'"
+												th:value="${Modi?.modify_user}" id="modify_user"
+												name="modify_user" class="form-control form-control-sm"
+												autocomplete="off" readonly />
+										</div>
+
+										<label class="col-sm-2">Verify User</label>
+										<div class="col-sm-2">
+											<input th:if="${formmode}=='edit' OR ${formmode}=='view' OR ${formmode}=='delete'" type="text"
+												th:value="${Modi?.verify_user}" id="verify_user"
+												name="verify_user" class="form-control form-control-sm"
+												autocomplete="off" readonly />
+											<input type="text"
+												th:if="${formmode}=='verify' " th:value="${session.USERID}"
+												id="verify_user" name="verify_user"
+												class="form-control form-control-sm" autocomplete="off"
+												readonly />
+										</div>
+									</div>
+
+									<div class="row formline">
+										<label style="height: 2px;"></label>
+									</div>
+
+									<div class="row formline">
+										<label class="col-sm-2">Entry Time</label>
+										<div class="col-sm-2">
+											<input type="text" th:value="${#dates.format(Modi?.entry_date,'dd-MM-yyyy')}"
+												id="entry_time1" name="entry_date"
+												class="form-control form-control-sm" autocomplete="off"
+												readonly />
+										</div>
+
+										<label class="col-sm-2">Modify Time</label>
+										<div class="col-sm-2">
+											<input type="text" th:if="${formmode}=='edit'"
+												th:value="${#dates.format(new java.util.Date(),'dd-MM-yyyy')}"
+												id="modify_time1" name="modify_date"
+												class="form-control form-control-sm" autocomplete="off"
+												readonly />
+											<input type="text"
+												th:if="${formmode}=='verify' OR ${formmode}=='view' OR ${formmode}=='delete'"
+												th:value="${#dates.format(Modi?.modify_date,'dd-MM-yyyy')}"
+												id="modify_time1" name="modify_date"
+												class="form-control form-control-sm" autocomplete="off"
+												readonly />
+										</div>
+
+										<label class="col-sm-2">Verify Time</label>
+										<div class="col-sm-2">
+											<input type="text" th:if="${formmode}=='edit' OR ${formmode}=='view' OR ${formmode}=='delete'"
+												th:value="${#dates.format(Modi?.verify_date,'dd-MM-yyyy')}"
+												id="verify_time" name="verify_date"
+												class="form-control form-control-sm" autocomplete="off"
+												readonly />
+											<input type="text"
+												th:if="${formmode}=='verify'"
+												th:value="${#dates.format(new java.util.Date(),'dd-MM-yyyy')}"
+												id="verify_time" name="verify_date"
+												class="form-control form-control-sm" autocomplete="off"
+												readonly />
+										</div>
+									</div>
+								</div>
 								</div>
 							</form>
 
@@ -1309,7 +1485,7 @@ PURPOSE		:
 										</div>
 
 									</div>
-									<label></label>
+									<div class="card-body">
 									<div class="row formline">
 
 										<div class="col-sm-2">
@@ -1434,16 +1610,14 @@ PURPOSE		:
 											</tr>
 										</tbody>
 									</table>
-								</div>
-								<div class="card-footer text-center" style="height: 38px;">
+									</div>
+									<div class="card-footer text-center" style="height: 40px;">
+										<button type="button" class="btn btn-xs btn-primary"
+											id="btnHome" onclick="home();">Home</button>
 
-
-									<button type="button" class="btn btn-xs btn-primary"
-										id="btnHome" style="margin-top: -12px;" onclick="home1();">Home</button>
-
-									<button type="button" class="btn btn-xs btn-primary"
-										id="btnBack" style="margin-top: -12px;" onclick="back1();">Back</button>
-
+										<button type="button" class="btn btn-xs btn-primary"
+											id="btnBack" onclick="back();">Back</button>
+									</div>
 								</div>
 							</form>
 
@@ -1478,7 +1652,7 @@ PURPOSE		:
 										</div>
 
 									</div>
-									<label></label>
+									<div class="card-body">
 									<div class="row formline">
 
 										<div class="col-sm-2">
@@ -1805,33 +1979,34 @@ PURPOSE		:
 											</tr>
 										</tbody>
 									</table>
+									</div>
 
-									<div class="card-footer text-center" style="height: 38px;">
+									<div class="card-footer text-center" style="height: 40px;">
+										<button type="button" class="btn btn-xs btn-primary"
+											id="btnHome" onclick="home();">Home</button>
 
 										<button th:if="${formmode}=='verifycomments'" type="button"
-											class="btn btn-xs btn-primary" style="margin-top: -12px;"
+											class="btn btn-xs btn-primary"
 											onclick="commentverifyform(this);" form="comments"
 											id="btnVerify" th:attr="data-formmode=${formmode}">Verify</button>
 
 										<button th:if="${formmode}=='editcomments'" type="button"
-											style="margin-top: -12px;" class="btn btn-xs btn-primary"
+											class="btn btn-xs btn-primary"
 											onclick="commentsubmitform(this);" form="comments"
 											id="btnSubmit" th:attr="data-formmode=${formmode}">Submit</button>
 
 										<button th:if="${formmode}=='addcomments'" type="button"
-											style="margin-top: -12px;" class="btn btn-xs btn-primary"
+											class="btn btn-xs btn-primary"
 											onclick="commentsubmitform(this);" form="comments"
 											id="btnSubmit" th:attr="data-formmode=${formmode}">Submit</button>
 
 										<button type="button" class="btn btn-xs btn-primary"
-											id="btnHome" style="margin-top: -12px;" onclick="home1();">Home</button>
-
-										<button type="button" class="btn btn-xs btn-primary"
-											id="btnBack" style="margin-top: -12px;" onclick="back1();">Back</button>
+											id="btnBack" onclick="back();">Back</button>
 
 									</div>
-									<div th:each="Modi: ${comments}" class="container content"
-										style="border: 1px solid #36404a; padding: 15px;">
+
+									<div th:each="Modi: ${comments}" class="audit-table"
+										style="padding: 10px 20px; background-color: #dbdfe2; border-top: 1px solid #386276; margin: 0;">
 										<div class="row formline">
 
 											<label class="col-sm-2">Entry User</label>

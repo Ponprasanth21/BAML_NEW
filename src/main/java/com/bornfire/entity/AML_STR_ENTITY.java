@@ -3,6 +3,7 @@ package com.bornfire.entity;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.persistence.Table;
@@ -14,149 +15,411 @@ import org.springframework.format.annotation.DateTimeFormat;
 public class AML_STR_ENTITY {
 	
 	@Id
+	@Column(name = "\"REPORT_ID\"")
 	private String report_id;
+
+	@Column(name = "\"REPORT_TYPE\"")
 	private String report_type;
 	
+	@Column(name = "\"ENTITY_REFERENCE_NO\"")
 	private String entity_reference_no;
+
+	@Column(name = "\"FIU_REFERENCE_NO\"")
 	private String fiu_reference_no;
+
 	@DateTimeFormat(pattern = "dd/MM/yyyy")
+	@Column(name = "\"SUBMISSION_DATE\"")
 	private Date submission_date;
+
+	@Column(name = "\"BUSINESS_TYPE\"")
 	private String business_type;
+
+	@Column(name = "\"DETAILS_FOR_OTHERS_1\"")
 	private String details_for_others_1;
+
+	@Column(name = "\"NAME_ENTITY\"")
 	private String name_entity;
+
+	@Column(name = "\"ACRONYM\"")
 	private String acronym;
+
+	@Column(name = "\"SECTOR\"")
 	private String sector;
+
+	@Column(name = "\"FIRST_NAME_2\"")
 	private String first_name_2;
+
+	@Column(name = "\"LAST_NAME_2\"")
 	private String last_name_2;
+
 	@DateTimeFormat(pattern = "dd/MM/yyyy")
+	@Column(name = "\"DATE_OF_BIRTH_2\"")
 	private Date date_of_birth_2;
+
+	@Column(name = "\"NIC\"")
 	private String nic;
+
+	@Column(name = "\"OCCUPATION_2\"")
 	private String occupation_2;
+
+	@Column(name = "\"STREET_ADDRESS_2_2\"")
 	private String street_address_2_2;
+
+	@Column(name = "\"CITY_2_2\"")
 	private String city_2_2;
+
+	@Column(name = "\"COUNTRY_2\"")
 	private String country_2;
+
+	@Column(name = "\"TELEPHONE_NO_2\"")
 	private String telephone_no_2;
+
+	@Column(name = "\"FAX_NO_2\"")
 	private String fax_no_2;
+
+	@Column(name = "\"SUPERVISED_BY\"")
 	private String supervised_by;
+
+	@Column(name = "\"TOTAL_STR\"")
 	private BigDecimal total_str;
+
+	@Column(name = "\"IN_OFF1\"")
 	private String in_off1;
+
+	@Column(name = "\"IN_OFF2\"")
 	private String in_off2;
+
+	@Column(name = "\"IN_OFF3\"")
 	private String in_off3;
+
+	@Column(name = "\"IN_OFF4\"")
 	private String in_off4;
+
+	@Column(name = "\"IN_OFF5\"")
 	private String in_off5;
+
+	@Column(name = "\"IN_OFF6\"")
 	private String in_off6;
+
+	@Column(name = "\"DETAILS_FOR_OTHERS_3\"")
 	private String details_for_others_3;
+
+	@Column(name = "\"DESCRIPTION_TAKEN_3_2\"")
 	private String description_taken_3_2;
+
+	@Column(name = "\"MATERIAL_IMPACT\"")
 	private String material_impact;
+
+	@Column(name = "\"MATERIAL_IMPACT_DESC\"")
 	private String material_impact_desc;
+
+	@Column(name = "\"DESCRIPTION_TAKEN_3_3\"")
 	private String description_taken_3_3;
+
+	@Column(name = "\"TRAN_ID\"")
 	private String tran_id;
+
 	@DateTimeFormat(pattern = "dd/MM/yyyy")
+	@Column(name = "\"TRAN_DATE\"")
 	private Date tran_date;
+
 	@DateTimeFormat(pattern = "dd/MM/yyyy")
+	@Column(name = "\"TRAN_DATE_1\"")
 	private Date tran_date_1;
+
+	@Column(name = "\"TRAN_TYPE\"")
 	private String tran_type;
+
 	@DateTimeFormat(pattern = "dd/MM/yyyy")
+	@Column(name = "\"DATE_DETECTED\"")
 	private Date date_detected;
+
+	@Column(name = "\"CRNCY_CODE\"")
 	private String crncy_code;
+
+	@Column(name = "\"FX_TRAN_AMT\"")
 	private BigDecimal fx_tran_amt;
+
+	@Column(name = "\"RATE_5_8\"")
 	private BigDecimal rate_5_8;
+
+	@Column(name = "\"TRAN_AMT\"")
 	private BigDecimal tran_amt;
+
+	@Column(name = "\"TRAN_PARTICULAR\"")
 	private String tran_particular;
+
+	@Column(name = "\"ITEM_TYPE\"")
 	private String item_type;
+
+	@Column(name = "\"COMMENTS_SERVICES\"")
 	private String comments_services;
+
+	@Column(name = "\"PREVIOUSLY_TO\"")
 	private String previously_to;
+
+	@Column(name = "\"PRESENTLY_TO\"")
 	private String presently_to;
+
+	@Column(name = "\"ESTIMATE_VALUE\"")
 	private BigDecimal estimate_value;
+
+	@Column(name = "\"STATUS_CODE\"")
 	private String status_code;
+
+	@Column(name = "\"DISPOSED_VALUE\"")
 	private BigDecimal disposed_value;
+
+	@Column(name = "\"STREET_ADDRESS\"")
 	private String street_address;
+
+	@Column(name = "\"CITY_5\"")
 	private String city_5;
+
+	@Column(name = "\"NAME_PERSONS_1\"")
 	private String name_persons_1;
+
+	@Column(name = "\"REPORTING_ENTITY_1\"")
 	private String reporting_entity_1;
+
+	@Column(name = "\"CAPACITY_TRANSACTION_1\"")
 	private String capacity_transaction_1;
+
+	@Column(name = "\"NAME_PERSONS_2\"")
 	private String name_persons_2;
+
+	@Column(name = "\"REPORTING_ENTITY_2\"")
 	private String reporting_entity_2;
+
+	@Column(name = "\"CAPACITY_TRANSACTION_2\"")
 	private String capacity_transaction_2;
+
+	@Column(name = "\"NAME_PERSONS_3\"")
 	private String name_persons_3;
+
+	@Column(name = "\"REPORTING_ENTITY_3\"")
 	private String reporting_entity_3;
+
+	@Column(name = "\"CAPACITY_TRANSACTION_3\"")
 	private String capacity_transaction_3;
+
+	@Column(name = "\"NAME_PERSONS_4\"")
 	private String name_persons_4;
+
+	@Column(name = "\"REPORTING_ENTITY_4\"")
 	private String reporting_entity_4;
+
+	@Column(name = "\"CAPACITY_TRANSACTION_4\"")
 	private String capacity_transaction_4;
+
+	@Column(name = "\"NAME_PERSONS_5\"")
 	private String name_persons_5;
+
+	@Column(name = "\"REPORTING_ENTITY_5\"")
 	private String reporting_entity_5;
+
+	@Column(name = "\"CAPACITY_TRANSACTION_5\"")
 	private String capacity_transaction_5;
+
+	@Column(name = "\"FROM_TYPE\"")
 	private String from_type;
+
+	@Column(name = "\"FROM_PARTY\"")
 	private String from_party;
+
+	@Column(name = "\"TO_TYPE\"")
 	private String to_type;
+
+	@Column(name = "\"TO_PARTY\"")
 	private String to_party;
+
+	@Column(name = "\"CLIENT_ACCOUNT\"")
 	private String client_account;
+
+	@Column(name = "\"CLIENT_TYPE\"")
 	private String client_type;
+
+	@Column(name = "\"CLIENT_PERSON\"")
 	private String client_person;
+
+	@Column(name = "\"NON_CLIENT_ACCOUNT\"")
 	private String non_client_account;
+
+	@Column(name = "\"NON_TYPE\"")
 	private String non_type;
+
+	@Column(name = "\"NON_PERSON\"")
 	private String non_person;
+
+	@Column(name = "\"REF_NUM\"")
 	private String ref_num;
+
+	@Column(name = "\"PARTY_CODE\"")
 	private String party_code;
+
+	@Column(name = "\"ROLE_6\"")
 	private String role_6;
+
+	@Column(name = "\"FUNDS_TYPE_6\"")
 	private String funds_type_6;
+
+	@Column(name = "\"COUNTRY_6\"")
 	private String country_6;
+
+	@Column(name = "\"FORACID\"")
 	private String foracid;
+
+	@Column(name = "\"ACCT_NAME\"")
 	private String acct_name;
+
+	@Column(name = "\"ACCT_NAME_1\"")
 	private String acct_name_1;
+
+	@Column(name = "\"SCHM_TYPE\"")
 	private String schm_type;
+
+	@Column(name = "\"ACCT_CRNCY_CODE\"")
 	private String acct_crncy_code;
+
+	@Column(name = "\"ACCT_STATUS\"")
 	private String acct_status;
+
 	@DateTimeFormat(pattern = "dd/MM/yyyy")
+	@Column(name = "\"ACCT_OPN_DATE\"")
 	private Date acct_opn_date;
+
 	@DateTimeFormat(pattern = "dd/MM/yyyy")
+	@Column(name = "\"ACCT_CLOSED_DATE\"")
 	private Date acct_closed_date;
+
+	@Column(name = "\"CLR_BAL_AMT\"")
 	private BigDecimal clr_bal_amt;
+
 	@DateTimeFormat(pattern = "dd/MM/yyyy")
+	@Column(name = "\"TRAN_DATE_7\"")
 	private Date tran_date_7;
+
+	@Column(name = "\"COMMENTS_DETAILS_6\"")
 	private String comments_details_6;
+
+	@Column(name = "\"TRAN_ID_7\"")
 	private String tran_id_7;
+
+	@Column(name = "\"PARTY_CODE_7\"")
 	private String party_code_7;
+
+	@Column(name = "\"ROLE_7\"")
 	private String role_7;
+
+	@Column(name = "\"FUNDS_TYPE_7\"")
 	private String funds_type_7;
+
+	@Column(name = "\"COUNTRY_7_4\"")
 	private String country_7_4;
+
+	@Column(name = "\"NAME_7\"")
 	private String name_7;
+
+	@Column(name = "\"INCORPORATION_FORM_7\"")
 	private String incorporation_form_7;
+
+	@Column(name = "\"SECTOR_7\"")
 	private String sector_7;
+
+	@Column(name = "\"REGISTRATION_NUMBER\"")
 	private String registration_number;
+
+	@Column(name = "\"ADDR_7\"")
 	private String addr_7;
+
 	@DateTimeFormat(pattern = "dd/MM/yyyy")
+	@Column(name = "\"DATE_OF_INCORPORATION\"")
 	private Date date_of_incorporation;
+
+	@Column(name = "\"COUNTRYOFINCORPORATION\"")
 	private String countryofincorporation;
+
+	@Column(name = "\"CITY_7\"")
 	private String city_7;
+
+	@Column(name = "\"COUNTRY_7_13\"")
 	private String country_7_13;
+
+	@Column(name = "\"PHONE_7\"")
 	private String phone_7;
+
+	@Column(name = "\"PHONE_9\"")
 	private String phone_9;
+
+	@Column(name = "\"COMMENTS_DETAILS_7\"")
 	private String comments_details_7;
+
+	@Column(name = "\"TRAN_ID_8\"")
 	private String tran_id_8;
+
+	@Column(name = "\"PARTY_CODE_8\"")
 	private String party_code_8;
+
+	@Column(name = "\"ROLE_8\"")
 	private String role_8;
+
+	@Column(name = "\"FUNDS_TYPE_8\"")
 	private String funds_type_8;
+
+	@Column(name = "\"COUNTRY_8_4\"")
 	private String country_8_4;
+
+	@Column(name = "\"GENDER_8\"")
 	private String gender_8;
+
+	@Column(name = "\"CUST_FIRST_NAME\"")
 	private String cust_first_name;
+
+	@Column(name = "\"CUST_LAST_NAME\"")
 	private String cust_last_name;
+
+	@Column(name = "\"ADDR_8\"")
 	private String addr_8;
+
+	@Column(name = "\"CITY_8\"")
 	private String city_8;
+
+	@Column(name = "\"COUNTRY_8_10\"")
 	private String country_8_10;
+
+	@Column(name = "\"PHONE_8\"")
 	private String phone_8;
+
 	@DateTimeFormat(pattern = "dd/MM/yyyy")
+	@Column(name = "\"DATE_OF_BIRTH_8\"")
 	private Date date_of_birth_8;
+
+	@Column(name = "\"NATIONALITY_8\"")
 	private String nationality_8;
+
+	@Column(name = "\"RESIDENCE_COUNTRY\"")
 	private String residence_country;
+
+	@Column(name = "\"IDENTIFIER_8\"")
 	private String identifier_8;
+
+	@Column(name = "\"INSIDER_RELATIONSHIP\"")
 	private String insider_relationship;
+
 	@DateTimeFormat(pattern = "dd/MM/yyyy")
+	@Column(name = "\"DATE_OF_SUSPENSION\"")
 	private Date date_of_suspension;
+
+	@Column(name = "\"IS_SIGNATORY\"")
 	private String is_signatory;
+
+	@Column(name = "\"PRIMARY_SIGNATORY_ROLE\"")
 	private String primary_signatory_role;
+
+	@Column(name = "\"ROLE_8_18\"")
 	private String role_8_18;
+
+	@Column(name = "\"COMMENTS_DETAILS_8\"")
 	private String comments_details_8;
 
 	public String getReport_id() {

@@ -51,6 +51,213 @@ PURPOSE		:
 .btn {
 	line-height: 0.5rem;
 }
+
+/* ==========================================
+   RULE ENGINE - USER PROFILE FORM STYLE
+   ========================================== */
+
+/* Main content width - use full available space */
+.container.content:has(#RuleEngine),
+.container.content {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-bottom: 0 !important;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+    padding-bottom: 0 !important;
+}
+
+#RuleEngine {
+    width: 100%;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+#RuleEngine .card {
+    width: 100%;
+    margin: 0 !important;
+    box-sizing: border-box;
+    border: 1px solid #386276;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 95px);
+}
+
+#RuleEngine .card-header {
+    background-color: #386276;
+    min-height: 40px;
+    padding: 8px 15px;
+    color: white;
+    z-index: 2;
+    position: relative;
+    font-size: 14px;
+    font-weight: 200;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    flex-shrink: 0;
+}
+
+/* Card Body scrollable when form is large; header, footer & flag stay fixed */
+#RuleEngine .card-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 8px 15px !important;
+    margin-bottom: 0 !important;
+    position: relative;
+    z-index: 1;
+}
+
+#RuleEngine .card-body::-webkit-scrollbar {
+    width: 6px;
+}
+#RuleEngine .card-body::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+#RuleEngine .card-body::-webkit-scrollbar-thumb {
+    background: #a4b7c1;
+    border-radius: 3px;
+}
+#RuleEngine .card-body::-webkit-scrollbar-thumb:hover {
+    background: #386276;
+}
+
+/* User Profile compact form spacing */
+#RuleEngine .form-group {
+    margin-bottom: 0 !important;
+    line-height: normal !important;
+}
+
+#RuleEngine .formline {
+    margin-bottom: 3px !important;
+    margin-top: 0 !important;
+    min-height: 0 !important;
+    align-items: center;
+}
+
+#RuleEngine .formline > label[style*="height: 2px"] {
+    display: none !important;
+}
+
+#RuleEngine .form-control {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+#RuleEngine h4 {
+    font-size: 14px;
+    font-weight: 200;
+    margin: 0 !important;
+    line-height: 20px !important;
+}
+
+#RuleEngine br {
+    display: none !important;
+}
+
+/* Audit details (flag) - fixed at bottom, full width & same theme as form */
+#RuleEngine .audit-table {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 10px 20px !important;
+    background-color: #dbdfe2 !important;
+    border: none !important;
+    border-top: 1px solid #386276 !important;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+#RuleEngine .audit-table .formline {
+    align-items: center;
+    margin-bottom: 3px !important;
+}
+
+#RuleEngine .audit-table .formline:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* ==========================================
+   FOOTER SIZE AND ALIGNMENT
+   ========================================== */
+
+#RuleEngine .card-footer {
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 4px 10px !important;
+    margin-bottom: 0 !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    background-color: #386276;
+    border-top: 1px solid #386276;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+/* ==========================================
+   BUTTON SIZE STANDARDIZATION
+   ========================================== */
+
+#RuleEngine .card-footer .btn,
+#RuleEngine .card-footer button {
+    height: 30px !important;
+    min-height: 30px !important;
+    line-height: 18px !important;
+    padding: 4px 12px !important;
+    margin: 0 4px !important;
+    font-size: 13px !important;
+    font-weight: 500;
+    border-radius: 3px;
+    box-sizing: border-box;
+    vertical-align: middle;
+}
+
+/* Header List button */
+#RuleEngine .card-header .btn {
+    height: 29px !important;
+    min-height: 29px !important;
+    line-height: 17px !important;
+    padding: 4px 12px !important;
+    margin: 0 !important;
+    font-size: 13px !important;
+}
+
+#RuleEngine .btn {
+    line-height: 18px !important;
+}
+
+/* Table Styles & Sticky Header */
+#usertable thead th {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 10 !important;
+    font-weight: 600 !important;
+    padding: 8px 9px;
+    font-size: 12px;
+}
+
+#usertable,
+#usertable tbody td {
+    background-color: #ffffff !important;
+}
+
+#usertable tbody tr:hover td {
+    background-color: #dce5ed !important;
+}
+
+#modheadtitle {
+    position: sticky;
+    top: 0;
+    z-index: 15;
+}
 </style>
 <script th:inline="javascript">
 	$(document).ready(function() {
@@ -434,20 +641,21 @@ PURPOSE		:
 
 							</div>
 
+							<div style="height: 350px; overflow-y: scroll; overflow-x: auto; display: block;">
 							<table class="table table-bordered  table-hover table-sm"
 								style="width: 100%" id="usertable">
 								<thead class="thead-light">
 
 									<tr>
 										<!-- <th></th> -->
-										<th>Srl No</th>
-										<th>Rule Type</th>
-										<th>Rule Code</th>
-										<th>Description</th>
-										<th>E-mail</th>
-										<th>Sms</th>
-										<th>Alert</th>
-										<th style="width: 10px;">Select</th>
+										<th style="position: sticky; top: 0;">Srl No</th>
+										<th style="position: sticky; top: 0;">Rule Type</th>
+										<th style="position: sticky; top: 0;">Rule Code</th>
+										<th style="position: sticky; top: 0;">Description</th>
+										<th style="position: sticky; top: 0;">E-mail</th>
+										<th style="position: sticky; top: 0;">Sms</th>
+										<th style="position: sticky; top: 0;">Alert</th>
+										<th style="width: 10px; position: sticky; top: 0;">Select</th>
 
 									</tr>
 								</thead>
@@ -489,6 +697,7 @@ PURPOSE		:
 									</tr>
 								</tbody>
 							</table>
+							</div>
 
 							<div class="text-center role-list-footer"
 														    style="background-color: #386276;
@@ -538,13 +747,13 @@ PURPOSE		:
 							<form action="#" th:object="${RuleEngine}" method="POST"
 								autocomplete="off" id="RuleEngine">
 								<div class="card">
-									<div class="card-header">
+									<div class="card-header" style="background-color: #386276; min-height: 40px;">
 										<div class="float-left">
-											<h4>Rule Engine</h4>
+											<b>Rule Engine</b>
 										</div>
 										<div class="btn-group nav-buttons float-right">
 											<button type="button"
-												class="btn btn-xs btn-primary btns  active"
+												class="btn btn-xs btn-primary btns active"
 												onclick='rule_add(this)' th:attr="frmode=add">Add
 												Alert</button>
 											<button type="button" class="btn btn-xs btn-primary btns"
@@ -557,8 +766,7 @@ PURPOSE		:
 										<input type="hidden" th:value="${formmode}" id="formmode1"
 											style="display: none;"> <input autocomplete="false"
 											name="hidden" type="text" style="display: none;">
-										<div class="form-group"
-											style="font-size: 11px; line-height: 0px;">
+										<div class="form-group">
 											<div class="row formline">
 												<div class="col-sm-2">
 													<label for="srl_no"> Srl No</label>
@@ -1028,15 +1236,13 @@ PURPOSE		:
 
 
 									</div>
-									<div class="card-footer text-center">
-
-
+									<div class="card-footer text-center" style="height: 40px;">
+										<button type="button" class="btn btn-xs btn-primary"
+											id="btnHome" onclick="home();">Home</button>
 										<button th:if="${formmode}=='edit' OR ${formmode}=='add'"
 											type="button" class="btn btn-xs btn-primary"
 											onclick="submitform(this);" form="RuleEngine" id="btnSubmit"
 											th:attr="data-formmode=${formmode}">Submit</button>
-										<button type="button" class="btn btn-xs btn-primary"
-											id="btnHome" onclick="home();">Home</button>
 										<button type="button" class="btn btn-xs btn-primary"
 											id="btnBack" onclick="back();">Back</button>
 

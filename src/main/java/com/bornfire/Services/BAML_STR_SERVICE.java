@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Optional;
 
 import javax.sql.DataSource;
 
@@ -141,7 +142,9 @@ public class BAML_STR_SERVICE {
 		String msg = "";
 		if ("edit".equalsIgnoreCase(Formmode)) {
 			AML_STR_ENTITY up = alertparam;
-			up.setReport_id(reportid);
+			if (reportid != null && !reportid.trim().isEmpty()) {
+				up.setReport_id(reportid.trim());
+			}
 			str_rep.save(up);
 
 			String auditRef = "1";
@@ -180,16 +183,26 @@ public class BAML_STR_SERVICE {
 	}
 
 	public AML_STR_ENTITY getSrlNo(String srlno) {
-
-		if (str_rep.existsById(srlno)) {
-			AML_STR_ENTITY up = str_rep.findById(srlno).get();
-			System.out.println("inside the edit vijay1");
-			return up;
-		} else {
-			return new AML_STR_ENTITY();
+		if (srlno != null && !srlno.trim().isEmpty()) {
+			try {
+				AML_STR_ENTITY up = str_rep.getByReportId(srlno.trim());
+				if (up != null) {
+					return up;
+				}
+			} catch (Exception e) {
+				logger.warn("getByReportId failed for " + srlno + ": " + e.getMessage());
+			}
+			try {
+				Optional<AML_STR_ENTITY> opt = str_rep.findById(srlno.trim());
+				if (opt.isPresent()) {
+					return opt.get();
+				}
+			} catch (Exception e) {
+				logger.warn("findById failed for " + srlno + ": " + e.getMessage());
+			}
 		}
-
-	};
+		return new AML_STR_ENTITY();
+	}
 
 	public String getcustAudit(String cust_id) {
 		Session hs = sessionFactory.getCurrentSession();

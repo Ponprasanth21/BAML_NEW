@@ -97,7 +97,232 @@ nav>div a.nav-item.nav-link:hover, nav>div a.nav-item.nav-link:focus {
 	transition: background 0.20s linear;
 }
 
+.underline {
+	text-decoration: underline;
+	color: #08a6f1;
+	cursor: pointer;
+}
 
+#usertable thead th {
+    font-weight: 600 !important;
+	padding: 8px 9px;
+	font-size: 12px;
+}
+
+.table .thead-light th {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 10 !important;
+}
+
+/* White table background */
+#usertable,
+#usertable tbody td {
+    background-color: #ffffff !important;
+}
+
+/* Keep hover effect subtle */
+#usertable tbody tr:hover td {
+    background-color: #f8f9fa !important;
+}
+
+/* Table row hover color */
+#usertable tbody tr:hover td {
+    background-color: #dce5ed !important;
+}
+
+.btn {
+	line-height: 0.5rem;
+}
+
+/* ==========================================
+   SCREENING PARAMETER - USER PROFILE FORM & LIST STYLE
+   ========================================== */
+
+.container.content {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.container.content > .row {
+    margin-left: -15px !important;
+    margin-right: -15px !important;
+}
+
+.container.content > .row > .col-sm-12 {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+#Ind_ListParameter,
+#Corp_ListParameter {
+    width: 100%;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+#Ind_ListParameter .card,
+#Corp_ListParameter .card {
+    width: 100%;
+    margin: 0 !important;
+    box-sizing: border-box;
+    border: 1px solid #386276;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 165px);
+}
+
+#Ind_ListParameter .card-header,
+#Corp_ListParameter .card-header {
+    background-color: #386276;
+    min-height: 40px;
+    padding: 8px 15px;
+    color: white;
+    z-index: 2;
+    position: relative;
+    font-size: 14px;
+    font-weight: 200;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    flex-shrink: 0;
+}
+
+/* Card Body scrollable when form is large; header, footer & flag stay fixed */
+#Ind_ListParameter .card-body,
+#Corp_ListParameter .card-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 8px 15px !important;
+    margin-bottom: 0 !important;
+    position: relative;
+    z-index: 1;
+}
+
+#Ind_ListParameter .card-body::-webkit-scrollbar,
+#Corp_ListParameter .card-body::-webkit-scrollbar {
+    width: 6px;
+}
+#Ind_ListParameter .card-body::-webkit-scrollbar-track,
+#Corp_ListParameter .card-body::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+#Ind_ListParameter .card-body::-webkit-scrollbar-thumb,
+#Corp_ListParameter .card-body::-webkit-scrollbar-thumb {
+    background: #a4b7c1;
+    border-radius: 3px;
+}
+#Ind_ListParameter .card-body::-webkit-scrollbar-thumb:hover,
+#Corp_ListParameter .card-body::-webkit-scrollbar-thumb:hover {
+    background: #386276;
+}
+
+/* User Profile compact form spacing */
+#Ind_ListParameter .form-group,
+#Corp_ListParameter .form-group {
+    margin-bottom: 0 !important;
+    line-height: normal !important;
+}
+
+#Ind_ListParameter .formline,
+#Corp_ListParameter .formline {
+    margin-bottom: 3px !important;
+    margin-top: 0 !important;
+    min-height: 0 !important;
+    align-items: center;
+}
+
+#Ind_ListParameter .formline > label[style*="height: 2px"],
+#Corp_ListParameter .formline > label[style*="height: 2px"] {
+    display: none !important;
+}
+
+#Ind_ListParameter .form-control,
+#Corp_ListParameter .form-control {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+#Ind_ListParameter br,
+#Corp_ListParameter br {
+    display: none !important;
+}
+
+/* Audit details (flag) - fixed at bottom, full width & same theme as form */
+.audit-table {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 10px 20px !important;
+    background-color: #dbdfe2 !important;
+    border: none !important;
+    border-top: 1px solid #386276 !important;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.audit-table .formline {
+    align-items: center;
+    margin-bottom: 3px !important;
+}
+
+.audit-table .formline:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* Footer - fixed directly above flag */
+#Ind_ListParameter .card-footer,
+#Corp_ListParameter .card-footer {
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 4px 10px !important;
+    margin-bottom: 0 !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    background-color: #386276;
+    border-top: 1px solid #386276;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+#Ind_ListParameter .card-footer .btn,
+#Ind_ListParameter .card-footer button,
+#Corp_ListParameter .card-footer .btn,
+#Corp_ListParameter .card-footer button {
+    height: 30px !important;
+    min-height: 30px !important;
+    line-height: 18px !important;
+    padding: 4px 12px !important;
+    margin: 0 4px !important;
+    font-size: 13px !important;
+    font-weight: 500;
+    border-radius: 3px;
+    box-sizing: border-box;
+    vertical-align: middle;
+}
+
+#Ind_ListParameter .card-header .btn,
+#Corp_ListParameter .card-header .btn {
+    height: 29px !important;
+    min-height: 29px !important;
+    line-height: 17px !important;
+    padding: 4px 12px !important;
+    margin: 0 !important;
+    font-size: 13px !important;
+}
+
+#Ind_ListParameter .btn,
+#Corp_ListParameter .btn {
+    line-height: 18px !important;
+}
 
 </style>
 <script type="text/javascript" th:inline="javascript">
@@ -989,174 +1214,175 @@ function searchgl1() {
 							<label></label>
 
 							<!-- ***********************Individual Tab*************************************** -->
-<div th:if="${formmode}=='Ind_list'" class="content" style="width: 100%; margin: 0; padding: 0;">
-										<div class="row"  style="width : 100%;">
-											<div class="col-sm-13" style="width : 100%;">
-											  <div class="card"  style="width : 102%;">
-												<div class="card-header " id="modheadtitle"
-													style="height: 50px; width : 100%;">
-													<b th:text="${menuname}"></b> 
+							<div th:if="${formmode}=='Ind_list'" class="row formline" style="margin-top: 10px;">
+								<div class="col-sm-12" style="padding-left: 0 !important; padding-right: 0 !important; width: 100%;">
+									<div class="card" style="width: 100%; margin: 0;">
+										<div class="card-header " id="modheadtitle"
+											style="height: 50px;">
+											<b th:text="${menuname}"></b> 
 
-													<div class="btn-group nav-buttons float-right">
-														
-														<button type="button" class="btn btn-xs btn-primary "
-															onclick='alert_Ind_add(this)' th:attr="frmode=Ind_add">Add</button>
-														<button type="button" class="btn btn-xs btn-primary"
-															id="btnInq" onclick="list_Ind()"
-															style="border-color: #66dbe0;">List</button>
-													</div>
-												</div>
-												<table class="table table-bordered  table-hover table-sm"
-													style="width: 100%" id="usertable">
-													<thead class="thead-light">
-
-														<tr>
-															<th style="width: 8%;">Ref No<i
-											class="fas fa-search searchico" style="float: right;" for="custid"
-											aria-hidden="true" onclick="refnosearch()"></i></th>
-															<th style="width: 6%;">Currency</th>
-															<th style="width: 12%;">Loan Limit<i
-											class="fas fa-search searchico" style="float: right;" for="custid"
-											aria-hidden="true" onclick="loansearch()"></i></th>
-															<th style="width: 12%;">Customer Type<i
-											class="fas fa-search searchico" style="float: right;" for="custid"
-											aria-hidden="true" onclick="custtypesearch()"></i></th>
-															<th style="width: 12%;">Customer Sub Type<i
-											class="fas fa-search searchico" style="float: right;" for="custid"
-											aria-hidden="true" onclick="custsubsearch()"></i></th>
-															<th style="width: 8%;">Schm Code<i
-											class="fas fa-search searchico" style="float: right;" for="custid"
-											aria-hidden="true" onclick="schmsearch()"></i></th>
-															<th style="width: 10%;">GL Sub Head Code<i
-											class="fas fa-search searchico" style="float: right;" for="custid"
-											aria-hidden="true" onclick="glsearch()"></i></th>
-															<th style="width: 7%;">Customer ID</th>
-															<th style="width: 8%;">Parameter</th>
-															<th style="width: 8%;">Start Date</th>
-															<th style="width: 8%;">End Date</th>
-															<th style="width: 10%;">Other Condition</th>
-															<th>Status</th>
-															<th>Select</th>
-														</tr>
-													</thead>
-													<tbody>
-													
-														<tr th:each="alert: ${custIndblackList.content}"
-															th:attr="data-uniqueidnumber=${alert.ref_no}"
-															th:id="${alert.ref_no}" class="userlist">
-
-															<td th:text="${alert.ref_no}"></td>
-															<td th:text="${alert.crncy_code}"></td>
-															
-															<td th:text="${#numbers.formatDecimal(alert.loan_limit	,1,'COMMA',2,'POINT')}"align="right"></td>
-															<td th:text="${alert.cust_type}"></td>
-															<td th:text="${alert.cust_sub_type}"></td>
-
-															<td th:text="${alert.schm_code}"></td>
-															<td th:text="${alert.gl_sub_head_code}"></td>
-															<td th:text="${alert.cust_id}"></td>
-
-															<td th:text="${alert.parameters}"></td>
-															<td
-																th:text="${#dates.format(alert.start_date, 'dd-MM-yyyy')}"></td>
-															<td
-																th:text="${#dates.format(alert.end_date, 'dd-MM-yyyy')}"></td>
-
-															<td th:text="${alert.remarks2}"></td>
-
-															<th:block th:switch="${alert.entity_flag}">
-																<td th:case="'Y'" style="color: green;">Verified</td>
-																<td th:case="'N'" style="color: red;">UnVerified</td>
-															</th:block>
-															<td>
-																<div class="dropdown">
-																	<button class="btn btn-secondary dropdown-toggle"
-																		type="button" id="dropdownMenuButton"
-																		style="line-height: 0.7; font-size: 11px; color: #3a4550; background: #e3e3e4;"
-																		data-toggle="dropdown" aria-haspopup="true"
-																		aria-expanded="false">Action</button>
-																	<div class="dropdown-menu"
-																		aria-labelledby="dropdownMenuButton"
-																		style="background-color: #e3e3e4; color: #3a4550;">
-																		<a
-																			th:attr="data-uniqueidnumber=${alert.ref_no}"
-																			class="dropdown-item" title="Inquiry"
-																			style="cursor: pointer; height: 20px; color: #12161b; background: #e3e3e4; height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
-																			onclick="Ind_view_btn_submit(this)" id="view_btn">Inquiry
-																		</a>
-
-																		<div class="dropdown-divider"></div>
-
-																		<a
-																			th:attr="data-uniqueidnumber=${alert.ref_no}"
-																			class="dropdown-item" title="Modify"
-																			style="cursor: pointer; height: 20px; color: #12161b; background: #e3e3e4; height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
-																			id="edit_value" onclick="Ind_edit_btn_submit(this)">Modify</a>
-
-																		<div class="dropdown-divider" th:if="${AMLRoleMenu.work_class} == 'C'"></div>
-
-
-																		<a th:if="${AMLRoleMenu.work_class} == 'C'"
-																			th:attr="data-uniqueidnumber=${alert.ref_no}"
-																			class="dropdown-item" title="Ind_delete"
-																			style="cursor: pointer; height: 20px; color: #12161b; background: #e3e3e4; height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
-																			onclick="Ind_delete_btn_submit(this)"
-																			id="delete_value">Delete</a>
-
-																		<div class="dropdown-divider"
-																			th:if="${alert.entity_flag}=='N'"></div>
-
-																		<a th:if="${alert.entity_flag}=='N'"
-																			th:attr="data-uniqueidnumber=${alert.ref_no},data-entry_user=${alert.aml_entry_user},data-modify_user=${alert.aml_modify_user}"
-																			class="dropdown-item" title="Ind_verify"
-																			style="cursor: pointer; height: 20px; color: #12161b; background: #e3e3e4; height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
-																			id="verify_value" onclick="Ind_alert_verify(this)">Verify</a>
-
-
-																	</div>
-																</div>
-															</td>
-
-														</tr>
-													</tbody>
-												</table>
-
-
-
-												<!------------------------------ Report Details pagination - shown if paginated -------------------------------------------------->
-												<div class="float-right"
-													th:if="${custIndblackList.totalPages} gt 1">
-													<a href="#"><i class="fas fa-caret-left fa-2x"
-														th:onclick="|getInd_Userlist('prevpage',${custIndblackList.number},${custIndblackList.totalPages});|"></i></a>
-													<input type="text" id="pageno" style="width: 30px"
-														th:value="${custIndblackList.number+1}"
-														th:onchange="|getInd_Userlist('givenpage',${custIndblackList.number},${custIndblackList.totalPages});|"></input>
-													of <font th:text="${custIndblackList.totalPages}"></font> <a
-														href="#"><i class="fas fa-caret-right fa-2x"
-														th:onclick="|getInd_Userlist('nextpage',${custIndblackList.number},${custIndblackList.totalPages});|"></i></a>
-												</div>
-
-												<!--<div class="text-center"
-													style="background-color: #386276; padding: 5px; width: 100%;">
-
-													 <div class="btn-group nav-buttons " style="align: center;">
-														<button type="button" class="btn btn-xs btn-primary"
-															id="btnHome" onclick="home()" style="margin-right: 10px;">Home</button>
-														<button type="button" class="btn btn-xs btn-primary"
-															id="btnBack" onclick="back()">Back</button>
-													</div>
-												</div> -->
-												</div>
+											<div class="btn-group nav-buttons float-right">
+												
+												<button type="button" class="btn btn-xs btn-primary "
+													onclick='alert_Ind_add(this)' th:attr="frmode=Ind_add">Add</button>
+												<button type="button" class="btn btn-xs btn-primary"
+													id="btnInq" onclick="list_Ind()"
+													style="border-color: #66dbe0;">List</button>
 											</div>
+										</div>
+										<div style="max-height: 300px; overflow-y: auto; overflow-x: auto; display: block; margin-bottom: 0; padding-bottom: 0; width: 100%;">
+											<table class="table  table-bordered  table-hover table-sm"
+												id="usertable" style="width: 100%; margin-bottom: 0; ">
+												<thead class="thead-light">
 
+													<tr>
+														<th style="width: 8%;">Ref No<i
+										class="fas fa-search searchico" style="float: right;" for="custid"
+										aria-hidden="true" onclick="refnosearch()"></i></th>
+														<th style="width: 6%;">Currency</th>
+														<th style="width: 12%;">Loan Limit<i
+										class="fas fa-search searchico" style="float: right;" for="custid"
+										aria-hidden="true" onclick="loansearch()"></i></th>
+														<th style="width: 12%;">Customer Type<i
+										class="fas fa-search searchico" style="float: right;" for="custid"
+										aria-hidden="true" onclick="custtypesearch()"></i></th>
+														<th style="width: 12%;">Customer Sub Type<i
+										class="fas fa-search searchico" style="float: right;" for="custid"
+										aria-hidden="true" onclick="custsubsearch()"></i></th>
+														<th style="width: 8%;">Schm Code<i
+										class="fas fa-search searchico" style="float: right;" for="custid"
+										aria-hidden="true" onclick="schmsearch()"></i></th>
+														<th style="width: 10%;">GL Sub Head Code<i
+										class="fas fa-search searchico" style="float: right;" for="custid"
+										aria-hidden="true" onclick="glsearch()"></i></th>
+														<th style="width: 7%;">Customer ID</th>
+														<th style="width: 8%;">Parameter</th>
+														<th style="width: 8%;">Start Date</th>
+														<th style="width: 8%;">End Date</th>
+														<th style="width: 10%;">Other Condition</th>
+														<th>Status</th>
+														<th>Select</th>
+													</tr>
+												</thead>
+												<tbody>
+												
+													<tr th:each="alert: ${custIndblackList.content}"
+														th:attr="data-uniqueidnumber=${alert.ref_no}"
+														th:id="${alert.ref_no}" class="userlist">
+
+														<td th:text="${alert.ref_no}"></td>
+														<td th:text="${alert.crncy_code}"></td>
+														
+														<td th:text="${#numbers.formatDecimal(alert.loan_limit	,1,'COMMA',2,'POINT')}"align="right"></td>
+														<td th:text="${alert.cust_type}"></td>
+														<td th:text="${alert.cust_sub_type}"></td>
+
+														<td th:text="${alert.schm_code}"></td>
+														<td th:text="${alert.gl_sub_head_code}"></td>
+														<td th:text="${alert.cust_id}"></td>
+
+														<td th:text="${alert.parameters}"></td>
+														<td
+															th:text="${#dates.format(alert.start_date, 'dd-MM-yyyy')}"></td>
+														<td
+															th:text="${#dates.format(alert.end_date, 'dd-MM-yyyy')}"></td>
+
+														<td th:text="${alert.remarks2}"></td>
+
+														<th:block th:switch="${alert.entity_flag}">
+															<td th:case="'Y'" style="color: green;">Verified</td>
+															<td th:case="'N'" style="color: red;">UnVerified</td>
+														</th:block>
+														<td>
+															<div class="dropdown">
+																<button class="btn btn-secondary dropdown-toggle"
+																	type="button" id="dropdownMenuButton"
+																	style="line-height: 0.7; font-size: 11px; color: #3a4550; background: #e3e3e4;"
+																	data-toggle="dropdown" aria-haspopup="true"
+																	aria-expanded="false">Action</button>
+																<div class="dropdown-menu"
+																	aria-labelledby="dropdownMenuButton"
+																	style="background-color: #e3e3e4; color: #3a4550;">
+																	<a
+																		th:attr="data-uniqueidnumber=${alert.ref_no}"
+																		class="dropdown-item" title="Inquiry"
+																		style="cursor: pointer; height: 20px; color: #12161b; background: #e3e3e4; height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
+																		onclick="Ind_view_btn_submit(this)" id="view_btn">Inquiry
+																	</a>
+
+																	<div class="dropdown-divider"></div>
+
+																	<a
+																		th:attr="data-uniqueidnumber=${alert.ref_no}"
+																		class="dropdown-item" title="Modify"
+																		style="cursor: pointer; height: 20px; color: #12161b; background: #e3e3e4; height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
+																		id="edit_value" onclick="Ind_edit_btn_submit(this)">Modify</a>
+
+																	<div class="dropdown-divider" th:if="${AMLRoleMenu.work_class} == 'C'"></div>
+
+
+																	<a th:if="${AMLRoleMenu.work_class} == 'C'"
+																		th:attr="data-uniqueidnumber=${alert.ref_no}"
+																		class="dropdown-item" title="Ind_delete"
+																		style="cursor: pointer; height: 20px; color: #12161b; background: #e3e3e4; height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
+																		onclick="Ind_delete_btn_submit(this)"
+																		id="delete_value">Delete</a>
+
+																	<div class="dropdown-divider"
+																		th:if="${alert.entity_flag}=='N'"></div>
+
+																	<a th:if="${alert.entity_flag}=='N'"
+																		th:attr="data-uniqueidnumber=${alert.ref_no},data-entry_user=${alert.aml_entry_user},data-modify_user=${alert.aml_modify_user}"
+																		class="dropdown-item" title="Ind_verify"
+																		style="cursor: pointer; height: 20px; color: #12161b; background: #e3e3e4; height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
+																		id="verify_value" onclick="Ind_alert_verify(this)">Verify</a>
+
+
+																</div>
+															</div>
+														</td>
+
+													</tr>
+												</tbody>
+											</table>
+										</div>
+
+										<!------------------------------ Report Details pagination - shown if paginated -------------------------------------------------->
+										<div class="float-right" style="padding: 3px 10px; clear: both;"
+											th:if="${custIndblackList.totalPages} gt 1">
+											<a href="#"><i class="fas fa-caret-left fa-2x"
+												th:onclick="|getInd_Userlist('prevpage',${custIndblackList.number},${custIndblackList.totalPages});|"></i></a>
+											<input type="text" id="pageno" style="width: 30px"
+												th:value="${custIndblackList.number+1}"
+												th:onchange="|getInd_Userlist('givenpage',${custIndblackList.number},${custIndblackList.totalPages});|"></input>
+											of <font th:text="${custIndblackList.totalPages}"></font> <a
+												href="#"><i class="fas fa-caret-right fa-2x"
+												th:onclick="|getInd_Userlist('nextpage',${custIndblackList.number},${custIndblackList.totalPages});|"></i></a>
+										</div>
+
+										<div class="text-center"
+											style="background-color: #386276;
+												   padding: 5px;
+												   width: 100%;
+												   box-sizing: border-box;
+												   margin: 0;
+												   border-radius: 0 0 5px 5px;
+												   clear: both;">
+											<div class="btn-group nav-buttons">
+												<button type="button" class="btn btn-xs btn-primary"
+													id="btnHome" onclick="home()" style="margin-right: 10px;">Home</button>
+												<button type="button" class="btn btn-xs btn-primary"
+													id="btnBack" onclick="back()">Back</button>
+											</div>
 										</div>
 									</div>
+								</div>
+							</div>
 									
 									
-									  <div th:if="${formmode}=='Ind_edit' OR ${formmode}=='Ind_add' OR ${formmode}=='Ind_view' OR ${formmode}=='Ind_verify'OR ${formmode}=='Ind_delete'"
-										class="container content">
-										<div class="row"  style="width : 100%;">
-											<div class="col-sm-22"  style="width : 100%;">
+							<div th:if="${formmode}=='Ind_edit' OR ${formmode}=='Ind_add' OR ${formmode}=='Ind_view' OR ${formmode}=='Ind_verify'OR ${formmode}=='Ind_delete'"
+								class="row formline" style="margin-top: 10px;">
+								<div class="col-sm-12" style="padding-left: 0 !important; padding-right: 0 !important; width: 100%;">
 
 												<form action="#" th:object="${Ind_ListParameter}"
 													method="POST" autocomplete="off" id="Ind_ListParameter">
@@ -1449,47 +1675,40 @@ function searchgl1() {
 																</div>
 
 															</div>
-
-
-
-															<div class="card-footer text-center"
-																style="height: 48px;">
-																<button th:if="${formmode}=='Ind_delete'" type="button"
-																	class="btn btn-xs btn-primary"
-																	style="margin-top: -16px;"
-																	onclick="delete_btn_submitIND(this);"
-																	form="Ind_ListParameter" id="btnDelete"
-																	th:attr="data-formmode=${formmode}">Delete</button>
-
-																<button th:if="${formmode}=='Ind_verify'" type="button"
-																	class="btn btn-xs btn-primary"
-																	style="margin-top: -12px;"
-																	onclick="Ind_verifyform(this);"
-																	form="Ind_ListParameter" id="btnVerify"
-																	th:attr="data-formmode=${formmode}">Verify</button>
-
-																<button
-																	th:if="${formmode}=='Ind_edit' OR ${formmode}=='Ind_add'"
-																	type="button" style="margin-top: -12px;"
-																	class="btn btn-xs btn-primary"
-																	onclick="Ind_submitform(this);"
-																	form="Ind_ListParameter" id="btnSubmit"
-																	th:attr="data-formmode=${formmode}">Submit</button>
-
-																<button type="button" class="btn btn-xs btn-primary"
-																	id="btnHome" style="margin-top: -12px;"
-																	onclick="home1();">Home</button>
-
-																<button type="button" class="btn btn-xs btn-primary"
-																	id="btnBack" style="margin-top: -12px;"
-																	onclick="back1();">Back</button>
-
-															</div>
 														</div>
-													</div>
 
-													<div class="container content"
-														style="border: 1px solid #36404a; padding: 15px;">
+														<div class="card-footer text-center" style="height: 40px;">
+															<button th:if="${formmode}=='Ind_delete'" type="button"
+																class="btn btn-xs btn-primary"
+																onclick="delete_btn_submitIND(this);"
+																form="Ind_ListParameter" id="btnDelete"
+																th:attr="data-formmode=${formmode}">Delete</button>
+
+															<button th:if="${formmode}=='Ind_verify'" type="button"
+																class="btn btn-xs btn-primary"
+																onclick="Ind_verifyform(this);"
+																form="Ind_ListParameter" id="btnVerify"
+																th:attr="data-formmode=${formmode}">Verify</button>
+
+															<button
+																th:if="${formmode}=='Ind_edit' OR ${formmode}=='Ind_add'"
+																type="button"
+																class="btn btn-xs btn-primary"
+																onclick="Ind_submitform(this);"
+																form="Ind_ListParameter" id="btnSubmit"
+																th:attr="data-formmode=${formmode}">Submit</button>
+
+															<button type="button" class="btn btn-xs btn-primary"
+																id="btnHome"
+																onclick="home1();">Home</button>
+
+															<button type="button" class="btn btn-xs btn-primary"
+																id="btnBack"
+																onclick="back1();">Back</button>
+														</div>
+
+													<div class="audit-table"
+														style="padding: 12px 20px; background-color: #dbdfe2; border-top: 1px solid #386276; margin: 0;">
 														<div class="row formline">
 
 															<label class="col-sm-2">Entry User</label>
@@ -1597,12 +1816,12 @@ function searchgl1() {
 
 
 													</div>
+												</div>
 
 												</form>
 
 											</div>
 										</div>
-									</div>
 
 									<!------------------------Pop window - Domain  list Ends--------------------------------->
 
@@ -1704,27 +1923,27 @@ function searchgl1() {
 							<!-- ***********************Corporate Black list tab*************************************** -->
 							<!-- ***********************Corporate Black list tab*************************************** -->
 							
-							<div th:if="${formmode}=='Corp_list'"
-										class="container content" id="abc">
-										<div class="row">
-											<div class="col-sm-12">
-												<div class="card-header " id="modheadtitle"
-													style="height: 50px;">
-													<b th:text="${menuname_corp}"></b>
+							<div th:if="${formmode}=='Corp_list'" class="row formline" id="abc" style="margin-top: 10px;">
+								<div class="col-sm-12" style="padding-left: 0 !important; padding-right: 0 !important; width: 100%;">
+									<div class="card" style="width: 100%; margin: 0;">
+													<div class="card-header " id="modheadtitle"
+														style="height: 50px;">
+														<b th:text="${menuname_corp}"></b>
 
-													<div class="btn-group nav-buttons float-right">
-														
-														<button type="button" class="btn btn-xs btn-primary "
-															onclick='alert_Corp_add(this)'
-															th:attr="frmode_corp=Corp_add">add</button>
-														<button type="button" class="btn btn-xs btn-primary"
-															id="btnInq" onclick="list_Corp()"
-															style="border-color: #66dbe0;">List</button>
+														<div class="btn-group nav-buttons float-right">
+															
+															<button type="button" class="btn btn-xs btn-primary "
+																onclick='alert_Corp_add(this)'
+																th:attr="frmode_corp=Corp_add">add</button>
+															<button type="button" class="btn btn-xs btn-primary"
+																id="btnInq" onclick="list_Corp()"
+																style="border-color: #66dbe0;">List</button>
+														</div>
 													</div>
-												</div>
-												<table class="table table-bordered  table-hover table-sm"
-													style="width: 100%" id="usertable">
-													<thead class="thead-light">
+													<div style="max-height: 300px; overflow-y: auto; overflow-x: auto; display: block; margin-bottom: 0; padding-bottom: 0;">
+																												<table class="table  table-bordered  table-hover table-sm"
+																																				id="usertable" style="width: 100%; margin-bottom: 0; ">
+																																				<thead class="thead-light">
 
 														<tr>
 															<th style="width: 8%;">Ref No <i
@@ -1833,43 +2052,44 @@ function searchgl1() {
 														</tr>
 													</tbody>
 												</table>
-
-
-
-												<!------------------------------ Report Details pagination - shown if paginated -------------------------------------------------->
-												<div class="float-right"
-													th:if="${custCorpblackList.totalPages} gt 1">
-													<a href="#"><i class="fas fa-caret-left fa-2x"
-														th:onclick="|getCorp_Userlist('prevpage',${custCorpblackList.number},${custCorpblackList.totalPages});|"></i></a>
-													<input type="text" id="pageno" style="width: 30px"
-														th:value="${custCorpblackList.number+1}"
-														th:onchange="|getCorp_Userlist('givenpage',${custCorpblackList.number},${custCorpblackList.totalPages});|"></input>
-													of <font th:text="${custCorpblackList.totalPages}"></font>
-													<a href="#"><i class="fas fa-caret-right fa-2x"
-														th:onclick="|getCorp_Userlist('nextpage',${custCorpblackList.number},${custCorpblackList.totalPages});|"></i></a>
 												</div>
 
-												<!--<div class="text-center"
-													style="background-color: #386276; padding: 5px; width: 100%;">
-
-													 <div class="btn-group nav-buttons " style="align: center;">
-														<button type="button" class="btn btn-xs btn-primary"
-															id="btnCorp_home" onclick="Corp_home()"
-															style="margin-right: 10px;">Home</button>
-														<button type="button" class="btn btn-xs btn-primary"
-															id="btnCorp_back" onclick="Corp_back()">Back</button>
-													</div> 
-												</div>-->
-
-											</div>
-
+										<!------------------------------ Report Details pagination - shown if paginated -------------------------------------------------->
+										<div class="float-right" style="padding: 3px 10px; clear: both;"
+											th:if="${custCorpblackList.totalPages} gt 1">
+											<a href="#"><i class="fas fa-caret-left fa-2x"
+												th:onclick="|getCorp_Userlist('prevpage',${custCorpblackList.number},${custCorpblackList.totalPages});|"></i></a>
+											<input type="text" id="pageno" style="width: 30px"
+												th:value="${custCorpblackList.number+1}"
+												th:onchange="|getCorp_Userlist('givenpage',${custCorpblackList.number},${custCorpblackList.totalPages});|"></input>
+											of <font th:text="${custCorpblackList.totalPages}"></font>
+											<a href="#"><i class="fas fa-caret-right fa-2x"
+												th:onclick="|getCorp_Userlist('nextpage',${custCorpblackList.number},${custCorpblackList.totalPages});|"></i></a>
 										</div>
-									</div>		
+
+										<div class="text-center"
+											style="background-color: #386276;
+												   padding: 5px;
+												   width: 100%;
+												   box-sizing: border-box;
+												   margin: 0;
+												   border-radius: 0 0 5px 5px;
+												   clear: both;">
+											<div class="btn-group nav-buttons">
+												<button type="button" class="btn btn-xs btn-primary"
+													id="btnCorp_home" onclick="Corp_home()"
+													style="margin-right: 10px;">Home</button>
+												<button type="button" class="btn btn-xs btn-primary"
+													id="btnCorp_back" onclick="Corp_back()">Back</button>
+											</div> 
+										</div>
+									</div>
+								</div>
+							</div>		
 									
-									<div th:if="${formmode}=='Corp_edit' OR ${formmode}=='Corp_add' OR ${formmode}=='Corp_view' OR ${formmode}=='Corp_verify' OR ${formmode}=='Corp_delete'"
-										class="container content">
-										<div class="row">
-											<div class="col-sm-22 "  style="width : 100%;">
+							<div th:if="${formmode}=='Corp_edit' OR ${formmode}=='Corp_add' OR ${formmode}=='Corp_view' OR ${formmode}=='Corp_verify' OR ${formmode}=='Corp_delete'"
+								class="row formline" style="margin-top: 10px;">
+								<div class="col-sm-12" style="padding-left: 0 !important; padding-right: 0 !important; width: 100%;">
 
 												<form action="#" th:object="${Corp_ListParameter}"
 													method="POST" autocomplete="off" id="Corp_ListParameter">
@@ -2236,47 +2456,40 @@ function searchgl1() {
 																</div>
 
 															</div>
-
-
-
-															<div class="card-footer text-center"
-																style="height: 48px;">
-																<button th:if="${formmode}=='Corp_delete'"
-																	type="button" class="btn btn-xs btn-primary"
-																	style="margin-top: -16px;"
-																	onclick="delete_btn_submitCORP(this);"
-																	form="Corp_ListParameter" id="btnDelete"
-																	th:attr="data-formmode_corp=${formmode}">Delete</button>
-
-																<button th:if="${formmode}=='Corp_verify'"
-																	type="button" class="btn btn-xs btn-primary"
-																	style="margin-top: -12px;"
-																	onclick="Corp_verifyform(this);"
-																	form="Corp_ListParameter" id="btnVerify"
-																	th:attr="data-formmode_corp=${formmode}">Verify</button>
-
-																<button
-																	th:if="${formmode}=='Corp_edit' OR ${formmode}=='Corp_add'"
-																	type="button" style="margin-top: -12px;"
-																	class="btn btn-xs btn-primary"
-																	onclick="Corp_submitform(this);"
-																	form="Corp_ListParameter" id="btnSubmit"
-																	th:attr="data-formmode_corp=${formmode}">Submit</button>
-
-																<button type="button" class="btn btn-xs btn-primary"
-																	id="btnCorp_home" style="margin-top: -12px;"
-																	onclick="Corp_home1();">Home</button>
-
-																<button type="button" class="btn btn-xs btn-primary"
-																	id="btnCorp_back" style="margin-top: -12px;"
-																	onclick="Corp_back1();">Back</button>
-
-															</div>
 														</div>
-													</div>
 
-													<div class="container content"
-														style="border: 1px solid #36404a; padding: 15px;">
+														<div class="card-footer text-center" style="height: 40px;">
+															<button th:if="${formmode}=='Corp_delete'"
+																type="button" class="btn btn-xs btn-primary"
+																onclick="delete_btn_submitCORP(this);"
+																form="Corp_ListParameter" id="btnDelete"
+																th:attr="data-formmode_corp=${formmode}">Delete</button>
+
+															<button th:if="${formmode}=='Corp_verify'"
+																type="button" class="btn btn-xs btn-primary"
+																onclick="Corp_verifyform(this);"
+																form="Corp_ListParameter" id="btnVerify"
+																th:attr="data-formmode_corp=${formmode}">Verify</button>
+
+															<button
+																th:if="${formmode}=='Corp_edit' OR ${formmode}=='Corp_add'"
+																type="button"
+																class="btn btn-xs btn-primary"
+																onclick="Corp_submitform(this);"
+																form="Corp_ListParameter" id="btnSubmit"
+																th:attr="data-formmode_corp=${formmode}">Submit</button>
+
+															<button type="button" class="btn btn-xs btn-primary"
+																id="btnCorp_home"
+																onclick="Corp_home1();">Home</button>
+
+															<button type="button" class="btn btn-xs btn-primary"
+																id="btnCorp_back"
+																onclick="Corp_back1();">Back</button>
+														</div>
+
+													<div class="audit-table"
+														style="padding: 12px 20px; background-color: #dbdfe2; border-top: 1px solid #386276; margin: 0;">
 														<div class="row formline">
 
 															<label class="col-sm-2">Entry User</label>
@@ -2385,12 +2598,12 @@ function searchgl1() {
 
 
 													</div>
+												</div>
 
 												</form>
 
 											</div>
 										</div>
-									</div>
 							
 <!------------------------Pop window - Domain  list Ends--------------------------------->
 
@@ -2496,25 +2709,6 @@ function searchgl1() {
 				</div>
 			</div>
 			
-			<div class ="col-sm-12">
-			<div class="text-center"
-											                            style="background-color: #386276;
-											                                   padding: 5px;
-											                                   width: 100%;">
-											                           <div class="btn-group nav-buttons">
-											                               <button type="button"
-											                                       class="btn btn-xs btn-primary"
-											                                       id="btnHome"
-											                                       onclick="home()"
-											                                       style="margin-right: 10px;">Home</button>
-
-											                               <button type="button"
-											                                       class="btn btn-xs btn-primary"
-											                                       id="btnBack"
-											                                       onclick="back()">Back</button>
-											                           </div>
-											                       </div>
-																   </div>
 		</div>
 	</div>
 

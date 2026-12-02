@@ -52,6 +52,10 @@ PURPOSE		:
 <script src="./js/bootstrap411.js"></script>
 
 <style>
+.btn {
+	line-height: 0.5rem;
+}
+
 .row1 {
 	padding: 7px;
 }
@@ -61,14 +65,67 @@ PURPOSE		:
 	padding-left: 10px;
 }
 
-.col-sm-12 {
-     flex: 0 0 100%;
-    max-width: 75%;
+.customcol {
+	padding-left: 0px !important;
+	padding-right: 0px !important;
 }
 
-.col-sm-3 {
-     flex: 0 0 44%;
-    max-width: 66%;
+/* Header styling */
+#modheadtitle {
+	background-color: #386276;
+	color: #ffffff;
+	min-height: 40px;
+	height: 50px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0.65rem 1.3rem !important;
+	border-radius: 5px 5px 0 0;
+	margin: 0 !important;
+	box-sizing: border-box;
+	border: 1px solid #386276;
+	border-bottom: none;
+}
+
+#modheadtitle b {
+	font-size: 15px;
+	font-weight: 600;
+	color: #ffffff;
+}
+
+/* Card Body */
+.download-card-body {
+	background-color: #fdfdfd;
+	padding: 30px 20px 20px 20px;
+	border-left: 1px solid #386276;
+	border-right: 1px solid #386276;
+	border-bottom: 1px solid #386276;
+	margin: 0;
+}
+
+/* Footer styling - zero gap */
+.footer-panel {
+	background-color: #386276;
+	padding: 5px;
+	width: 100%;
+	box-sizing: border-box;
+	margin: 0 !important;
+	border-radius: 0 0 5px 5px;
+	border: 1px solid #386276;
+	border-top: none;
+	clear: both;
+}
+
+.nav-buttons .btn {
+	height: 30px !important;
+	min-height: 30px !important;
+	line-height: 18px !important;
+	padding: 4px 12px !important;
+	font-size: 13px !important;
+	font-weight: 500;
+	border-radius: 3px;
+	box-sizing: border-box;
+	vertical-align: middle;
 }
 </style>
 <script th:inline="javascript">
@@ -316,124 +373,60 @@ PURPOSE		:
 
 	
 
+	function home() {
+		location.href = 'Dashboard';
+	}
+	function back() {
+		window.history.back();
+	}
+
 	/*]]>*/
 </script>
 </head>
 <title>AML</title>
 <body>
 	<div th:insert="AStartheader :: header"></div>
-	<i class="fa fa-question-circle" style="float: right; margin-top: 10%;"
-		aria-hidden="true" onclick="docEmb('AMLMonitoringDownload')" id="ques"></i>
-	<div class="container content"
-		style="padding-top: 7%; width: 985px; padding-left: 14%;">
-		<div class="row">
-			<div class="col-sm-12">
-				<form class="form-horizontal" method="post" name="CriteriaForm"
-					id="reportform">
-					<div class="card">
-						<div class="card-header">
-							<h4 th:text="${reportvalue}">AML Reports</h4>
+
+	<div class="content-page" style="margin-top: 5px;">
+		<div class="content">
+			<div class="container-fluid">
+				<div class="row">
+					<div class="col-sm-12 customcol">
+						<div class="card-header" id="modheadtitle">
+							<b th:text="${reportvalue != null ? reportvalue : 'Monitoring Reports Download'}">Monitoring Reports Download</b>
 						</div>
-						<div class="card-body" style="height: 100px;">
-							<div class="form-group">
 
-								<!-- <div class="row row1">
-									<label class="col-sm-3 control-label">Function</label> <select
-										name="function" id="function" class="col-sm-3 form-control"
-										required>
-										<option value="Select">Select</option>
-										<option value="view" th:selected="${session.PERMISSIONS}!='W'">View
-											Report</option>
-										<option
-											th:if="${session.PERMISSIONS}=='W' OR ${session.WORKCLASS}=='C'"
-											value="verify">Verify Report</option>
-										
-									</select> <span
-										style="color: red; font-size: 10px; display: none; padding-left: 125px;"
-										id="fun" class="error">Enter function Name</span>
-								</div> -->
-
-
-								<!-- <div class="row row1">
-									<label class="col-sm-3 control-label">As On date</label> <input
-										type="text" name="asondate" id="asonDate" value=""
-										class="col-sm-3 form-control" placeholder="dd-mm-yyyy"
-										required /> <span
-										style="color: red; font-size: 10px; display: none;"
-										id="asondt" class="error">Select as on date</span>
-								</div> -->
-								
-								<!-- date change -->
-							<!-- 	<div class="row row1">
-								<label class="col-sm-3 control-label">From Date<span
-										style="color: red; font-size: 10px;" class="mant"></span></label>
-										<label th:text="${fromDate}"></label>
+						<div class="download-card-body">
+							<form class="form-horizontal" method="post" name="CriteriaForm" id="reportform">
+								<div class="row formline align-items-center justify-content-center" style="margin-top: 15px; margin-bottom: 15px;">
+									<label class="col-sm-2 col-form-label font-weight-bold text-right" style="font-size: 13px; color: #333;">Report Date<span style="color: red;">*</span></label>
+									<div class="col-sm-3">
+										<input type="text" name="todate" id="dt2" value=""
+											class="form-control form-control-sm" placeholder="dd/mm/yyyy"
+											required autocomplete="off" />
+									</div>
 								</div>
-								
-								<div class="row row1">
-								<label class="col-sm-3 control-label">To Date<span
-										style="color: red; font-size: 10px;" class="mant"></span></label>
-										<label th:text="${toDate}"></label>
-								</div> -->
-								
-								
-								<!-- <div class="row row1">
-									<label class="col-sm-3 control-label">From date<span
-										style="color: red; font-size: 10px;" class="mant">*</span></label> <input
-										type="text" name="fromdate" id="dt1" value=""
-										class="col-sm-3 form-control" placeholder="dd-mm-yyyy"
-										required />
-								</div> -->
-								
-								<div class="row row1">
-									<label class="col-sm-3 control-label">Report Date<span
-										style="color: red; font-size: 10px;" class="mant">*</span></label> <input
-										type="text" name="todate" id="dt2" value=""
-										class="col-sm-3 form-control" placeholder="dd/mm/yyyy"
-										required />
-								</div>
-								
-								<!-- <div class="row row1" id="reportTimediv">
-									<label class="col-sm-3 control-label">Reporting Time</label> <select
-										name="reportingTime" id="reportingTime"
-										class="col-sm-3 form-control">
-										<option value="Select">Select</option>
-										<option value="AM" th:selected="${session.PERMISSIONS}!='W'">Morning</option>
-										<option th:if="${session.PERMISSIONS}=='W'" value="PM">Afternoon</option>
-									</select>
-								</div> -->
-								<!-- <div class="row row1">
-									<label class="col-sm-3 control-label">Report Currency<span
-										style="color: red; font-size: 10px;" class="mants"></span></label> <select
-										name="currency" id="rptcurrency" class="col-sm-3 form-control"
-										required>
-										<option value="MUR">MUR</option>
-										<option value="USD">USD</option>
-									</select>
-								</div> -->
+							</form>
+						</div>
+
+						<div class="text-center footer-panel">
+							<div class="btn-group nav-buttons">
+								<button type="submit" class="btn btn-xs btn-primary" id="btnDownload"
+									onclick="submitform(this);" form="reportform" style="margin-right: 10px;">Download</button>
+								<button type="reset" class="btn btn-xs btn-primary" id="btnClear" form="reportform" style="margin-right: 10px;">Clear</button>
+								<button type="button" class="btn btn-xs btn-primary" id="btnHome" onclick="home()" style="margin-right: 10px;">Home</button>
+								<button type="button" class="btn btn-xs btn-primary" id="btnBack" onclick="back()">Back</button>
 							</div>
 						</div>
-						<div class="card-footer text-center">
-
-							<button type="submit" class="btn btn-xs btn-primary" id="btnDownload"
-									onclick="submitform(this);" form="reportform"
-							
-							>Download</button>
-							<button type="reset" class="btn btn-xs btn-primary" id="btnClear">Clear</button>
-
-
-
-						</div>
 					</div>
-				</form>
+				</div>
 			</div>
 		</div>
 	</div>
 
 	<!--------------------------------------------------------------- Modal for alert messages-------------------------------->
 	<div class="modal fade" id="alert">
-		<div
-			class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+		<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
 			<div class="modal-content">
 				<div class="modal-body" style="text-align: center">
 					<p id="alertmsg"></p>
@@ -443,19 +436,15 @@ PURPOSE		:
 		</div>
 	</div>
 	<!--------------------------------------------------------------- Modal for alert messages-------------------------------->
-	<div class="modal fade" id="datadelete" data-backdrop="static"
-					data-keyboard="false">
-					<div
-						class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-						<div class="modal-content" style="background-color: #94b8dd00;">
-							<div class="modal-body" style="text-align: center">
-								<div class="loader">Loading...</div>
-							</div>
-						</div>
-					</div>
+	<div class="modal fade" id="datadelete" data-backdrop="static" data-keyboard="false">
+		<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+			<div class="modal-content" style="background-color: #94b8dd00;">
+				<div class="modal-body" style="text-align: center">
+					<div class="loader">Loading...</div>
 				</div>
+			</div>
+		</div>
+	</div>
 
-
-</body>
 </body>
 </html>

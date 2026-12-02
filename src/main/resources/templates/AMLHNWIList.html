@@ -74,6 +74,181 @@ PURPOSE		:
 .btn {
 	line-height: 0.5rem;
 }
+
+/* ==========================================
+   HNWI LISTING - USER PROFILE FORM STYLE
+   ========================================== */
+
+/* Main content width - use full available space */
+.container.content:has(#HnwiParameter),
+.container.content {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-bottom: 0 !important;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+    padding-bottom: 0 !important;
+}
+
+#HnwiParameter {
+    width: 100%;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+#HnwiParameter .card {
+    width: 100%;
+    margin: 0 !important;
+    box-sizing: border-box;
+    border: 1px solid #386276;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 95px);
+}
+
+#HnwiParameter .card-header {
+    background-color: #386276;
+    min-height: 40px;
+    padding: 8px 15px;
+    color: white;
+    z-index: 2;
+    position: relative;
+    font-size: 14px;
+    font-weight: 200;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    flex-shrink: 0;
+}
+
+/* Card Body scrollable when form is large; header, footer & flag stay fixed */
+#HnwiParameter .card-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 8px 15px !important;
+    margin-bottom: 0 !important;
+    position: relative;
+    z-index: 1;
+}
+
+#HnwiParameter .card-body::-webkit-scrollbar {
+    width: 6px;
+}
+#HnwiParameter .card-body::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+#HnwiParameter .card-body::-webkit-scrollbar-thumb {
+    background: #a4b7c1;
+    border-radius: 3px;
+}
+#HnwiParameter .card-body::-webkit-scrollbar-thumb:hover {
+    background: #386276;
+}
+
+/* User Profile compact form spacing */
+#HnwiParameter .form-group {
+    margin-bottom: 0 !important;
+    line-height: normal !important;
+}
+
+#HnwiParameter .formline {
+    margin-bottom: 3px !important;
+    margin-top: 0 !important;
+    min-height: 0 !important;
+    align-items: center;
+}
+
+#HnwiParameter .formline > label[style*="height: 2px"] {
+    display: none !important;
+}
+
+#HnwiParameter .form-control {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+#HnwiParameter h4 {
+    font-size: 14px;
+    font-weight: 200;
+    margin: 0 !important;
+    line-height: 20px !important;
+}
+
+#HnwiParameter br {
+    display: none !important;
+}
+
+/* Audit details (flag) - fixed at bottom, full width & same theme as form */
+#HnwiParameter .audit-table {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 10px 20px !important;
+    background-color: #dbdfe2 !important;
+    border: none !important;
+    border-top: 1px solid #386276 !important;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+#HnwiParameter .audit-table .formline {
+    align-items: center;
+    margin-bottom: 3px !important;
+}
+
+#HnwiParameter .audit-table .formline:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* Footer styling - fixed directly above flag */
+#HnwiParameter .card-footer {
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 4px 10px !important;
+    margin-bottom: 0 !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    background-color: #386276;
+    border-top: 1px solid #386276;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+#HnwiParameter .card-footer .btn,
+#HnwiParameter .card-footer button {
+    height: 30px !important;
+    min-height: 30px !important;
+    line-height: 18px !important;
+    padding: 4px 12px !important;
+    margin: 0 4px !important;
+    font-size: 13px !important;
+    font-weight: 500;
+    border-radius: 3px;
+    box-sizing: border-box;
+    vertical-align: middle;
+}
+
+/* Header List button */
+#HnwiParameter .card-header .btn {
+    height: 29px !important;
+    min-height: 29px !important;
+    line-height: 17px !important;
+    padding: 4px 12px !important;
+    margin: 0 !important;
+    font-size: 13px !important;
+}
+
+#HnwiParameter .btn {
+    line-height: 18px !important;
+}
 </style>
 <!----------------------------------------Scripts to edit report details-------------------------------------------->
 <script th:inline="javascript">
@@ -514,10 +689,10 @@ $(function() {
 										id="btnInq" onclick="list()" style="border-color: #66dbe0;">List</button>
 								</div> -->
 							</div>
-							<div style="height: 350px; overflow-y: scroll; overflow-x: auto; display: block;">
-							<table class="table table-bordered  table-hover table-sm"
-								style="width: 100%" id="usertable">
-								<thead class="thead-light">
+							<div style="max-height: 300px; overflow-y: auto; overflow-x: auto; display: block; margin-bottom: 0; padding-bottom: 0;">
+																							<table class="table  table-bordered  table-hover table-sm"
+																															id="usertable" style="width: 100%; margin-bottom: 0; ">
+																															<thead class="thead-light">
 									<tr>
 
 										<!-- <th>ID</th> -->
@@ -651,7 +826,7 @@ $(function() {
 					th:if="${formmode}=='edit' OR ${formmode}=='add' OR ${formmode}=='view' OR ${formmode}=='verify'OR ${formmode}=='delete'"
 					class="container content">
 					<div class="row">
-						<div class="col-sm-22 ">
+						<div class="col-sm-12 customcol">
 
 							<form action="#" th:object="${HnwiParameter}" method="POST"
 								autocomplete="off" id="HnwiParameter">
@@ -663,10 +838,6 @@ $(function() {
 										</div>
 
 										<div class="btn-group nav-buttons float-right">
-											<!-- <button type="button"
-												class="btn btn-xs btn-primary btns  active"
-												onclick='alert_add(this)' th:attr="frmode=add">Add
-												Parameter</button> -->
 											<button type="button" class="btn btn-xs btn-primary btns"
 												id="btnInq" onclick="list()">List</button>
 										</div>
@@ -677,370 +848,248 @@ $(function() {
 										<input autocomplete="false" name="hidden" type="text"
 											style="display: none;">
 										<div class="form-group">
-										
-										<!-- <div class="row formline">
 
-												<div class="col-sm-2">
-													<label>ID</label>
-												</div>
-
-												<div class="col-sm-2"
-													th:if="${formmode}=='edit' OR ${formmode}=='view' OR ${formmode}=='verify' OR ${formmode}=='delete'">
-													<input type="text" th:value="${HnwiParameter?.acid}"
-														id="acid" class="form-control form-control-sm"
-														name="acid" autocomplete="off" readonly>
-												</div>
-
-												<div class="col-sm-2" th:if=" ${formmode}=='add'">
-													<input type="text" th:value="${HnwiParameter?.acid}"
-														id="acid" class="form-control form-control-sm"
-														name="acid" autocomplete="off" readonly>
-												</div>
-
-
-												<div class="col-sm-0"></div>
-												<label class="col-sm-2"></label>
-
-												<div class="col-sm-2">
-												
-												</div>
-
-												<div class="col-sm-0"></div>
-												<label for="userName" class="col-sm-2"></label>
-
-												<div class="col-sm-2">
-
-													
-												</div>
-
-
-											</div> -->
-
+											<!-- Row 1: Customer ID & Customer Surname -->
 											<div class="row formline">
-												<label style="height: 2px;"></label>
-											</div>
-										
-										
-										
-										
-										
-											<div class="row formline">
-
-												<div class="col-sm-2">
-													<label>Customer ID</label>
-												</div>
-
-												<div class="col-sm-2"
-													th:if="${formmode}=='edit' OR ${formmode}=='view' OR ${formmode}=='verify' OR ${formmode}=='delete'">
+												<label class="col-sm-2">Customer ID</label>
+												<div class="col-sm-3">
 													<input type="text" th:value="${HnwiParameter?.cif_id}"
 														id="cif_id" class="form-control form-control-sm"
-														name="cif_id" autocomplete="off" required>
+														name="cif_id" autocomplete="off" required
+														th:readonly="${formmode}=='view' OR ${formmode}=='verify' OR ${formmode}=='delete'">
 												</div>
-
-												<div class="col-sm-2" th:if=" ${formmode}=='add'">
-													<input type="text" th:value="${HnwiParameter?.cif_id}"
-														id="cif_id" class="form-control form-control-sm"
-														name="cif_id" autocomplete="off" required>
-												</div>
-
-
-												<div class="col-sm-0"></div>
-												<label class="col-sm-2">Customer Surname </label>
-
-												<div class="col-sm-2">
+												<div class="col-sm-1"></div>
+												<label class="col-sm-2">Customer Surname</label>
+												<div class="col-sm-3">
 													<input type="text"
 														th:value="${HnwiParameter?.cust_short_name}"
-														id="cust_short_name" name="cust_short_name" value=""
-														class="form-control form-control-sm" autocomplete="off" />
+														id="cust_short_name" name="cust_short_name"
+														class="form-control form-control-sm" autocomplete="off"
+														th:readonly="${formmode}=='view' OR ${formmode}=='verify' OR ${formmode}=='delete'" />
 												</div>
-
-												<div class="col-sm-0"></div>
-												<label for="userName" class="col-sm-2">Customer Name</label>
-
-												<div class="col-sm-2">
-
-													<input type="text" th:value="${HnwiParameter?.cust_name}"
-														id="cust_name" name="cust_name" value=""
-														class="form-control form-control-sm" autocomplete="off" />
-												</div>
-
-
+												<div class="col-sm-1"></div>
 											</div>
 
 											<div class="row formline">
 												<label style="height: 2px;"></label>
 											</div>
 
+											<!-- Row 2: Customer Name & NID -->
 											<div class="row formline">
-
-												<div class="col-sm-2">
-													<label>NID</label>
+												<label class="col-sm-2">Customer Name</label>
+												<div class="col-sm-3">
+													<input type="text" th:value="${HnwiParameter?.cust_name}"
+														id="cust_name" name="cust_name"
+														class="form-control form-control-sm" autocomplete="off"
+														th:readonly="${formmode}=='view' OR ${formmode}=='verify' OR ${formmode}=='delete'" />
 												</div>
-
-												<div class="col-sm-2">
+												<div class="col-sm-1"></div>
+												<label class="col-sm-2">NID</label>
+												<div class="col-sm-3">
 													<input type="text"
 														th:value="${HnwiParameter?.nat_id_card_num}"
-														id="nat_id_card_num" name="nat_id_card_num" value=""
-														class="form-control form-control-sm" autocomplete="off" />
+														id="nat_id_card_num" name="nat_id_card_num"
+														class="form-control form-control-sm" autocomplete="off"
+														th:readonly="${formmode}=='view' OR ${formmode}=='verify' OR ${formmode}=='delete'" />
 												</div>
-
-
-												<div class="col-sm-0"></div>
-												<label class="col-sm-2">Risk Category </label>
-
-
-												<div class="col-sm-2"
-																th:if="${formmode}=='add' OR ${formmode}=='edit'">
-																<select th:field="*{risk_category}"
-																	th:value="${HnwiParameter?.risk_category}"
-																	id="risk_category" class="form-control form-control-sm"
-																	autocomplete="off" 
-																	th:readonly="${entity_flg=='N'} OR ${formmode}=='Ind_view'OR ${formmode}=='Ind_viewnew'">
-																	<option value="">SELECT</option>
-																	<option value="High"
-																		th:disabled="${entity_flg=='N'} OR ${formmode}=='Ind_view'OR ${formmode}=='Ind_viewnew'">High</option>
-																	<option value="Medium"
-																		th:disabled="${entity_flg=='N'} OR ${formmode}=='Ind_view'OR ${formmode}=='Ind_viewnew'">Medium</option>
-																	<option value="Low"
-																		th:disabled="${entity_flg=='N'} OR ${formmode}=='Ind_view'OR ${formmode}=='Ind_viewnew'">Low</option>
-																</select>
-															</div>
-
-															<div class="col-sm-2"
-																th:if="${entity_flg=='N'} OR ${formmode}=='view'OR ${formmode}=='viewnew'OR ${formmode}=='verify'OR ${formmode}=='delete'">
-
-																<input type="text" th:field="*{risk_category}"
-																	th:value="${HnwiParameter?.risk_category}"
-																	id="risk_category" class="form-control form-control-sm"
-																	autocomplete="off" >
-
-															</div>
-
-
-
-
-												<div class="col-sm-0"></div>
-												<label class="col-sm-2">Business Description</label>
-
-												<div class="col-sm-2">
-													<input type="text" th:value="${HnwiParameter?.bus_desc}"
-														id="bus_desc" name="bus_desc" value=""
-														class="form-control form-control-sm" autocomplete="off" />
-												</div>
-
+												<div class="col-sm-1"></div>
 											</div>
-
 
 											<div class="row formline">
 												<label style="height: 2px;"></label>
 											</div>
 
-
+											<!-- Row 3: Risk Category & Business Description -->
 											<div class="row formline">
-
-												<div class="col-sm-2">
-													<label>Sector</label>
-												</div>
-
-												<div class="col-sm-2">
-													<input type="text" th:value="${HnwiParameter?.sector}"
-														id="sector" name="sector" value=""
-														class="form-control form-control-sm" autocomplete="off" />
-												</div>
-
-												<div class="col-sm-0"></div>
-												<label class="col-sm-2">Start Date</label>
-
-
-												<div class="col-sm-2" th:if="${formmode}=='add' OR ${formmode}=='edit'">
-													<input type="text" style="background-color: #d2dae0;"
-														th:value="${#dates.format(HnwiParameter?.start_date,'dd-MM-yyyy')}"
-														id="start_date" value="" name="start_date"
-														class="form-control form-control-sm" autocomplete="off"
-														readonly />
-
-												</div>
-
-												<div class="col-sm-2" th:if="${entity_flg=='N'} OR ${formmode}=='view' OR ${formmode}=='viewnew' OR ${formmode}=='verify' OR ${formmode}=='delete'">
-													<input type="text" style="background-color: #9a9fa5;"
-														th:value="${#dates.format(HnwiParameter?.start_date,'dd-MM-yyyy')}"
-														 value="" name="start_date"
-														class="form-control form-control-sm" autocomplete="off"
-														readonly />
-
-												</div>
-
-
-
-
-
-												<div class="col-sm-0"></div>
-												<label class="col-sm-2">Active Product type</label>
-
-												<div class="col-sm-2" th:if="${formmode}=='add' OR ${formmode}=='edit'">
-													<select 
-														th:field="*{active_prod_type}"
-														th:value="${HnwiParameter?.active_prod_type}"
-														id="userStatus" class="form-control form-control-sm"
-														autocomplete="off" 
-														th:readonly="${entity_flg=='N'} OR ${formmode}=='view'OR ${formmode}=='viewnew'">
+												<label class="col-sm-2">Risk Category</label>
+												<div class="col-sm-3" th:if="${formmode}=='add' OR ${formmode}=='edit'">
+													<select th:field="*{risk_category}"
+														th:value="${HnwiParameter?.risk_category}"
+														id="risk_category" class="form-control form-control-sm"
+														autocomplete="off">
 														<option value="">SELECT</option>
-														<option value="Loan_PLN"
-															th:disabled="${entity_flg=='N'} OR ${formmode}=='view'OR ${formmode}=='viewnew'">Loan_PLN</option>
-														<option value="Loan_MQL"
-															th:disabled="${entity_flg=='N'} OR ${formmode}=='view'OR ${formmode}=='viewnew'">Loan_MQL</option>
-														<option value="RSS"
-															th:disabled="${entity_flg=='N'} OR ${formmode}=='view'OR ${formmode}=='viewnew'">RSS</option>
-														<option value="Fixed_Deposite_1"
-															th:disabled="${entity_flg=='N'} OR ${formmode}=='view'OR ${formmode}=='viewnew'">Fixed_Deposite_1</option>
-														<option value="Fixed_Deposite_2"
-															th:disabled="${entity_flg=='N'} OR ${formmode}=='view'OR ${formmode}=='viewnew'">Fixed_Deposite_2</option>
-														<option value="Fixed_Deposite"
-															th:disabled="${entity_flg=='N'} OR ${formmode}=='view'OR ${formmode}=='viewnew'">Fixed_Deposite</option>
+														<option value="High">High</option>
+														<option value="Medium">Medium</option>
+														<option value="Low">Low</option>
 													</select>
 												</div>
+												<div class="col-sm-3" th:if="${formmode}=='view' OR ${formmode}=='viewnew' OR ${formmode}=='verify' OR ${formmode}=='delete'">
+													<input type="text" th:field="*{risk_category}"
+														th:value="${HnwiParameter?.risk_category}"
+														id="risk_category" class="form-control form-control-sm"
+														autocomplete="off" readonly>
+												</div>
+												<div class="col-sm-1"></div>
+												<label class="col-sm-2">Business Description</label>
+												<div class="col-sm-3">
+													<input type="text" th:value="${HnwiParameter?.bus_desc}"
+														id="bus_desc" name="bus_desc"
+														class="form-control form-control-sm" autocomplete="off"
+														th:readonly="${formmode}=='view' OR ${formmode}=='verify' OR ${formmode}=='delete'" />
+												</div>
+												<div class="col-sm-1"></div>
+											</div>
 
-												<div class="col-sm-2" th:if="${entity_flg=='N'} OR ${formmode}=='view'OR ${formmode}=='viewnew'OR ${formmode}=='verify'OR ${formmode}=='delete'">
+											<div class="row formline">
+												<label style="height: 2px;"></label>
+											</div>
 
+											<!-- Row 4: Sector & Start Date -->
+											<div class="row formline">
+												<label class="col-sm-2">Sector</label>
+												<div class="col-sm-3">
+													<input type="text" th:value="${HnwiParameter?.sector}"
+														id="sector" name="sector"
+														class="form-control form-control-sm" autocomplete="off"
+														th:readonly="${formmode}=='view' OR ${formmode}=='verify' OR ${formmode}=='delete'" />
+												</div>
+												<div class="col-sm-1"></div>
+												<label class="col-sm-2">Start Date</label>
+												<div class="col-sm-3">
 													<input type="text"
-														
-														th:field="*{active_prod_type}"
+														th:value="${#dates.format(HnwiParameter?.start_date,'dd-MM-yyyy')}"
+														id="start_date" name="start_date"
+														class="form-control form-control-sm" autocomplete="off"
+														readonly />
+												</div>
+												<div class="col-sm-1"></div>
+											</div>
+
+											<div class="row formline">
+												<label style="height: 2px;"></label>
+											</div>
+
+											<!-- Row 5: Active Product Type & Scheme Type -->
+											<div class="row formline">
+												<label class="col-sm-2">Active Product Type</label>
+												<div class="col-sm-3" th:if="${formmode}=='add' OR ${formmode}=='edit'">
+													<select th:field="*{active_prod_type}"
 														th:value="${HnwiParameter?.active_prod_type}"
 														id="userStatus" class="form-control form-control-sm"
-														autocomplete="off" >
-
+														autocomplete="off">
+														<option value="">SELECT</option>
+														<option value="Loan_PLN">Loan_PLN</option>
+														<option value="Loan_MQL">Loan_MQL</option>
+														<option value="RSS">RSS</option>
+														<option value="Fixed_Deposite_1">Fixed_Deposite_1</option>
+														<option value="Fixed_Deposite_2">Fixed_Deposite_2</option>
+														<option value="Fixed_Deposite">Fixed_Deposite</option>
+													</select>
 												</div>
-
-
-											</div>
-
-											<div class="row formline">
-												<label style="height: 2px;"></label>
-											</div>
-
-											<div class="row formline">
-
-												<div class="col-sm-2">
-													<label>Scheme Type </label>
+												<div class="col-sm-3" th:if="${formmode}=='view' OR ${formmode}=='viewnew' OR ${formmode}=='verify' OR ${formmode}=='delete'">
+													<input type="text" th:field="*{active_prod_type}"
+														th:value="${HnwiParameter?.active_prod_type}"
+														id="userStatus" class="form-control form-control-sm"
+														autocomplete="off" readonly>
 												</div>
-
-												<div class="col-sm-2">
+												<div class="col-sm-1"></div>
+												<label class="col-sm-2">Scheme Type</label>
+												<div class="col-sm-3">
 													<input type="text" th:value="${HnwiParameter?.schm_type}"
-														id="schm_type" name="schm_type" value=""
-														class="form-control form-control-sm" autocomplete="off" />
+														id="schm_type" name="schm_type"
+														class="form-control form-control-sm" autocomplete="off"
+														th:readonly="${formmode}=='view' OR ${formmode}=='verify' OR ${formmode}=='delete'" />
 												</div>
-
-												<div class="col-sm-0"></div>
-												<label for="userName" class="col-sm-2">Scheme Code</label>
-
-												<div class="col-sm-2">
-													<input type="text" th:value="${HnwiParameter?.schm_code}"
-														id="schm_code" name="schm_code" value=""
-														class="form-control form-control-sm" autocomplete="off" />
-												</div>
-
-												<div class="col-sm-0"></div>
-												<label for="userName" class="col-sm-2">Account No</label>
-
-												<div class="col-sm-2">
-													<input type="text" th:value="${HnwiParameter?.foracid}"
-														id="foracid" name="foracid" value=""
-														class="form-control form-control-sm" autocomplete="off" />
-												</div>
-
+												<div class="col-sm-1"></div>
 											</div>
 
 											<div class="row formline">
 												<label style="height: 2px;"></label>
 											</div>
 
+											<!-- Row 6: Scheme Code & Account No -->
 											<div class="row formline">
-
-												<div class="col-sm-2">
-													<label for="negativelistdatasetid">A/C Opening Date</label>
+												<label class="col-sm-2">Scheme Code</label>
+												<div class="col-sm-3">
+													<input type="text" th:value="${HnwiParameter?.schm_code}"
+														id="schm_code" name="schm_code"
+														class="form-control form-control-sm" autocomplete="off"
+														th:readonly="${formmode}=='view' OR ${formmode}=='verify' OR ${formmode}=='delete'" />
 												</div>
+												<div class="col-sm-1"></div>
+												<label class="col-sm-2">Account No</label>
+												<div class="col-sm-3">
+													<input type="text" th:value="${HnwiParameter?.foracid}"
+														id="foracid" name="foracid"
+														class="form-control form-control-sm" autocomplete="off"
+														th:readonly="${formmode}=='view' OR ${formmode}=='verify' OR ${formmode}=='delete'" />
+												</div>
+												<div class="col-sm-1"></div>
+											</div>
 
-												<div class="col-sm-2" th:if="${formmode}=='add' OR ${formmode}=='edit'">
-													<input type="text" style="background-color: #d2dae0;"
+											<div class="row formline">
+												<label style="height: 2px;"></label>
+											</div>
+
+											<!-- Row 7: A/C Opening Date & Remarks 1 -->
+											<div class="row formline">
+												<label class="col-sm-2">A/C Opening Date</label>
+												<div class="col-sm-3">
+													<input type="text"
 														th:value="${#dates.format(HnwiParameter?.acct_open_date,'dd-MM-yyyy')}"
 														id="acct_open_date" name="acct_open_date"
 														class="form-control form-control-sm" autocomplete="off"
 														readonly />
 												</div>
-												
-												
-													<div class="col-sm-2" th:if="${entity_flg=='N'} OR ${formmode}=='view' OR ${formmode}=='viewnew' OR ${formmode}=='verify' OR ${formmode}=='delete'">
-													<input type="text" style="background-color: #9a9fa5;"
-														th:value="${#dates.format(HnwiParameter?.start_date,'dd-MM-yyyy')}"
-														 value="" name="start_date"
-														class="form-control form-control-sm" autocomplete="off"
-														readonly />
-
-												</div>
-
-												<div class="col-sm-0"></div>
-													<label for="userName" class="col-sm-2">Remarks 1</label>
-
-												<div class="col-sm-2">
+												<div class="col-sm-1"></div>
+												<label class="col-sm-2">Remarks 1</label>
+												<div class="col-sm-3">
 													<input type="text" th:value="${HnwiParameter?.remarks1}"
-														id="remarks1" name="remarks1" value=""
-														class="form-control form-control-sm" autocomplete="off" />
+														id="remarks1" name="remarks1"
+														class="form-control form-control-sm" autocomplete="off"
+														th:readonly="${formmode}=='view' OR ${formmode}=='verify' OR ${formmode}=='delete'" />
 												</div>
-
-												<div class="col-sm-0"></div>
-												<label for="userName" class="col-sm-2">Remarks 2</label>
-
-												<div class="col-sm-2">
-													<input type="text" th:value="${HnwiParameter?.remarks2}"
-														id="remarks2" name="remarks2" value=""
-														class="form-control form-control-sm" autocomplete="off" />
-												</div>
-
+												<div class="col-sm-1"></div>
 											</div>
-
-
-
 
 											<div class="row formline">
 												<label style="height: 2px;"></label>
 											</div>
 
-
-										</div>
-
-
-
-										<div class="card-footer text-center" style="height: 38px;">
-											<button th:if="${formmode}=='delete'" type="button"
-												class="btn btn-xs btn-primary" style="margin-top: -12px;"
-												onclick="submitform(this);" form="HnwiParameter"
-												id="btnDelete" th:attr="data-formmode=${formmode}">Delete</button>
-
-											<button th:if="${formmode}=='verify'" type="button"
-												class="btn btn-xs btn-primary" style="margin-top: -12px;"
-												onclick="verifyform(this);" form="HnwiParameter"
-												id="btnVerify" th:attr="data-formmode=${formmode}">Verify</button>
-
-											<button th:if="${formmode}=='edit' OR ${formmode}=='add'"
-												type="button" style="margin-top: -12px;"
-												class="btn btn-xs btn-primary" onclick="submitform(this);"
-												form="HnwiParameter" id="btnSubmit"
-												th:attr="data-formmode=${formmode}">Submit</button>
-
-											<button type="button" class="btn btn-xs btn-primary"
-												id="btnHome" style="margin-top: -12px;" onclick="home1();">Home</button>
-
-											<button type="button" class="btn btn-xs btn-primary"
-												id="btnBack" style="margin-top: -12px;" onclick="back1();">Back</button>
+											<!-- Row 8: Remarks 2 -->
+											<div class="row formline">
+												<label class="col-sm-2">Remarks 2</label>
+												<div class="col-sm-3">
+													<input type="text" th:value="${HnwiParameter?.remarks2}"
+														id="remarks2" name="remarks2"
+														class="form-control form-control-sm" autocomplete="off"
+														th:readonly="${formmode}=='view' OR ${formmode}=='verify' OR ${formmode}=='delete'" />
+												</div>
+												<div class="col-sm-1"></div>
+												<div class="col-sm-2"></div>
+												<div class="col-sm-3"></div>
+												<div class="col-sm-1"></div>
+											</div>
 
 										</div>
 									</div>
-								</div>
 
-								<div class="container content"
-									style="border: 1px solid #36404a; padding: 15px;">
+									<div class="card-footer text-center" style="height: 40px;">
+										<button type="button" class="btn btn-xs btn-primary"
+											id="btnHome" onclick="home1();">Home</button>
+
+										<button th:if="${formmode}=='edit' OR ${formmode}=='add'"
+											type="button" class="btn btn-xs btn-primary"
+											onclick="submitform(this);" form="HnwiParameter" id="btnSubmit"
+											th:attr="data-formmode=${formmode}">Submit</button>
+
+										<button th:if="${formmode}=='verify'" type="button"
+											class="btn btn-xs btn-primary" onclick="verifyform(this);"
+											form="HnwiParameter" id="btnVerify"
+											th:attr="data-formmode=${formmode}">Verify</button>
+
+										<button th:if="${formmode}=='delete'" type="button"
+											class="btn btn-xs btn-primary" onclick="submitform(this);"
+											form="HnwiParameter" id="btnDelete"
+											th:attr="data-formmode=${formmode}">Delete</button>
+
+										<button type="button" class="btn btn-xs btn-primary"
+											id="btnBack" onclick="back1();">Back</button>
+									</div>
+
+									<div class="audit-table"
+										style="padding: 10px 20px; background-color: #dbdfe2; border-top: 1px solid #386276; margin: 0;">
 									<div class="row formline">
-
 										<label class="col-sm-2">Entry User</label>
 										<div class="col-sm-2">
 											<input type="text"
@@ -1052,7 +1101,6 @@ $(function() {
 												th:value="${session.USERID}" id="aml_entry_user"
 												name="aml_entry_user" class="form-control form-control-sm"
 												autocomplete="off" readonly />
-
 										</div>
 										<label class="col-sm-2">Modify User</label>
 										<div class="col-sm-2">
@@ -1082,10 +1130,8 @@ $(function() {
 									</div>
 									<div class="row formline">
 										<label style="height: 2px;"></label>
-
 									</div>
 									<div class="row formline">
-
 										<label class="col-sm-2">Entry Time</label>
 										<div class="col-sm-2">
 											<input type="text"
@@ -1099,7 +1145,6 @@ $(function() {
 												class="form-control form-control-sm" autocomplete="off"
 												readonly />
 										</div>
-
 										<label class="col-sm-2">Modify Time</label>
 										<div class="col-sm-2">
 											<input type="text"
@@ -1112,10 +1157,7 @@ $(function() {
 												id="entry_time1" name="aml_modify_time"
 												class="form-control form-control-sm" autocomplete="off"
 												readonly />
-
 										</div>
-
-
 										<label class="col-sm-2">Verify Time</label>
 										<div class="col-sm-2">
 											<input type="text"
@@ -1129,15 +1171,9 @@ $(function() {
 												id="entry_time1" name="aml_verify_time"
 												class="form-control form-control-sm" autocomplete="off"
 												readonly />
-
 										</div>
-
-										<label></label>
 									</div>
-
-
-
-
+								</div>
 								</div>
 
 							</form>

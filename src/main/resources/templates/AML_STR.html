@@ -137,6 +137,9 @@ td input {
 	BACKGROUND: silver;
 }
 #usertable thead th {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 10;
     font-weight: 600 !important;
 	padding: 8px 9px;
 	font-size: 12px;
@@ -150,12 +153,237 @@ td input {
 
 /* Keep hover effect subtle */
 #usertable tbody tr:hover td {
-    background-color: #f8f9fa !important;
+    background-color: #dce5ed !important;
 }
 
-/* Table row hover color */
-#usertable tbody tr:hover td {
-    background-color: #dce5ed !important;
+/* ===== USER ACTION DROPDOWN ===== */
+
+.user-action-dropdown {
+    position: relative;
+    display: inline-block;
+    text-align: center;
+}
+
+.user-action-btn {
+    background-color: #e3e3e4 !important;
+    color: #3a4550 !important;
+    border: 1px solid #c5ccd2 !important;
+    font-size: 10px !important;
+    font-weight: 600;
+    line-height: 0.7 !important;
+    padding: 5px 8px !important;
+    border-radius: 4px !important;
+    min-width: 65px;
+    cursor: pointer;
+}
+
+.user-action-btn:hover,
+.user-action-btn:focus {
+    background-color: #0e2840 !important;
+    color: #ffffff !important;
+    border-color: #0e2840 !important;
+    box-shadow: none !important;
+}
+
+/* Dropdown menu width */
+
+.user-action-menu {
+    display: none;
+    position: absolute !important;
+    top: 100% !important;
+    right: 0 !important;
+    left: auto !important;
+    transform: none !important;
+    min-width: 125px !important;
+    width: 125px !important;
+    padding: 4px 0 !important;
+    margin-top: 2px !important;
+    background-color: #ffffff !important;
+    border: 1px solid #c5ccd2 !important;
+    border-radius: 5px !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12) !important;
+    z-index: 1050 !important;
+}
+
+.user-action-menu.show {
+    display: block !important;
+}
+
+/* Dropdown options */
+
+.user-action-menu .user-action-item {
+    display: block;
+    padding: 6px 12px !important;
+    font-size: 11px !important;
+    font-weight: 500;
+    line-height: 1.2 !important;
+    color: #3a4550 !important;
+    background-color: #ffffff !important;
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none !important;
+    border: none !important;
+    text-align: left !important;
+}
+
+/* Hover theme */
+
+.user-action-menu .user-action-item:hover,
+.user-action-menu .user-action-item:focus {
+    background-color: #0e2840 !important;
+    color: #ffffff !important;
+}
+
+/* Divider */
+
+.user-action-menu .dropdown-divider {
+    margin: 3px 0 !important;
+    border-top: 1px solid #dce2e7 !important;
+}
+
+/* Container full-width */
+.content-page .container-fluid {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+}
+
+/* Card Styling - Single unified card */
+.content-page .container-fluid .card {
+    width: 100%;
+    margin: 0 !important;
+    box-sizing: border-box;
+    border: 1px solid #386276;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 95px);
+}
+
+.content-page .container-fluid .card > .card-header {
+    background-color: #386276;
+    min-height: 40px;
+    padding: 8px 15px;
+    color: white;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+.content-page .container-fluid .card > .card-header h4,
+.content-page .container-fluid .card > .card-header h6,
+.content-page .container-fluid .card > .card-header b {
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.content-page .container-fluid .card > .card-header .btn {
+    height: 29px !important;
+    min-height: 29px !important;
+    line-height: 17px !important;
+    padding: 4px 12px !important;
+    margin: 0 3px !important;
+    font-size: 13px !important;
+    font-weight: 500;
+    border-radius: 3px;
+    background-color: #1b6491;
+    border: 1px solid #14496b;
+    color: white;
+}
+
+.content-page .container-fluid .card > .card-header .btn:hover {
+    background-color: #002942;
+}
+
+.content-page .container-fluid .card > .card-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 8px 15px !important;
+    margin-bottom: 0 !important;
+}
+
+.content-page .container-fluid .card > .card-body::-webkit-scrollbar {
+    width: 6px;
+}
+.content-page .container-fluid .card > .card-body::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+.content-page .container-fluid .card > .card-body::-webkit-scrollbar-thumb {
+    background-color: #a4b7c1;
+    border-radius: 3px;
+}
+.content-page .container-fluid .card > .card-body::-webkit-scrollbar-thumb:hover {
+    background-color: #386276;
+}
+
+.content-page .container-fluid .card .formline {
+    margin-bottom: 3px !important;
+    margin-top: 0 !important;
+    min-height: 0 !important;
+    align-items: center;
+}
+
+.content-page .container-fluid .card .form-control {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+.content-page .container-fluid .card > .card-footer {
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 4px 10px !important;
+    margin-bottom: 0 !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #386276;
+    border-top: 1px solid #386276;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.content-page .container-fluid .card > .card-footer .btn {
+    height: 30px !important;
+    min-height: 30px !important;
+    line-height: 18px !important;
+    padding: 4px 12px !important;
+    margin: 0 4px !important;
+    font-size: 13px !important;
+    font-weight: 500;
+    border-radius: 3px;
+    background-color: #1b6491;
+    border: 1px solid #14496b;
+    color: white;
+}
+
+.content-page .container-fluid .card > .card-footer .btn:hover {
+    background-color: #002942;
+}
+
+.section-card-header {
+    background-color: #386276;
+    color: white;
+    padding: 6px 15px;
+    border-radius: 3px;
+    margin-top: 15px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.section-card-header h4 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: white;
 }
 
 .btn {
@@ -211,23 +439,23 @@ td input {
 
 	$(function() {
 
-		$("#acct_opn_date").datepicker({
-
+		$("#acct_opn_date, #acct_opn_date1, #opendate").datepicker({
 			dateFormat : "dd/mm/yy",
+			changeMonth : true,
+			changeYear : true,
 			onSelect : function(selected) {
 				var dt = $(this).datepicker('getDate');
 				dt.setDate(dt.getDate());
-				$("#acct_closed_date").datepicker("option", "minDate", dt);
-
+				$("#acct_closed_date, #acct_closed_date1, #closedate").datepicker("option", "minDate", dt);
 			}
 		});
-		$("#acct_closed_date").datepicker({
-			minDate : 0,
+		$("#acct_closed_date, #acct_closed_date1, #closedate").datepicker({
 			dateFormat : "dd/mm/yy",
+			changeMonth : true,
+			changeYear : true,
 			onSelect : function(selected) {
 				var dt = new Date(selected);
 				dt.setDate(dt.getDate() - 1);
-				//$("#start_date").datepicker("option", "maxDate", dt);
 			}
 		});
 		$("#date_tran").datepicker({
@@ -240,10 +468,11 @@ td input {
 			}
 		});
 		$(
-				"#date_of_birth_2,#date_of_birth_8,#date_detected,#date_of_incorporation,#date_of_suspension,#submission_date,#tran_date,#tran_date_1,#tran_date_7")
+				"#date_of_birth_2,#date_of_birth_8,#date_detected,#date_of_incorporation,#date_of_suspension,#submission_date,#tran_date,#tran_date_1,#tran_date_7,#tran_date11,#pstd_date,#cust_dob,#cust_dob99")
 				.datepicker({
 					dateFormat : "dd/mm/yy",
 					changeMonth : true,
+					changeYear : true,
 					onSelect : function(selected) {
 						var dt = $(this).datepicker('getDate');
 						dt.setDate(dt.getDate());
@@ -262,6 +491,23 @@ td input {
 				$('#report_type').val('STR');
 			}
 		}
+
+		$(document).on('click', '.user-action-btn', function (e) {
+			e.preventDefault();
+			e.stopPropagation();
+			var $menu = $(this).next('.user-action-menu');
+			if (!$menu.length) {
+				$menu = $(this).siblings('.user-action-menu');
+			}
+			$('.user-action-menu').not($menu).removeClass('show');
+			$menu.toggleClass('show');
+		});
+
+		$(document).on('click', function (e) {
+			if (!$(e.target).closest('.user-action-dropdown').length) {
+				$('.user-action-menu').removeClass('show');
+			}
+		});
 	});
 
 	function list() {
@@ -271,50 +517,55 @@ td input {
 	function submitform(a) {
 		$('select option').prop('disabled', false);
 
-		if ($("#aml_str_rep").valid()) {
-			var formmode = a.getAttribute("data-formmode");
-			var url = "./createSTR?formmode=" + formmode;
+		var formmode = a.getAttribute("data-formmode") || 'add';
+		var url = "./createSTR?formmode=" + formmode;
 
-			$("#aml_str_rep").attr('action', url);
+		$("#aml_str_rep").attr('action', url);
 
-			var options = {
-				success : showResponse
-			};
-
-			$("#aml_str_rep").ajaxSubmit(options);
-
-			function showResponse(responseText, statusText, xhr, $form) {
-				$("#alertmsg").text(responseText);
-				$('#alert').modal("toggle");
+		var options = {
+			success : showResponse,
+			error : function(xhr) {
+				var msg = xhr.responseText ? xhr.responseText : ("Error: " + xhr.status + " " + xhr.statusText);
+				$("#alertmsg").text(msg);
+				$('#alert').modal("show");
 			}
-		} else {
-			$('#warning').modal("toggle");
+		};
+
+		$("#aml_str_rep").ajaxSubmit(options);
+
+		function showResponse(responseText, statusText, xhr, $form) {
+			$("#alertmsg").text(responseText);
+			$('#alert').modal("show");
 		}
 	}
 
 	function submitform1(a) {
 		$('select option').prop('disabled', false);
 
-		if ($("#aml_str_rep").valid()) {
-			var formmode = a.getAttribute("data-formmode");
-			var reportid = $("#rep_id").val();
+		var formmode = a.getAttribute("data-formmode") || 'edit';
+		var reportid = $("#rep_id").val();
+		if (!reportid) {
+			reportid = '[[${reportid}]]';
+		}
 
-			var url = "./createSTR1?formmode=" + formmode + "&reportid=" + encodeURIComponent(reportid);
+		var url = "./createSTR1?formmode=" + formmode + "&reportid=" + encodeURIComponent(reportid);
 
-			$("#aml_str_rep").attr('action', url);
+		$("#aml_str_rep").attr('action', url);
 
-			var options = {
-				success : showResponse
-			};
-
-			$("#aml_str_rep").ajaxSubmit(options);
-
-			function showResponse(responseText, statusText, xhr, $form) {
-				$("#alertmsg").text(responseText);
-				$('#alert').modal("toggle");
+		var options = {
+			success : showResponse,
+			error : function(xhr) {
+				var msg = xhr.responseText ? xhr.responseText : ("Error: " + xhr.status + " " + xhr.statusText);
+				$("#alertmsg").text(msg);
+				$('#alert').modal("show");
 			}
-		} else {
-			$('#warning').modal("toggle");
+		};
+
+		$("#aml_str_rep").ajaxSubmit(options);
+
+		function showResponse(responseText, statusText, xhr, $form) {
+			$("#alertmsg").text(responseText);
+			$('#alert').modal("show");
 		}
 	}
 
@@ -343,7 +594,12 @@ td input {
 		location.href = 'AML_STR_REPORTDOWNLOAD?report_id=' + encodeURIComponent(userid);
 	}
 	function back1() {
-		$("#dataBack").modal("toggle");
+		var formmode = '[[${formmode}]]';
+		if (formmode === 'view') {
+			list();
+		} else {
+			$("#dataBack").modal("toggle");
+		}
 	}
 </script>
 
@@ -367,36 +623,73 @@ td input {
 		setVal('tran_id2', tranFull);
 		setVal('tran_id3', tranFull);
 		setVal('tran', tranFull);
+		setVal('tran_id', tranFull);
+		setVal('tran_id_7', tranFull);
+		setVal('tran_id_8', tranFull);
+		setVal('ref_num', tranFull);
 		
 		setVal('tran_crncy_code', tran_crncy_code);
+		setVal('acct_crncy_code', tran_crncy_code);
 		setVal('tran_date11', tran_date);
+		setVal('tran_date', tran_date);
+		setVal('tran_date_7', tran_date);
 		setVal('tran_amt', tran_amt);
+		setVal('tran_amt1', tran_amt);
 		setVal('tran_particular', tran_particular);
+		setVal('tran_particular1', tran_particular);
 		setVal('fx_tran_amt', fx_tran_amt);
 		setVal('pstd_date', pstd_date);
 		setVal('foracid', foracid);
 		setVal('acct_name', acct_name);
+		setVal('acct_name1', acct_name);
 		setVal('opendate', acct_opn_date);
+		setVal('acct_opn_date', acct_opn_date);
+		setVal('acct_opn_date1', acct_opn_date);
 		setVal('closedate', acct_cls_date);
+		setVal('acct_closed_date', acct_cls_date);
+		setVal('acct_closed_date1', acct_cls_date);
 		setVal('cntry_code', cntry_code);
 		setVal('cntry_code99', cntry_code);
 		setVal('cntry_code1', cntry_code);
 		setVal('cntry_code98', cntry_code);
+		setVal('country_8_4', cntry_code);
+		setVal('country_8_10', cntry_code);
+		setVal('country_2', cntry_code);
+		setVal('country_6', cntry_code);
+		setVal('country_7_4', cntry_code);
+		setVal('country_7_13', cntry_code);
 		var fullAddr = (address1 ? address1 : '') + (address2 ? ' ' + address2 : '');
 		setVal('address1', fullAddr);
 		setVal('address99', fullAddr);
+		setVal('address_8', fullAddr);
+		setVal('addr_7', fullAddr);
+		setVal('street_address_2_2', fullAddr);
 		setVal('city_code', city_code);
 		setVal('city_code99', city_code);
+		setVal('city_8', city_code);
+		setVal('city_7', city_code);
+		setVal('city_2_2', city_code);
 		setVal('Preferredphone', preferredphone);
 		setVal('Preferredphone99', preferredphone);
+		setVal('phone_8', preferredphone);
+		setVal('phone_7', preferredphone);
+		setVal('telephone_no_2', preferredphone);
 		setVal('cust_sex', cust_sex);
+		setVal('gender_8', cust_sex);
 		setVal('cust_first_name99', cust_first_name);
 		setVal('cust_first_name98', cust_first_name);
+		setVal('cust_first_name1', cust_first_name);
+		setVal('first_name_2', cust_first_name);
 		setVal('cust_last_name98', cust_last_name);
 		setVal('cust_last_name99', cust_last_name);
+		setVal('cust_last_name', cust_last_name);
+		setVal('last_name_2', cust_last_name);
 		setVal('nationality', nationality);
+		setVal('nationality_8', nationality);
 		setVal('cust_dob', cust_dob);
 		setVal('cust_dob99', cust_dob);
+		setVal('date_of_birth_8', cust_dob);
+		setVal('date_of_birth_2', cust_dob);
 	}
 
 	//if ((part_tran_srl_num != '' ||)) {
@@ -433,7 +726,7 @@ td input {
 	<div class="content-page" style="margin-top: 5px;">
 		<div class="content">
 			<form action="#" th:object="${aml_str_rep}" method="post"
-				autocomplete="off" id="aml_str_rep" th:fragment="finuserapply"
+				autocomplete="off" id="aml_str_rep" novalidate>
 				<!--  ***************************************************CUSTOMER SUB TAB MENU*************************************************************  -->
 
 
@@ -450,7 +743,7 @@ td input {
 								<div class="card">
 									<div class="card-header" style="background-color: #386276;">
 										<div class="float-left">
-											<h6 style="margin-top: 1px;">STR DETAILS</h6>
+											<h6 style="color: white; font-weight: bold; margin-top: 5px;">STR DETAILS</h6>
 										</div>
 										<div class="btn-group nav-buttons float-right">
 											<button type="button" class="btn btn-xs btn-primary btns"
@@ -465,31 +758,26 @@ td input {
 										</div>
 									</div>
 									<!-- <div class="card-body"> -->
-										<div style="height: 350px; overflow-y: scroll; overflow-x: auto; display: block;">
-									<table class="table  table-bordered  table-hover table-sm"
-										style="margin-bottom: 0px" id="usertable">
-										<thead class="thead-light">
+										<div style="min-height: 250px; max-height: calc(100vh - 200px); overflow-y: auto; overflow-x: auto; display: block; margin-bottom: 0; padding-bottom: 0;">
+																										<table class="table  table-bordered  table-hover table-sm"
+																																		id="usertable" style="width: 100%; margin-bottom: 0; ">
+																																		<thead class="thead-light">
 											<tr>
-
-												<!-- <th></th> -->
-												<th>STR Ref No</th>
-												<th>Report Date</th>
-												<th>Tran Date</th>
-												<th>Reported By</th>
-												<th>Tran ID</th>
-												<th>Customer Name</th>
-												<th>Suspect Reasons</th>
-												<th></th>
-
-
+												<th style="width: 10%; position: sticky; top: 0;">STR Ref No</th>
+												<th style="width: 10%; position: sticky; top: 0;">Report Date</th>
+												<th style="width: 10%; position: sticky; top: 0;">Tran Date</th>
+												<th style="width: 12%; position: sticky; top: 0;">Reported By</th>
+												<th style="width: 10%; position: sticky; top: 0;">Tran ID</th>
+												<th style="width: 18%; position: sticky; top: 0;">Customer Name</th>
+												<th style="width: 23%; position: sticky; top: 0;">Suspect Reasons</th>
+												<th style="width: 7%; position: sticky; top: 0; z-index: 2; text-align: center;">Select</th>
 											</tr>
 										</thead>
 										<tbody>
+											<tr th:if="${STR_REPORT == null or STR_REPORT.totalElements == 0}">
+												<td colspan="8" class="text-center" style="color: red;">No record available</td>
+											</tr>
 											<tr th:each="str_rep : ${STR_REPORT}" class="userlist">
-												<!-- <td><a href="#" data-toggle="tooltip" class="editrec"
-										title="Click to Edit this Record"><i class="fas fa-edit"
-											th:attr="data-userid=${userProfile.userid}"
-											onclick="fnClick(this);"></i></a></td> -->
 												<td th:text="${str_rep.report_id}">456</td>
 												<td
 													th:text="${#dates.format(str_rep.submission_date,'dd-MM-yyyy')}">TEST</td>
@@ -500,45 +788,36 @@ td input {
 												<td th:text="${str_rep.acct_name}">CHENNAI</td>
 												<td th:text="${str_rep.description_taken_3_2}">Reason</td>
 
-
-												<td>
-													<!-- #ccc6d8a3 -->
-													<div class="dropdown" style="background-color: #e3e3e4;">
-														<button class="btn btn-secondary dropdown-toggle"
-															type="button" id="dropdownMenuButton" title="Action"
-															style="line-height: 0.7; font-size: 11px; color: #3a4550; background: #e3e3e4;"
-															data-toggle="dropdown" aria-haspopup="true"
+												<td style="text-align: center; vertical-align: middle;">
+													<div class="dropdown user-action-dropdown">
+														<button class="btn btn-secondary dropdown-toggle user-action-btn"
+															type="button" th:id="'dropdownMenuButton_' + ${str_rep.report_id}" title="Action"
+															aria-haspopup="true"
 															aria-expanded="false">Action</button>
-														<div class="dropdown-menu"
-															aria-labelledby="dropdownMenuButton" title="Modify"
-															style="line-height: 0.7; background-color: #e3e3e4;">
-															<a class="dropdown-item"
-																style="line-height: 0.7; cursor: pointer; color: #3a4550; background: #e3e3e4; height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
+														<div class="dropdown-menu user-action-menu"
+															th:aria-labelledby="'dropdownMenuButton_' + ${str_rep.report_id}">
+															<a class="dropdown-item user-action-item"
+																title="Modify"
 																onclick="fnClickModify(this);"
 																th:attr="data-userid=${str_rep.report_id}"
 																th:id="${str_rep.report_id}">Modify</a>
 
+															<div class="dropdown-divider"></div>
 
-															<div class="dropdown-divider"
-																style="height: 2px; line-height: 0.7;"></div>
-
-															<a class="dropdown-item" title="View"
-																style="line-height: 0.7; cursor: pointer; color: #3a4550; background: #e3e3e4; height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
+															<a class="dropdown-item user-action-item" title="View"
 																th:attr="data-userid=${str_rep.report_id}"
 																onclick="fnClickview(this);"
-																th:id="${str_rep.report_id}">View </a>
-															<div class="dropdown-divider"
-																style="height: 2px; line-height: 0.7;"></div>
-															<a class="dropdown-item" title="View"
-																style="line-height: 0.7; cursor: pointer; color: #3a4550; background: #e3e3e4; height: 16px; border-radius: .20rem; padding: 2px 10px; top: 10px;"
+																th:id="${str_rep.report_id}">View</a>
+
+															<div class="dropdown-divider"></div>
+
+															<a class="dropdown-item user-action-item" title="Download"
 																th:attr="data-userid=${str_rep.report_id}"
 																onclick="fnClickDownload(this);"
-																th:id="${str_rep.report_id}">Download </a>
+																th:id="${str_rep.report_id}">Download</a>
 														</div>
 													</div>
 												</td>
-
-
 											</tr>
 										</tbody>
 									</table>
@@ -565,16 +844,24 @@ td input {
 							</div>
 						</div>
 					</div>
+				</div>
 					<div
 						th:if="${formmode}=='add' OR ${formmode}=='edit' OR ${formmode}=='view'">
 						<div class="card">
 							<div class="card-header">
 								<div class="float-left">
-									<h4>PART I REPORT DETAILS</h4>
+									<b th:if="${formmode}=='add'">STR DETAILS - ADD</b>
+									<b th:if="${formmode}=='edit'">STR DETAILS - MODIFY</b>
+									<b th:if="${formmode}=='view'">STR DETAILS - VIEW</b>
 								</div>
-
+								<div class="btn-group nav-buttons float-right">
+									<button type="button" class="btn btn-xs btn-primary btns" id="btnInq" onclick="list()">List</button>
+								</div>
 							</div>
 							<div class="card-body">
+								<div class="section-card-header" style="margin-top: 0;">
+									<h4>PART I REPORT DETAILS</h4>
+								</div>
 
 
 
@@ -586,14 +873,14 @@ td input {
 										<div class="col-sm-2">
 											<label for="cust_id">REPORT TYPE:*</label>
 										</div>
-										<input type="hidden" th:value="${reportid}" id="rep_id"
-											th:if="${formmode}=='edit'">
+										<input type="hidden" th:value="${reportid != null ? reportid : aml_str_rep?.report_id}" id="rep_id" name="report_id"
+											th:if="${formmode}=='edit' OR ${formmode}=='view'">
 										<div class="col-sm-3">
 											<input type="text" th:readonly="${formmode}=='view'"
 												th:field="*{report_type}" th:value="${report_type}"
 												id="report_type" name="report_type"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 
 
@@ -642,7 +929,7 @@ td input {
 												class="form-control form-control-sm"
 												th:field="*{submission_date}" th:value="${submission_date}"
 												id="submission_date" name="submission_date"
-												autocomplete="off" required>
+												autocomplete="off">
 										</div>
 										<div class="col-sm-1"></div>
 										<label class="col-sm-2">SIGNATURE OF MLRO/RP:*</label>
@@ -656,23 +943,14 @@ td input {
 									</div>
 
 								</div>
-							</div>
 
-						</div>
-
-
-
-						<div class="card">
-							<div class="card-header">
-								<div class="float-left">
-									<h4>PART II INFORMATION ON REPORTING ENTITY/PERSON</h4>
-								</div>
-								<a href="#" th:if="${formmode}=='add'"><i class="fas fa-search searchico"
-									style="margin-left: 19px; font-weight: bolder; font-size: 21px;"
+							<div class="section-card-header">
+								<h4>PART II INFORMATION ON REPORTING ENTITY/PERSON</h4>
+								<a href="#" th:if="${formmode}=='add' OR ${formmode}=='edit'"><i class="fas fa-search searchico"
+									style="margin-left: 19px; font-weight: bolder; font-size: 21px; color: #66dbe0; cursor: pointer;"
 									data-toggle="modal" data-target="#acctaudit" id="iconacc"
 									title="Search and Auto-fill Transaction Details"></i></a>
 							</div>
-							<div class="card-body">
 
 
 
@@ -797,7 +1075,7 @@ td input {
 												th:field="*{name_entity}" th:value="${name_entity}"
 												id="name_entity" name="name_entity"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 
 
@@ -812,7 +1090,7 @@ td input {
 											<input type="text" th:readonly="${formmode}=='view'"
 												th:field="*{acronym}" th:value="${acronym}" id="acronym"
 												name="acronym" class="form-control form-control-sm"
-												autocomplete="off" required>
+												autocomplete="off">
 										</div>
 
 
@@ -826,7 +1104,7 @@ td input {
 											<input type="text" th:readonly="${formmode}=='view'"
 												th:field="*{sector}" th:value="${sector}" id="sector"
 												name="sector" class="form-control form-control-sm"
-												autocomplete="off" required>
+												autocomplete="off">
 										</div>
 									</div>
 									<label></label>
@@ -840,7 +1118,7 @@ td input {
 										<div th:if="${formmode}=='add'" class="col-sm-6">
 											<input type="text" id="cust_first_name98" name="first_name_2"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 										<div th:if="${formmode}=='edit' OR ${formmode}=='view'"
 											class="col-sm-6">
@@ -848,7 +1126,7 @@ td input {
 												th:field="*{first_name_2}" th:value="${first_name_2}"
 												id="first_name_2" name="first_name_2"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 									</div>
 									<div class="row formline">
@@ -861,13 +1139,13 @@ td input {
 												th:field="*{last_name_2}" th:value="${last_name_2}"
 												id="last_name_2" name="last_name_2"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 										<div th:if="${formmode}=='add' " class="col-sm-6">
 											<input type="text" th:readonly="${formmode}=='view'"
 												id="cust_last_name98" name="last_name_2"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 									</div>
 									<div class="row formline">
@@ -878,7 +1156,7 @@ td input {
 											<input type="text" th:readonly="${formmode}=='view'"
 												id="cust_dob99" name="date_of_birth_2"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 										<div th:if="${formmode}=='edit' OR ${formmode}=='view' "
 											class="col-sm-3">
@@ -886,7 +1164,7 @@ td input {
 												th:field="*{date_of_birth_2}" th:value="${date_of_birth_2}"
 												id="date_of_birth_2" name="date_of_birth_2"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 										<div class="col-sm-1"></div>
 										<div class="col-sm-2">
@@ -896,7 +1174,7 @@ td input {
 											<input type="text" th:readonly="${formmode}=='view'"
 												th:field="*{nic}" th:value="${nic}" id="nic" name="nic"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 									</div>
 									<div class="row formline">
@@ -908,7 +1186,7 @@ td input {
 												th:field="*{occupation_2}" th:value="${occupation_2}"
 												id="occupation_2" name="occupation_2"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 									</div>
 
@@ -954,7 +1232,7 @@ td input {
 										<div th:if="${formmode}=='add' " class="col-sm-3">
 											<input type="text" id="cntry_code99" name="country_2"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 										<div th:if="${formmode}=='edit'OR${formmode}=='view' "
 											class="col-sm-3">
@@ -962,7 +1240,7 @@ td input {
 												th:field="*{country_2}" th:value="${country_2}"
 												id="country_2" name="country_2"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 
 									</div>
@@ -1015,20 +1293,9 @@ td input {
 
 								</div>
 
+							<div class="section-card-header">
+								<h4>PART III INFORMATION ON SUSPICION</h4>
 							</div>
-						</div>
-
-
-
-
-						<div class="card">
-							<div class="card-header">
-								<div class="float-left">
-									<h4>PART III INFORMATION ON SUSPICION</h4>
-								</div>
-
-							</div>
-							<div class="card-body">
 
 
 
@@ -1187,17 +1454,9 @@ td input {
 
 								</div>
 
+							<div class="section-card-header">
+								<h4>PART IV DESCRIPTION OF ACTION TAKEN*</h4>
 							</div>
-						</div>
-
-
-						<div class="card">
-							<div class="card-header">
-								<div class="float-left">
-									<h4>PART IV DESCRIPTION OF ACTION TAKEN*</h4>
-								</div>
-							</div>
-							<div class="card-body">
 
 								<div class="content">
 									<div class="row formline">
@@ -1223,24 +1482,9 @@ td input {
 									</div>
 								</div>
 
+							<div class="section-card-header">
+								<h4>PART V TRANSACTION DETAILS</h4>
 							</div>
-						</div>
-
-						<div class="card">
-							<div class="card-header">
-								<div class="float-left">
-									<h4>PART V TRANSACTION DETAILS</h4>
-
-								</div>
-
-								<!-- <button type="button"
-												class="btn btn-xs btn-primary btns  active"
-												onclick='alert_add(this)' th:attr="frmode=add">Add
-												Parameter</button> -->
-
-
-							</div>
-							<div class="card-body">
 
 								<div class=" content">
 									<div class="row formline">
@@ -1253,12 +1497,12 @@ td input {
 											<input type="text" th:readonly="${formmode}=='view'"
 												th:field="*{tran_id}" th:value="${tran_id}" id="tran_id"
 												name="tran_id" class="form-control form-control-sm"
-												autocomplete="off" required>
+												autocomplete="off">
 										</div>
 										<div th:if="${formmode}=='add'" class="col-sm-3">
 											<input type="text" id="tran_id1" name="tran_id"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 										<div class="col-sm-1"></div>
 										<div class="col-sm-2">
@@ -1267,7 +1511,7 @@ td input {
 										<div th:if="${formmode}=='add'" class="col-sm-3">
 											<input type="text" id="tran_date11" name="tran_date"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 										<div th:if="${formmode}=='edit' OR ${formmode}=='view'"
 											class="col-sm-3">
@@ -1275,7 +1519,7 @@ td input {
 												th:field="*{tran_date}" th:value="${tran_date}"
 												id="tran_date" name="tran_date"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 
 									</div>
@@ -1360,7 +1604,7 @@ td input {
 												th:field="*{date_detected}" th:value="${date_detected}"
 												id="date_detected" name="date_detected"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 									</div>
 
@@ -1371,7 +1615,7 @@ td input {
 										<div th:if="${formmode}=='add'" class="col-sm-3">
 											<input type="text" id="tran_crncy_code" name="crncy_code"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 										<div th:if="${formmode}=='edit' OR ${formmode}=='view'"
 											class="col-sm-3">
@@ -1420,7 +1664,7 @@ td input {
 										<div th:if="${formmode}=='add'" class="col-sm-3">
 											<input type="text" id="tran_amt" name="tran_amt"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 										<div th:if="${formmode}=='edit' OR ${formmode}=='view'"
 											class="col-sm-3">
@@ -1595,7 +1839,7 @@ td input {
 												th:field="*{street_address}" th:value="${street_address}"
 												id="street_address" name="street_address"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 									</div>
 									<div class="row formline">
@@ -1607,7 +1851,7 @@ td input {
 											<input type="text" th:readonly="${formmode}=='view'"
 												th:field="*{city_5}" th:value="${city_5}" id="city_5"
 												name="city_5" class="form-control form-control-sm"
-												autocomplete="off" required>
+												autocomplete="off">
 										</div>
 									</div>
 									<label></label>
@@ -1777,19 +2021,9 @@ td input {
 
 								</div>
 
+							<div class="section-card-header">
+								<h4>PART VI ACCOUNT DETAILS</h4>
 							</div>
-						</div>
-
-
-
-
-						<div class="card">
-							<div class="card-header">
-								<div class="float-left">
-									<h4>PART VI ACCOUNT DETAILS</h4>
-								</div>
-							</div>
-							<div class="card-body">
 
 								<div class="content" id="card_Transaction">
 									<div class="row formline">
@@ -1986,12 +2220,12 @@ td input {
 												th:field="*{acct_name}" th:value="${acct_name}"
 												id="acct_name1" name="acct_name"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 										<div th:if="${formmode}=='add'" class="col-sm-3">
 											<input type="text" id="acct_name" name="acct_name"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 									</div>
 
@@ -2015,7 +2249,7 @@ td input {
 											<select th:field="*{schm_type}" th:value="${schm_type}"
 												id="schm_type" name="schm_type"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 												<option value="">SELECT</option>
 												<option value="ARRANGEMENT">ARRANGEMENT</option>
 												<option value="BUSINESS">BUSINESS</option>
@@ -2058,7 +2292,7 @@ td input {
 											<select th:field="*{acct_status}" th:value="${acct_status}"
 												id="acct_status" name="acct_status"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 												<option value="">SELECT</option>
 												<option value="ACTIVE">ACTIVE</option>
 												<option value="CLOSED BY CUSTOMER">CLOSED BY
@@ -2091,12 +2325,12 @@ td input {
 												th:field="*{acct_opn_date}" th:value="${acct_opn_date}"
 												id="acct_opn_date1" name="acct_opn_date"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 										<div th:if="${formmode}=='add'" class="col-sm-3">
 											<input type="text" id="opendate" name="acct_opn_date"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 
 										<div class="col-sm-1"></div>
@@ -2182,18 +2416,9 @@ td input {
 
 								</div>
 
+							<div class="section-card-header">
+								<h4>PART VII ENTITY DETAILS</h4>
 							</div>
-						</div>
-
-
-
-						<div class="card">
-							<div class="card-header">
-								<div class="float-left">
-									<h4>PART VII ENTITY DETAILS</h4>
-								</div>
-							</div>
-							<div class="card-body">
 
 								<div class=" content">
 									<div class="row formline">
@@ -2204,7 +2429,7 @@ td input {
 											<input type="text" th:field="*{tran_id_7}"
 												th:value="${tran_id_7}" id="tran" name="tran_id_7"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 										<div th:if="${formmode}=='edit' OR ${formmode}=='view'"
 											class="col-sm-3">
@@ -2212,7 +2437,7 @@ td input {
 												th:field="*{tran_id_7}" th:value="${tran_id_7}"
 												id="tran_id_7" name="tran_id_7"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 										<div class="col-sm-1"></div>
 										<div class="col-sm-2">
@@ -2520,17 +2745,9 @@ td input {
 
 								</div>
 
+							<div class="section-card-header">
+								<h4>PART VIII PERSON DETAILS</h4>
 							</div>
-						</div>
-
-
-						<div class="card">
-							<div class="card-header">
-								<div class="float-left">
-									<h4>PART VIII PERSON DETAILS</h4>
-								</div>
-							</div>
-							<div class="card-body">
 
 								<div class=" content">
 									<div class="row formline">
@@ -2543,12 +2760,12 @@ td input {
 												th:field="*{tran_id_8}" th:value="${tran_id_8}"
 												id="tran_id_8" name="tran_id_8"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 										<div th:if="${formmode}=='add'" class="col-sm-3">
 											<input type="text" id="tran_id2" name="tran_id_8"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 										<div class="col-sm-1"></div>
 										<div class="col-sm-2">
@@ -2691,12 +2908,12 @@ td input {
 												th:field="*{country_8_4}" th:value="${country_8_4}"
 												id="country_8_4" name="country_8_4"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 										<div th:if="${formmode}=='add'" class="col-sm-3">
 											<input type="text" id="cntry_code" name="country_8_4"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 
 
@@ -2711,12 +2928,12 @@ td input {
 											<input type="text" th:readonly="${formmode}=='view'"
 												th:field="*{gender_8}" th:value="${gender_8}" id="gender_8"
 												name="gender_8" class="form-control form-control-sm"
-												autocomplete="off" required>
+												autocomplete="off">
 										</div>
 										<div th:if="${formmode}=='add'" class="col-sm-3">
 											<input type="text" id="cust_sex" name="gender_8"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 									</div>
 
@@ -2730,12 +2947,12 @@ td input {
 												th:field="*{cust_first_name}" th:value="${cust_first_name}"
 												id="cust_first_name1" name="cust_first_name"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 										<div th:if="${formmode}=='add'" class="col-sm-6">
 											<input type="text" id="cust_first_name99"
 												name="cust_first_name" class="form-control form-control-sm"
-												autocomplete="off" required>
+												autocomplete="off">
 										</div>
 
 									</div>
@@ -2751,12 +2968,12 @@ td input {
 												th:field="*{cust_last_name}" th:value="${cust_last_name}"
 												id="cust_last_name" name="cust_last_name"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 										<div th:if="${formmode}=='add'" class="col-sm-6">
 											<input type="text" id="cust_last_name99"
 												name="cust_last_name" class="form-control form-control-sm"
-												autocomplete="off" required>
+												autocomplete="off">
 										</div>
 									</div>
 
@@ -2771,12 +2988,12 @@ td input {
 											<input type="text" th:readonly="${formmode}=='view'"
 												th:field="*{addr_8}" th:value="${addr_8}" id="address_8"
 												name="addr_8" class="form-control form-control-sm"
-												autocomplete="off" required>
+												autocomplete="off">
 										</div>
 										<div th:if="${formmode}=='add'" class="col-sm-8">
 											<input type="text" id="address1" name="addr_8"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 									</div>
 
@@ -2790,12 +3007,12 @@ td input {
 											<input type="text" th:readonly="${formmode}=='view'"
 												th:field="*{city_8}" th:value="${city_8}" id="city_8"
 												name="city_8" class="form-control form-control-sm"
-												autocomplete="off" required>
+												autocomplete="off">
 										</div>
 										<div th:if="${formmode}=='add'" class="col-sm-3">
 											<input type="text" id="city_code" name="city_8"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 										<div class="col-sm-1"></div>
 										<div class="col-sm-2">
@@ -2808,12 +3025,12 @@ td input {
 												th:field="*{country_8_10}" th:value="${country_8_10}"
 												id="country_8_10" name="country_8_10"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 										<div th:if="${formmode}=='add'" class="col-sm-3">
 											<input type="text" id="cntry_code1" name="country_8_10"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 
 
@@ -2829,12 +3046,12 @@ td input {
 											<input type="text" th:readonly="${formmode}=='view'"
 												th:field="*{phone_8}" th:value="${phone_8}" id="phone_8"
 												name="phone_8" class="form-control form-control-sm"
-												autocomplete="off" required>
+												autocomplete="off">
 										</div>
 										<div th:if="${formmode}=='add'" class="col-sm-3">
 											<input type="text" id="Preferredphone" name="phone_8"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 										<div class="col-sm-1"></div>
 										<div class="col-sm-2">
@@ -2847,12 +3064,12 @@ td input {
 												th:field="*{date_of_birth_8}" th:value="${date_of_birth_8}"
 												id="date_of_birth_8" name="date_of_birth_8"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 										<div th:if="${formmode}=='add'" class="col-sm-3">
 											<input type="text" id="cust_dob" name="date_of_birth_8"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 
 									</div>
@@ -2867,12 +3084,12 @@ td input {
 												th:field="*{nationality_8}" th:value="${nationality_8}"
 												id="nationality_8" name="nationality_8"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 										<div th:if="${formmode}=='add'" class="col-sm-3">
 											<input type="text" id="nationality" name="nationality_8"
 												class="form-control form-control-sm" autocomplete="off"
-												required>
+>
 										</div>
 									</div>
 									<div class="col-sm-1"></div>
@@ -3010,45 +3227,26 @@ td input {
 								</div>
 							</div>
 
-						</div>
-
-
-						<div class="card-footer text-center" style="height: 38px;">
-
-							<!-- 	<button
-												th:if="${formmode}=='verify' AND ${userProfile.entity_flg}=='N'"
-												type="button" class="btn btn-xs btn-primary"
-												style="margin-top: -12px;"
-												th:attr="data-userid=${userProfile.userid},data-entry_user=${userProfile.entry_user},data-modify_user=${userProfile.modify_user}"
-												onclick="verify(this);" id="btnModify">Verify</button> -->
-							<!-- <button
-											th:if="${formmode}=='edit' AND ${userProfile.entity_flg}=='Y'"
-											type="button" class="btn btn-xs btn-primary" id="btnpassrst"
-											onclick="passwordReset();">PasswordReset</button> -->
-							<span>
-								<button type="button" class="btn btn-xs btn-primary"
-									style="margin-top: -12px;" form="aml_str_rep" id="btnSubmitAdd"
+						<div class="card-footer text-center"
+							style="background-color: #386276; padding: 5px; width: 100%; box-sizing: border-box; margin: 0;">
+							<div class="btn-group nav-buttons">
+								<button type="button" class="btn btn-xs btn-primary btns" form="aml_str_rep" id="btnSubmitAdd"
 									onclick="submitform(this);" th:if="${formmode}=='add'"
-									th:attr="data-formmode=${formmode},data-entity=${entity_flg}">Submit</button>
-							</span> <span>
-								<button type="button" class="btn btn-xs btn-primary"
-									style="margin-top: -12px;" form="aml_str_rep" id="btnSubmitEdit"
+									th:attr="data-formmode=${formmode},data-entity=${entity_flg}" style="margin-right: 10px;">Submit</button>
+
+								<button type="button" class="btn btn-xs btn-primary btns" form="aml_str_rep" id="btnSubmitEdit"
 									onclick="submitform1(this);" th:if="${formmode} =='edit'"
-									th:attr="data-formmode=${formmode},data-entity=${entity_flg}">Submit</button>
-							</span>
+									th:attr="data-formmode=${formmode},data-entity=${entity_flg}" style="margin-right: 10px;">Submit</button>
 
-							<button type="button" class="btn btn-xs btn-primary" id="btnHome"
-								style="margin-top: -12px;" onclick="home();">Home</button>
-							<button type="button" class="btn btn-xs btn-primary" id="btnBack"
-								style="margin-top: -12px;" onclick="back1();">Back</button>
+								<button type="button" class="btn btn-xs btn-primary btns" id="btnHome"
+									onclick="home();" style="margin-right: 10px;">Home</button>
 
-
-
-
-
-
+								<button type="button" class="btn btn-xs btn-primary btns" id="btnBack"
+									onclick="back1();">Back</button>
+							</div>
 						</div>
 					</div>
+				</div>
 				</div>
 			</form>
 		</div>
